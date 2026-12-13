@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { DatePillInput } from "@/components/date-pill-input";
 import {
@@ -240,19 +239,18 @@ export function DholCheckoutForm({
       <section className="rounded-[2.4rem] border border-ink/10 bg-paper/95 p-6 shadow-[0_30px_90px_-55px_rgba(34,30,71,0.4)] sm:p-8">
         <div className="max-w-3xl">
           <h1 className="font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95] tracking-[-0.05em] text-indigo">
-            Secure checkout for selected dhol rentals.
+            Your dhol rental
           </h1>
           <p className="mt-4 text-sm leading-7 text-ink/72 sm:text-base">
-            This pilot only bills the dhol items you selected. The broader setup
-            flow remains available for planning, but only dhol rentals are wired
-            to online payment right now.
+            Confirm your dates and pickup or delivery details. We’ll check
+            availability before you continue to secure payment.
           </p>
         </div>
 
         {!checkoutEnabled ? (
           <div className="mt-6 rounded-[1.6rem] border border-rose-300/70 bg-rose-50/80 p-4 text-sm leading-6 text-rose-900/82">
             {unavailableReason ??
-              "Stripe is not configured yet. Add `STRIPE_SECRET_KEY` before using this checkout page."}
+              "Online payment is temporarily unavailable. Please contact us below."}
           </div>
         ) : null}
 
@@ -468,12 +466,12 @@ export function DholCheckoutForm({
           ) : null}
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Link
+            <a
               className="text-sm font-medium text-indigo underline-offset-4 transition hover:text-indigo/80 hover:underline"
-              href="/get-started"
+              href="/?view=setup"
             >
-              Return to the setup builder
-            </Link>
+              Edit my setup
+            </a>
             <button
               className="pressable inline-flex items-center justify-center rounded-full bg-marigold px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-[0_18px_35px_-18px_rgba(17,17,17,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!canSubmit}
@@ -493,19 +491,18 @@ export function DholCheckoutForm({
                 Your dhol cart
               </p>
               <p className="mt-2 text-sm leading-6 text-ink/68">
-                {selectedItemCount} dhol{selectedItemCount === 1 ? "" : "s"} loaded for checkout.
+                {selectedItemCount} dhol{selectedItemCount === 1 ? "" : "s"} in your setup.
               </p>
             </div>
             <span className="rounded-full border border-indigo/10 bg-paper px-3 py-1 text-[0.7rem] uppercase tracking-[0.18em] text-indigo/58">
-              Pilot
+              Dhol rental
             </span>
           </div>
 
           <div className="mt-5 space-y-4">
             {selectedItems.length === 0 ? (
               <div className="rounded-[1.5rem] border border-ink/8 bg-paper px-4 py-4 text-sm leading-6 text-ink/68">
-                Your checkout cart is empty. Add dhol items from the setup builder
-                before starting payment.
+                Your setup is empty. Choose a dhol before starting payment.
               </div>
             ) : null}
             {selectedItems.map((item) => {

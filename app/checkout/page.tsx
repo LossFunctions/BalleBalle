@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DholCheckoutForm } from "@/components/dhol-checkout-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -51,14 +50,14 @@ export default async function CheckoutPage({
 
       if (missingItemIds.length > 0) {
         checkoutUnavailableReason =
-          "One or more selected dhols are not available in live inventory right now. Return to the builder and reselect your items.";
+          "One or more selected dhols are not available in live inventory right now. Please edit your setup and try again.";
       } else if (liveCatalog.length > 0) {
         catalog = liveCatalog;
       }
     } catch (error) {
       console.error("Unable to load live dhol catalog for checkout.", error);
       checkoutUnavailableReason =
-        "Live checkout inventory is unavailable right now. Check that the Supabase project is active and reachable, then try again.";
+        "We couldn’t check availability. Please try again or contact us below.";
     }
   }
 
@@ -89,22 +88,21 @@ export default async function CheckoutPage({
           ) : (
             <div className="mx-auto max-w-3xl rounded-[2.4rem] border border-ink/10 bg-paper/95 p-8 text-center shadow-[0_30px_90px_-55px_rgba(34,30,71,0.35)]">
               <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-indigo/48">
-                Dhol Checkout Pilot
+                Dhol checkout
               </p>
               <h1 className="mt-3 font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.95] tracking-[-0.05em] text-indigo">
-                No dhol items are loaded for checkout.
+                Choose a dhol to get started.
               </h1>
               <p className="mt-4 text-sm leading-7 text-ink/72 sm:text-base">
-                Return to the builder, select one or more dhol rentals, and use
-                the pilot checkout CTA from the sidebar.
+                Add one or more dhols to your setup, then choose your dates.
               </p>
               <div className="mt-8">
-                <Link
+                <a
                   className="pressable inline-flex items-center justify-center rounded-full bg-marigold px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-[0_18px_35px_-18px_rgba(17,17,17,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-                  href="/get-started"
+                  href="/?view=browse"
                 >
-                  Return to the setup builder
-                </Link>
+                  Edit my setup
+                </a>
               </div>
             </div>
           )}

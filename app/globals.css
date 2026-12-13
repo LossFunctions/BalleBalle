@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f6f3;
-  --cream: #f9f8f4;
-  --ink: #111111;
-  --indigo: #221e47;
-  --marigold: #eec60a;
+  --paper: #fffaf1;
+  --cream: #fffaf4;
+  --ink: #37262a;
+  --indigo: #561a2d;
+  --marigold: #f5ac33;
   --mehendi: #0b7b4c;
   --rose: #e1b1b7;
   --radius-card: 2rem;
@@ -33,12 +33,6 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--paper);
-  background-image:
-    radial-gradient(rgba(17, 17, 17, 0.038) 0.7px, transparent 0.8px),
-    radial-gradient(circle at 12% 16%, rgba(225, 177, 183, 0.24), transparent 24%),
-    radial-gradient(circle at 86% 10%, rgba(238, 198, 10, 0.12), transparent 18%),
-    linear-gradient(180deg, var(--cream) 0%, var(--paper) 18%, var(--paper) 100%);
-  background-size: 11px 11px, auto, auto, auto;
   color: var(--ink);
   font-family: var(--font-manrope), sans-serif;
 }

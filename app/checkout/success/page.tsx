@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Stripe from "stripe";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -45,9 +44,9 @@ export default async function CheckoutSuccessPage({
   let errorMessage: string | null = null;
 
   if (!sessionId) {
-    errorMessage = "Missing Stripe session ID.";
+    errorMessage = "This link is missing your order details. Please open the link from checkout.";
   } else if (!process.env.STRIPE_SECRET_KEY) {
-    errorMessage = "Stripe is not configured.";
+    errorMessage = "We couldn’t retrieve the payment details. Please contact us before paying again.";
   } else {
     try {
       const stripe = getStripe();
@@ -75,11 +74,8 @@ export default async function CheckoutSuccessPage({
       localOrder = checkoutSession.metadata?.order_id
         ? await findDholOrderById(checkoutSession.metadata.order_id)
         : await findDholOrderByStripeSessionId(checkoutSession.id);
-    } catch (error) {
-      errorMessage =
-        error instanceof Error
-          ? error.message
-          : "Unable to load the Stripe checkout session.";
+    } catch {
+      errorMessage = "We couldn’t load your rental summary. Please check your receipt or contact us before making another payment.";
     }
   }
 
@@ -94,7 +90,7 @@ export default async function CheckoutSuccessPage({
         <section className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-10">
           <div className="rounded-[2.4rem] border border-ink/10 bg-paper/95 p-8 shadow-[0_30px_90px_-55px_rgba(34,30,71,0.35)] sm:p-10">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-indigo/48">
-              Dhol Checkout Pilot
+              Dhol checkout
             </p>
             <h1 className="mt-3 font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95] tracking-[-0.05em] text-indigo">
               {checkoutSession?.payment_status === "paid"
@@ -109,9 +105,8 @@ export default async function CheckoutSuccessPage({
             ) : (
               <>
                 <p className="mt-4 text-sm leading-7 text-ink/72 sm:text-base">
-                  Stripe has recorded this order for the dhol checkout pilot.
-                  Review the payment in Stripe Dashboard, and follow up with the
-                  customer for final handoff details.
+                  Keep this summary for your records. If you have questions about
+                  pickup or delivery, contact us with your rental dates.
                 </p>
 
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -123,7 +118,7 @@ export default async function CheckoutSuccessPage({
                       <div className="flex justify-between gap-4">
                         <span>Booking status</span>
                         <span className="font-semibold text-indigo">
-                          {localOrder?.status ?? "stripe-only"}
+                          {localOrder?.status ?? "Processing"}
                         </span>
                       </div>
                       <div className="flex justify-between gap-4">
@@ -207,18 +202,18 @@ export default async function CheckoutSuccessPage({
             )}
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
+              <a
                 className="pressable inline-flex items-center justify-center rounded-full bg-marigold px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-[0_18px_35px_-18px_rgba(17,17,17,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-                href="/get-started"
+                href="/?view=browse"
               >
-                Return to the setup builder
-              </Link>
-              <Link
+                Edit my setup
+              </a>
+              <a
                 className="pressable inline-flex items-center justify-center rounded-full border border-ink/10 bg-paper px-5 py-3 text-sm font-semibold text-indigo transition hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 href="/"
               >
                 Back to homepage
-              </Link>
+              </a>
             </div>
           </div>
         </section>

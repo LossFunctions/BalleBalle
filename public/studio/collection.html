@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Balle Balle · 3D collection</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url('/studio/fraunces.woff2') format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/studio/manrope.woff2') format('woff2')}
+:root{--ink:#501329;--red:#881e3a;--other:#624a46;--paper:#fffaf2;--rule:#e6d4bc;--coral:#b03b24}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:550 15px/1.55 Manrope,Arial,sans-serif}
+button,a{font:inherit;color:inherit;font-weight:740}button{border:0;padding:0;background:none;cursor:pointer}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #bd5b13;outline-offset:3px}
+header,main{max-width:1530px;width:92vw;margin:auto}header,header>div,.controls,.act,.titles,.tools,.nav{display:flex;align-items:center}
+header{height:86px;justify-content:space-between;border-bottom:1px solid var(--rule);margin-bottom:24px}
+header>div{gap:10px;font:600 34px/1 Fraunces,Georgia,serif;letter-spacing:-.065em}
+header p{color:var(--other);font-size:14px;font-weight:650}
+h1,h2,p,figure{margin:0}h1,h2{font:470 clamp(34px,3.05vw,54px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.051em}
+h2{font-size:clamp(28px,2.38vw,39px)}.mute{color:var(--other);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:clamp(34px,4.2vw,80px);padding-bottom:55px}
+.viewer{position:sticky;top:18px;align-self:start;min-width:0}
+figure{background:#f3e7d5;position:relative;width:100%;height:clamp(375px,min(39vw,56vh),690px);border-radius:24px;overflow:hidden;border:1px solid #843d3614}
+figure img,canvas{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+figure:before{content:'';position:absolute;inset:0;background-image:var(--bg);background-size:100% 100%;filter:blur(14px);transform:scale(1.2)}
+figure.live:before{display:none}
+#stage{touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 64%,#fffdf6,#f3dfbd)}
+#stage.night{background:radial-gradient(ellipse at 50% 60%,#5b2340,#1a0b23)}
+#stage:active{cursor:grabbing}
+.tools{position:absolute;bottom:12px;right:13px;gap:2px;background:#fffaf2f5;color:var(--ink);border-radius:25px;box-shadow:0 3px 10px #4e14281b}
+.tools button{min-width:43px;height:41px;line-height:1;font-size:20px}
+.tools button:last-child{font-size:13px;padding:0 15px 0 9px}
+.controls{justify-content:space-between;gap:12px;padding:14px 0 19px}
+.segment{background:#efe5d7;border-radius:24px;padding:4px;display:flex}
+.segment button{padding:7px 16px;border-radius:19px;color:var(--other);font-size:14px}
+.segment button[aria-pressed=true]{color:var(--paper);background:var(--red)}
+.nav{gap:15px}.nav button{width:37px;height:37px;border:1px solid #cfae97;border-radius:50%;font-size:21px;line-height:1}
+.nav button:hover,.tools button:hover{color:var(--coral)}#position{font-variant-numeric:tabular-nums;font-size:14px}
+#hint{font-size:13px;color:var(--other);margin-bottom:10px}
+#category{color:var(--coral);font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin-bottom:7px}
+#copy{color:var(--other);font-size:clamp(14px,1.08vw,17px);margin:12px 0;max-width:65ch}
+#size{font-size:14px;font-weight:740;line-height:1.65}
+.act{gap:25px;margin-top:19px;flex-wrap:wrap}.act a{font-size:14px;text-underline-offset:4px}
+a#download{display:inline-block;color:var(--paper);background:var(--red);padding:12px 23px;border-radius:27px;text-decoration:none}
+.titles{justify-content:space-between;gap:18px;margin-top:7px}
+#filters{display:flex;gap:9px 19px;flex-wrap:wrap;margin:17px 0 20px}
+#filters button{font-size:14px;color:var(--other);padding:4px 1px 5px;border-bottom:2px solid transparent}
+#filters button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 13px}
+.card{font-size:14px;align-self:start;line-height:1.36;text-align:left}
+.card img{width:100%;aspect-ratio:1.189/1;display:block;object-fit:cover;border-radius:12px;margin-bottom:9px}
+.card[aria-pressed=true] img{outline:2px solid var(--red);outline-offset:3px}
+.card[aria-pressed=true]{color:var(--red)}.card:hover{color:#b03b24}
+#note{font-size:13px;color:var(--other);border-top:1px solid var(--rule);margin-top:25px;padding-top:17px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.act{gap:16px}.segment button{padding:7px 11px}}
+@media(max-width:770px){header{height:68px;margin-bottom:17px}header>div{font-size:26px;gap:5px}header>div svg{width:28px}header p{font-size:12px}main{display:block}.viewer{position:relative;top:auto}figure{height:clamp(276px,75vw,465px);border-radius:16px}.collection{margin-top:31px;border-top:1px solid var(--rule);padding-top:19px}.nav{gap:9px}.controls{padding:12px 0}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 11px}.card{font-size:13px}.titles{margin-top:0}#filters{gap:7px 14px;margin-top:11px}.nav button{width:33px;height:33px}.segment button{font-size:13px}.nav #position{font-size:13px}.act a{font-size:13px}#size{font-size:13px}#copy{margin:9px 0}}
+@media(max-width:365px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav #position{display:none}.act{gap:10px}a#download{padding-inline:13px}}
+@media(prefers-reduced-motion:no-preference){button{transition:color .2s,background-color .2s}.card:hover img{filter:brightness(1.05)}}
+#download{cursor:pointer}#download:focus-visible{outline:2px solid var(--red)}header{height:58px}header #brand{font-size:23px}</style></head>
+<body><header><div id="brand">Balle Balle</div><p>3D collection</p></header>
+<main>
+<section class="viewer" aria-label="Selected design">
+<figure><img id="render" alt=""><canvas id="stage" tabindex="0" hidden aria-label="3D preview. Drag or use arrow keys to turn. Use plus and minus to zoom."></canvas><div class="tools" hidden><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></figure>
+<div class="controls"><div class="segment"><button id="still" aria-pressed="true">Render</button><button id="spin" aria-pressed="false">Rotate in 3D</button></div><div class="nav"><button id="prev" aria-label="Previous model">←</button><span id="position"></span><button id="next" aria-label="Next model">→</button></div></div>
+<p id="hint" role="status" hidden></p>
+<div aria-live="polite"><p id="category"></p><h1></h1><p id="copy"></p><p id="size"></p></div>
+
+</section>
+<section class="collection"><div class="titles"><h2>New pieces</h2><span id="amount" class="mute"></span></div>
+<div id="filters" role="group" aria-label="Filter models"></div><div class="grid"></div>
+<p id="note">Styling ideas only. Dimensions describe the 3D models, including trim and tassels. Confirm product sizes and availability before booking. The grouped dandiya and the color variants show different ways to style the same pieces.</p>
+</section></main><script>function flower(type='a',size=36){
+const a=type==='a',c=type==='c',b=type==='b',N=c?9:b?12:8;
+const shape=c?'M-4.4 1 C-18-17 -3-29 3-22 S10-9 3 1Z':b?'M0 -4C-8 -10 -4 -16 0 -23C4 -16 8 -10 0 -4Z':'M-1 -4Q-11 -11 -6.1 -17.5Q-2.4 -18 0 -23Q2.4 -18 6.1 -17.5Q11 -11 1 -4Z'
+return `<svg width="${size}" height="${size}" viewBox="-25 -25 50 50" aria-hidden="true" class="bloom" xmlns="http://www.w3.org/2000/svg"><g fill="${a?'#c74227':c?'#f94f89':'none'}" stroke="${b?'#ebca84':'none'}" stroke-width="1.2">${Array.from({length:N},(_,i)=>`<g transform="rotate(${i*360/N})"><path d="${shape}"/>${a?'<path d="M0 -6Q-4 -10 0 -16Q4 -10 0 -6Z" fill="#ffc357"/><circle cx="8.4" cy="-19.7" r="1.3" fill="#e68c1c"/>':''}</g>`).join('')}</g><circle r="${c?8:6.3}" fill="${a?'#7e1c35':b?'#eac880':'#242270'}"/>${a?'<circle r="3.3" fill="#ffcb68"/>':''}</svg>`}
+function heartline(){
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 17" fill="none" preserveAspectRatio="none" aria-hidden="true"><path fill="#faa71f" d="M1 12C59 1 224 -4 296 7C321 10 308 14 299 13C213 8 103 8 19 16C6 17 -3 16 1 12Z"/></svg>`
+}
+function swatch(id){
+ const [base,stripe,thread,other]={
+  rang:['#d3315f','#f89c26','#ffecad','#199a8e'],
+  emerald:['#0e4833','#19634b','#ffce62','#d88823'],
+  saffron:['#ce421b','#fa8b17','#fff5be','#f0ac19'],
+  gulab:['#960132','#f67087','#fff0d6','#dd2141'],
+  noor:['#13244a','#293661','#ffe39a','#992139'],
+  blush:['#f6b7bc','#e68496','#ffeabe','#bf4e64']
+ }[id]
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true">
+ <circle r="12" fill="${base}"/><path d="M-12 0A12 12 0 0 1 0-12L12 0A12 12 0 0 1 0 12Z" fill="${stripe}"/>
+ <path d="M-6-6L6 6 0 12-12 0Z" fill="${other}"/>
+ ${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M0-10.6L3-6 0-2-3-6Z" fill="none" stroke="${thread}" stroke-width=".9"/><circle cx="0" cy="-6" r=".87" fill="${thread}"/></g>`).join('')}
+ <circle r="1.55" fill="${thread}"/></svg>`
+}
+
+const catalog=[{"key":"mehndi","title":"Mehndi ki Raat","cat":"Signs","look":"Gulab","copy":"A single line of rose-pink neon bends into an underlined signature. The darker roses make the letters easier to read.","size":"75.6 × 1.9 × 15.5","bounds":[[-0.959888,-0.183163,-0.0126],[0.959888,0.2114,0.0354]],"pic":"/studio/look-mehndi.webp"},{"key":"dholki","title":"Dholki","cat":"Signs","look":"Noor","copy":"Warm champagne lettering hangs against navy drapes. Small brass rings support the curved lettering.","size":"45.8 × 1.8 × 21.4","bounds":[[-0.581375,-0.271347,-0.0126],[0.581307,0.271348,0.0335]],"pic":"/studio/look-dholki.webp"},{"key":"gulab-wall","title":"Garden rose wall","cat":"Flowers","look":"Gulab","copy":"Layers of ivory, blush and raspberry garden roses wrap a freestanding frame. Small jasmine flowers fill gaps between the larger blooms.","size":"102.4 × 16.6 × 99.0","bounds":[[-1.301,-0.036922,-0.282],[1.301,2.476495,0.138858]],"pic":"/studio/look-gulab-wall.webp"},{"key":"valance","title":"Silk flower swag","cat":"Flowers","look":"Noor","copy":"Cream, blush and carmine silk roses taper into olive leaves. A pair frames the top corners of the curtains.","size":"51.6 × 6.5 × 17.5","bounds":[[-0.647195,-0.288099,-0.005517],[0.664133,0.15527,0.160747]],"pic":"/studio/look-valance.webp"},{"key":"roses","title":"Garden rose posy","cat":"Flowers","look":"Gulab","copy":"A short-stemmed mixed rose bouquet sits in the brass vase. Allow for fresh blooms as a separate event expense.","size":"14.9 × 14.1 × 10.5","bounds":[[-0.184314,0.002736,-0.191445],[0.194769,0.269845,0.16552]],"pic":"/studio/look-roses.webp"},{"key":"petals","title":"Scattered rose petals","cat":"Flowers","look":"Gulab","copy":"Two shades of loose, curled petals soften the edge of the low table. The model represents one small scatter.","size":"29.2 × 16.3 × 0.4","bounds":[[-0.366218,0.001366,-0.20571],[0.37626,0.012756,0.207831]],"pic":"/studio/look-petals.webp"},{"key":"settee","title":"Cane settee","cat":"Furniture","look":"Gulab","copy":"A scalloped walnut frame surrounds a woven cane back. Brass inlay, turned legs and a piped ivory seat finish the two-person bench.","size":"59.9 × 23.6 × 45.8","bounds":[[-0.760796,0.0,-0.299796],[0.760796,1.163,0.299796]],"pic":"/studio/look-settee.webp"},{"key":"rug","title":"Medallion rug","cat":"Furniture","look":"Both rooms","copy":"Three floral medallions, a repeating border and individually knotted fringe anchor the seating area.","size":"137.0 × 67.0 × 0.4","bounds":[[-1.739328,0.0,-0.851],[1.739328,0.00928,0.851]],"pic":"/studio/look-rug.webp"},{"key":"bajot","title":"Rosewood bajot","cat":"Furniture","look":"Both rooms","copy":"A low table with a brass-trimmed edge and turned legs holds the floating flowers or the display of favors.","size":"39.0 × 19.0 × 8.4","bounds":[[-0.495,0.0,-0.2415],[0.495,0.2145,0.2415]],"pic":"/studio/look-bajot.webp"},{"key":"dandiya","title":"Bandhani dandiya pair","cat":"Favors","look":"Noor","copy":"One pair of 15-inch wooden dance sticks with tiny bells, mirrored diamonds and crossed gold thread. The listing gives the length.","size":"4.0 × 1.8 × 15.0","bounds":[[-0.050453,0.0,-0.0225],[0.050453,0.381,0.0225]],"pic":"/studio/look-dandiya.webp"},{"key":"fan","title":"Six dandiya sticks","cat":"Favors","look":"Noor","copy":"Three pairs of the same sticks fan out to fit one brass vase. Count these as three pairs in a purchase list.","size":"10.5 × 9.5 × 14.8","bounds":[[-0.138233,0.021487,-0.120449],[0.128701,0.397552,0.120449]],"pic":"/studio/look-fan.webp"},{"key":"kalash","title":"Enamel brass vase","cat":"Tabletop","look":"Both rooms","copy":"A flared brass lip and alternating enamel inlays dress a small rounded vase. It holds dandiya in Noor and roses in Gulab.","size":"7.1 × 7.1 × 7.5","bounds":[[-0.089894,0.0,-0.089599],[0.089894,0.19,0.089995]],"pic":"/studio/look-kalash.webp"},{"key":"potli","title":"Raspberry saunf potli","cat":"Favors","look":"Noor","copy":"A drawstring favor pouch with a gathered neck, mirror embroidery and twin tassels. Fill with individually wrapped saunf.","size":"7.5 × 4.7 × 6.5","bounds":[[-0.095783,-0.001,-0.05952],[0.094431,0.16395,0.05952]],"pic":"/studio/look-potli.webp"},{"key":"potli-jade","title":"Jade saunf potli","cat":"Favors","look":"Noor","copy":"The jade pouch alternates with raspberry on the favor table. Guests take the pouches home.","size":"7.5 × 4.7 × 6.5","bounds":[[-0.095783,-0.001,-0.05952],[0.094431,0.16395,0.05952]],"pic":"/studio/look-potli-jade.webp"},{"key":"candle","title":"Gold LED votive","cat":"Tabletop","look":"Both rooms","copy":"A fluted gold cup surrounds an ivory insert with a warm LED tip. It also fits the matching lattice holder.","size":"2.5 × 2.5 × 2.5","bounds":[[-0.031934,0.0,-0.03222],[0.031934,0.063,0.031987]],"pic":"/studio/look-candle.webp"},{"key":"holder","title":"Dhol candle holder","cat":"Tabletop","look":"Both rooms","copy":"A small drum-shaped lantern with brass latticework around a warm amber insert. The LED votive rests inside.","size":"7.4 × 7.4 × 7.9","bounds":[[-0.094,0.0,-0.094],[0.094,0.2,0.094]],"pic":"/studio/look-holder.webp"},{"key":"urli","title":"Lotus urli","cat":"Tabletop","look":"Gulab","copy":"A brass-finish bowl edged with lotus petals holds floating roses and a light. It keeps the center of the table low.","size":"17.1 × 17.1 × 7.6","bounds":[[-0.217711,0.0,-0.217711],[0.217711,0.193,0.217711]],"pic":"/studio/look-urli.webp"},{"key":"bangles","title":"Bangle bar","cat":"Favors","look":"Noor","copy":"Three turned wooden rails display jewel-colored bangles in bands of nine. Plan to reuse the stand and source guest bangles separately.","size":"19.4 × 7.1 × 17.4","bounds":[[-0.245774,0.0,-0.0905],[0.245774,0.44307,0.0905]],"pic":"/studio/look-bangles.webp"},{"key":"setup-kit","title":"Setup supplies","cat":"Supplies","look":"Behind the scenes","copy":"A compact kit with scissors, double-sided tape and removable strips for the setup team. It stays out of the staged rooms.","size":"10.5 × 9.1 × 1.1","bounds":[[-0.109264,-0.000924,-0.069093],[0.158,0.02628,0.1615]],"pic":"/studio/look-setup-kit.webp"},{"key":"gulab","title":"Gulab","copy":"Rose wall, pink neon, a cane settee and a low table with floating flowers.","cat":"Rooms","look":"Design preview","bounds":[[-1.739328145980835,-0.03692154704947169,-0.28200000524520874],[1.739328145980835,2.4764951926293004,1.8180000109672547]],"size":"137.0 × 82.7 × 99.0"},{"key":"noor","title":"Noor","copy":"A navy canopy with champagne lettering, silk flowers and a bangle bar.","cat":"Rooms","look":"Design preview","bounds":[[-1.7525999546051025,0.0,-0.5557581186294556],[1.7525999546051025,2.554800001144409,1.8180000109672547]],"size":"138.0 × 93.5 × 100.6"}];
+const $=q=>document.querySelector(q),canvas=$('#stage'),photo=$('#render')
+$('#brand').insertAdjacentHTML('afterbegin',flower('a',37))
+let selected=0,group='All',view=catalog,live=false,engine=null,pending=0
+let current=()=>view[selected]
+const groups=['All','Signs','Flowers','Furniture','Tabletop','Favors','Supplies','Rooms']
+const bytes=key=>{let b=atob(key);let a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
+
+function makeRenderer(){
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
+ if(!gl)throw Error('WebGL 2 unavailable')
+ const vs=`#version 300 es
+ precision highp float;
+ layout(location=0) in vec3 point;
+ layout(location=1) in vec3 normal;
+ layout(location=2) in vec2 uv;
+ layout(location=3) in vec3 scale;
+ layout(location=4) in vec3 offset;
+ layout(location=5) in vec2 orient;
+ uniform vec3 center, rightAxis, upAxis, eye;
+ uniform float invRadius, zoom, aspect;
+ out vec3 n; out vec3 pos; out vec2 tex;
+ vec3 yaw(vec3 a){return vec3(orient.x*a.x+orient.y*a.z,a.y,-orient.y*a.x+orient.x*a.z);}
+ void main(){
+  vec3 q=(yaw(point*scale)+offset-center)*invRadius;
+  n=normalize(yaw(normal/scale));tex=uv;pos=q;
+  float w=1.-dot(q,eye)*.19;
+  gl_Position=vec4(dot(q,rightAxis)*zoom*min(1.,1./aspect),dot(q,upAxis)*zoom*min(1.,aspect),-dot(q,eye)*.48,w);
+ }`
+ const fs=`#version 300 es
+ precision highp float;
+ in vec3 n;in vec3 pos;in vec2 tex;
+ uniform vec4 albedo;
+ uniform vec3 eye, shine;
+ uniform float rough,metal;
+ uniform bool textured;
+ uniform sampler2D pigment;
+ out vec4 pixel;
+ float sat(float t){return clamp(t,0.,1.);}
+ void main(){
+  vec3 N=normalize(n),V=normalize(eye*5.26-pos);
+  if(dot(N,V)<0.)N=-N;
+  vec3 L=normalize(vec3(-.63,.81,.81));
+  vec3 U=normalize(vec3(.67,.26,-.55));
+  vec3 base=albedo.rgb;
+  if(textured)base*=pow(texture(pigment,tex).rgb,vec3(2.2));
+  float g=1.-rough,k=sat(dot(N,L)),a=sat(dot(N,U));
+  float edge=pow(1.-sat(dot(N,V)),3.);
+  vec3 r=reflect(-V,N);
+  float glossy=.31+.48*sat(r.y+.45)+1.21*smoothstep(.81,.974,r.x)+.61*(1.-smoothstep(.01,.21,abs(r.y-.28)));
+  float h=pow(sat(dot(N,normalize(L+V))),8.+g*g*150.);
+  vec3 c=base*(vec3(.43+.16*N.y+.22*a)+k*vec3(1.09,1.,.925));
+  c=mix(c,base*glossy,metal)+h*(.054+.43*g)*mix(vec3(1.),base,metal)+(.02+.135*g)*edge;
+  c+=shine;
+  c=max(vec3(0.),c);
+  vec3 high=.77+.23*(1.-exp(-max(c-.77,vec3(0.))/.31));
+  c=mix(c,high,step(vec3(.77),c));
+  pixel=vec4(pow(c,vec3(.45455)),albedo.a);
+ }`
+ const program=gl.createProgram()
+ for (let [kind,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+  const shader=gl.createShader(kind);gl.shaderSource(shader,src);gl.compileShader(shader)
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+  gl.attachShader(program,shader);gl.deleteShader(shader)
+ }
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program)
+ const U=Object.fromEntries(['center','eye','rightAxis','upAxis','invRadius','zoom','aspect','albedo','shine','rough','metal','textured','pigment'].map(k=>[k,gl.getUniformLocation(program,k)]))
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+ gl.clearColor(0,0,0,0)
+ const sample=gl.createTexture()
+ gl.bindTexture(gl.TEXTURE_2D,sample);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]))
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+ gl.uniform1i(U.pigment,0)
+ let yaw,tilt,gain,draws=[],positions=[],textures=[],buffers=[],active=null,center,radius
+ function fit(){
+  const id=active.key
+  yaw=({mehndi:.06,dholki:-.1,'gulab-wall':.16,dandiya:.12,fan:.15,'setup-kit':0,rug:.12})[id]??-.23
+  tilt=({rug:.91,'setup-kit':1.2,petals:1.08,mehndi:.04,dholki:.04,'gulab-wall':.1,urli:.57})[id]??.253
+  gain=1
+  draw()
+ }
+ function draw(){
+  if(!active||!live)return
+  const s=Math.min(window.devicePixelRatio||1,2)
+  let w=Math.max(1,Math.floor(canvas.clientWidth*s)),h=Math.max(1,Math.floor(canvas.clientHeight*s))
+  if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
+  gl.uniform3f(U.eye,sy*ct,st,cy*ct)
+  gl.uniform3f(U.rightAxis,cy,0,-sy)
+  gl.uniform3f(U.upAxis,-sy*st,ct,-cy*st)
+  gl.uniform3fv(U.center,center)
+  gl.uniform1f(U.invRadius,1/radius)
+  gl.uniform1f(U.aspect,w/h)
+  gl.uniform1f(U.zoom,.82*gain)
+  for(let part of draws){
+   const {mat,vao,count,type,n,texture,em}=part
+   gl.bindVertexArray(vao)
+   gl.uniform4fv(U.albedo,mat.baseColorFactor)
+   gl.uniform1f(U.metal,mat.metallicFactor)
+   gl.uniform1f(U.rough,mat.roughnessFactor)
+   gl.uniform3fv(U.shine,em)
+   gl.uniform1i(U.textured,texture?1:0)
+   gl.bindTexture(gl.TEXTURE_2D,texture||sample)
+   gl.depthMask(mat.baseColorFactor[3]>.98)
+   gl.drawElementsInstanced(gl.TRIANGLES,count,type,0,n)
+  }
+  gl.depthMask(true);gl.bindVertexArray(null)
+ }
+ function upload(a,t=gl.ARRAY_BUFFER){
+   let o=gl.createBuffer();buffers.push(o);gl.bindBuffer(t,o);gl.bufferData(t,a,gl.STATIC_DRAW);return o
+ }
+ function attr(id,n,divisor=0,stride=0,offset=0){
+   gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,stride,offset);gl.vertexAttribDivisor(id,divisor)
+ }
+ async function load(item){
+  if(active===item){draw();return}
+  const buf=await getFile(item)
+  const len=new DataView(buf).getUint32(12,true)
+  const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,len)))
+  const block=(i,arr=Uint8Array)=>{
+   const b=doc.bufferViews[i]
+   return new arr(buf,len+28+(b.byteOffset||0),b.byteLength/arr.BYTES_PER_ELEMENT)
+  }
+  function get(i){const a=doc.accessors[i];return block(a.bufferView,({5126:Float32Array,5125:Uint32Array,5123:Uint16Array})[a.componentType])}
+  const pics=await Promise.all((doc.images||[]).map(async x=>{
+   const url=URL.createObjectURL(new Blob([block(x.bufferView)],{type:x.mimeType}))
+   try{return await new Promise((done,fail)=>{const im=new Image();im.onload=()=>done(im);im.onerror=fail;im.src=url})}finally{URL.revokeObjectURL(url)}
+  }))
+  if(current()!==item||!live)return
+  for(let t of textures)gl.deleteTexture(t)
+  for(let o of buffers)gl.deleteBuffer(o)
+  for(let d of draws)gl.deleteVertexArray(d.vao)
+  buffers=[];draws=[]
+  textures=pics.map(im=>{
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+    return t
+  })
+  for(const [mi,mesh] of doc.meshes.entries()){
+   const nodes=doc.nodes.filter(nd=>nd.mesh===mi)
+   if(!nodes.length)continue
+   const inst=upload(new Float32Array(nodes.flatMap(nd=>{
+     let a=2*Math.atan2(nd.rotation[1],nd.rotation[3])
+     return [...nd.scale,...nd.translation,Math.cos(a),Math.sin(a)]
+   })))
+   for(let p of mesh.primitives){
+    const info=doc.materials[p.material],m=info.pbrMetallicRoughness,a=p.attributes
+    const vao=gl.createVertexArray()
+    gl.bindVertexArray(vao)
+    upload(get(a.POSITION));attr(0,3);upload(get(a.NORMAL));attr(1,3)
+    if(a.TEXCOORD_0!==undefined){upload(get(a.TEXCOORD_0));attr(2,2)}
+    gl.bindBuffer(gl.ARRAY_BUFFER,inst);attr(3,3,1,32,0);attr(4,3,1,32,12);attr(5,2,1,32,24)
+    const ix=get(p.indices);upload(ix,gl.ELEMENT_ARRAY_BUFFER)
+    const tex=m.baseColorTexture?textures[doc.textures[m.baseColorTexture.index].source]:null
+    draws.push({mat:m,em:(info.emissiveFactor||[0,0,0]).map(c=>c*2.14),vao,n:nodes.length,type:doc.accessors[p.indices].componentType,count:ix.length,texture:tex})
+   }
+  }
+  draws.sort((a,b)=>b.mat.baseColorFactor[3]-a.mat.baseColorFactor[3])
+  const [lo,hi]=item.bounds
+  center=lo.map((v,i)=>(v+hi[i])*.5)
+  radius=Math.max(...lo.map((v,i)=>(hi[i]-v)*.52))
+  active=item
+  canvas.classList.toggle('night',item.cat==='Signs')
+  fit()
+  if(gl.getError()!==gl.NO_ERROR){active=null;throw Error('Unsupported 3D data')}
+ }
+ function zoom(f){gain=Math.max(.52,Math.min(gain*f,4));draw()}
+ let drag
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag=e})
+ canvas.addEventListener('pointermove',e=>{
+  if(!drag||drag.pointerId!==e.pointerId)return
+  yaw-=(e.clientX-drag.clientX)*.0107;tilt=Math.min(1.55,Math.max(-1.5,tilt+(e.clientY-drag.clientY)*.009))
+  drag=e;draw()
+ })
+ canvas.addEventListener('lostpointercapture',()=>drag=null)
+ canvas.addEventListener('wheel',e=>{if(live){e.preventDefault();zoom(Math.exp(-e.deltaY*.0016))}},{passive:false})
+ canvas.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(e.key))return
+  e.preventDefault()
+  if(e.key==='Home')return fit()
+  if('+-='.includes(e.key))return zoom(e.key==='-'?.83:1.2)
+  yaw+=e.key==='ArrowLeft'?.18:e.key==='ArrowRight'?-.18:0
+  tilt+=e.key==='ArrowUp'?.11:e.key==='ArrowDown'?-.11:0
+  tilt=Math.max(-1.52,Math.min(1.52,tilt));draw()
+ })
+ $('#reset').onclick=fit
+ $('#plus').onclick=()=>zoom(1.19)
+ $('#minus').onclick=()=>zoom(1/1.19)
+ window.addEventListener('resize',draw)
+ return {load,draw}
+}
+async function mode(flag){
+ const ticket=++pending
+ live=flag
+ $('#spin').setAttribute('aria-pressed',flag)
+ $('#still').setAttribute('aria-pressed',!flag)
+ $('figure').classList.toggle('live',flag)
+ canvas.hidden=!flag;photo.hidden=flag;$('.tools').hidden=!flag
+ $('#hint').hidden=!flag
+ if(flag){
+  $('#hint').textContent='Drag to turn. Scroll or tap + to zoom.'
+  try{
+   if(!engine)engine=makeRenderer()
+   await engine.load(current())
+  }catch(e){
+   if(ticket!==pending)return
+   mode(false);$('#hint').textContent='This browser could not open live 3D. You can still see its render.';$('#hint').hidden=false
+  }
+ }
+}
+function pick(index,move=false){
+ selected=(index+view.length)%view.length
+ const x=current()
+ photo.alt=x.title;photo.src=x.pic
+ $('figure').style.setProperty('--bg','url('+x.pic+')')
+ $('#position').textContent=(selected+1)+' / '+view.length
+ $('#amount').textContent=view.length+(view.length===1?' model':' models')
+ $('#category').textContent=x.cat+'  ·  '+x.look
+ $('h1').textContent=x.title
+ $('#copy').textContent=x.copy
+ $('#size').textContent='Model size  ·  '+x.size+' in  (W × D × H)'
+
+ document.querySelectorAll('.card').forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+ $('#prev').disabled=$('#next').disabled=view.length<2
+ mode(live)
+ if(move&&matchMedia('(max-width:770px)').matches)$('.viewer').scrollIntoView({block:'start'})
+}
+function changeGroup(g){
+ group=g;view=catalog.filter(x=>group==='All'?x.cat!=='Rooms':x.cat===group)
+ document.querySelectorAll('#filters button').forEach(el=>el.setAttribute('aria-pressed',el.textContent===g))
+ $('.grid').replaceChildren(...view.map((item,i)=>{
+  const b=document.createElement('button'),pic=document.createElement('img')
+  b.className='card';pic.src=item.pic;pic.alt='';pic.loading='lazy';b.append(pic,document.createTextNode(item.title))
+  b.onclick=()=>pick(i,true);return b
+ }))
+ pick(0)
+}
+groups.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>changeGroup(g);$('#filters').append(b)})
+$('#prev').onclick=()=>pick(selected-1)
+$('#next').onclick=()=>pick(selected+1)
+$('#still').onclick=()=>mode(false)
+$('#spin').onclick=()=>mode(true)
+const initial=parent.bbStudio?.inputs()||{}
+for(const x of catalog){
+ if(x.cat==='Rooms')x.pic=parent.bbStudio?.photo(x.key)||''
+}
+
+async function inflateGLB(response) {
+  const data=await response.arrayBuffer()
+  const signature=new Uint8Array(data,0,2)
+  if(signature[0]===103&&signature[1]===108)return data
+  if(signature[0]!==31||signature[1]!==139||typeof DecompressionStream==='undefined')throw Error('This browser cannot read the model. Please use a recent browser.')
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).arrayBuffer()
+}
+
+async function getFile(item){
+ const parts={"gulab":["gulab-dba6350c6d2b29.bin","gulab-24f1fb6aae580a.bin","gulab-599fa6f7bf5943.bin","gulab-25fcc5cf4ac34c.bin","gulab-e9b302606c4495.bin"],"noor":["noor-188f35ca5c2831.bin","noor-08220ba0455446.bin","noor-eaf6fa527c157f.bin","noor-806d2316e1dbf0.bin","noor-030014b715ebba.bin","noor-764d87f7bb0646.bin","noor-0c9ad4c96eb473.bin","noor-11ff6038580264.bin","noor-1665dfcbe5d905.bin","noor-8ab16c674548b0.bin","noor-2555aa8ef67541.bin","noor-34af9ff99c8658.bin"]}
+ if(item.cat==='Rooms'){
+   const chunks=parts[item.key]
+   const data=[]
+   for(let i=0;i<chunks.length;i+=4){
+     data.push(...await Promise.all(chunks.slice(i,i+4).map(async name=>{
+       const piece=await fetch('/studio/'+name)
+       if(!piece.ok)throw new Error('Could not load this room.')
+       return piece.arrayBuffer()
+     })))
+   }
+   return inflateGLB(new Response(new Blob(data)))
+ }
+ const response=await fetch('/studio/model-'+encodeURIComponent(item.key)+'.glb')
+ if(!response.ok)throw new Error('Unable to load 3D view.')
+ return response.arrayBuffer()
+}
+if(initial.rooms){
+ document.querySelector('#filters').style.display='none'
+ document.querySelector('.titles h2').textContent='Styled rooms'
+ document.querySelector('#note').textContent='These are design concepts. Only the listed rental pieces count toward your estimate.'
+}else{
+ document.querySelector('#filters button:last-child').remove()
+}
+changeGroup(initial.rooms?'Rooms':'All')
+if(initial.item){
+ const i=view.findIndex(x=>x.key===initial.item)
+ if(i>0)pick(i)
+}
+parent.bbStudio?.ready(window)
+
+
+
+</script></body></html>
