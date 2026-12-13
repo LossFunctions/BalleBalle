@@ -251,6 +251,17 @@ export function DholCheckoutForm({
           <div className="mt-6 rounded-[1.6rem] border border-rose-300/70 bg-rose-50/80 p-4 text-sm leading-6 text-rose-900/82">
             {unavailableReason ??
               "Online payment is temporarily unavailable. Please contact us below."}
+            <a
+              className="mt-3 block font-semibold underline underline-offset-4"
+              href={`/?${new URLSearchParams({
+                view: "inquiry",
+                drums: selectedItems.map(({ id, quantity }) => `${id}:${quantity}`).join(","),
+                date: pickupDate,
+                method: fulfillmentMethod,
+              }).toString()}`}
+            >
+              Request these dhols by email
+            </a>
           </div>
         ) : null}
 

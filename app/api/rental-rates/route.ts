@@ -5,8 +5,19 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const ids = ["single-ivory", "double-mixed", "mirror-festival"];
   const headers = { "Cache-Control": "no-store" };
+  // Until inventory responds, the storefront offers an itemized inquiry.
+  // Never send an unverified setup to the payment page.
+  const fallback = () => Response.json({}, { headers });
+  if (!process.env.STRIPE_SECRET_KEY) return fallback();
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const products = await getDholProductsByIds(ids);
+    const products = await Promise.race([
+      getDholProductsByIds(ids),
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => resolve(null), 3200);
+      }),
+    ]);
+    if (!products) return fallback();
     return Response.json(
       Object.fromEntries(
         products.map(({ id, unitAmount, inventoryCount }) => [
@@ -17,6 +28,8 @@ export async function GET() {
       { headers },
     );
   } catch {
-    return Response.json({ error: "Rates unavailable" }, { status: 503, headers });
+    return fallback();
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }

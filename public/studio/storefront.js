@@ -348,7 +348,7 @@ function restoreSetup(){
 }
 const dholIds=new Set(['single-ivory','double-mixed','mirror-festival'])
 function directCheckout(){
- return !!qty()&&Object.entries(bag).every(([k,q])=>dholIds.has(k)&&q<=10&&(!rateStatus||rateStatus[k]?.available))
+ return !!qty()&&Object.entries(bag).every(([k,q])=>dholIds.has(k)&&q<=10&&rateStatus?.[k]?.available===true)
 }
 function checkoutUrl(date){
  const items=Object.entries(bag).map(([k,n])=>k+':'+n).join(',')
@@ -429,7 +429,7 @@ async function refreshRates(){
   if(update)$('#rentals').outerHTML=shop()
   if(panel.open){
    if(panel.classList.contains('cart'))showBag()
-   if(panel.classList.contains('dates')){
+   if(panel.classList.contains('dates')&&(update||directCheckout())){
      const date=$('#eventdate').value
      dateView();$('#eventdate').value=date;dateChanged()
    }
@@ -442,6 +442,24 @@ async function refreshRates(){
 function openRoute(){
  const p=new URLSearchParams(location.search),id=p.get('studio'),item=p.get('item')
  const view=p.get('view')||location.hash.slice(1)
+ if(view==='inquiry'){
+  const requested={}
+  for(const pair of (p.get('drums')||'').split(',')){
+   const [k,q]=pair.split(':')
+   if(dholIds.has(k)&&Number.isSafeInteger(+q)&&+q>0&&+q<=10)requested[k]=+q
+  }
+  if(Object.keys(requested).length){
+   bag=requested
+   method=p.get('method')==='delivery'?'delivery':'pickup'
+   saveSetup()
+   $$('.bagnum').forEach(n=>n.textContent=qty())
+   $$('[data-step]').forEach(el=>el.innerHTML=stepper(el.dataset.step))
+  }
+  if(!qty()){showBrowse();return}
+  dateView()
+  if(p.get('date')){$('#eventdate').value=p.get('date');dateChanged()}
+  return
+ }
  if(p.has('studio')){
   if(dholIds.has(id)||Object.hasOwn(stock,id))visitStudio('room',{item:id})
   else if(id==='new')visitStudio('collection')
@@ -616,6 +634,6 @@ applySetup.onclick=()=>{
 restoreSetup()
 renderPage()
 openRoute()
-refreshRates()
+if(new URLSearchParams(location.search).get('view')!=='inquiry')refreshRates()
 window.addEventListener('hashchange',openRoute)
 
