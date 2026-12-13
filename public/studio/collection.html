@@ -290,6 +290,7 @@ async function mode(flag){
  $('#spin').setAttribute('aria-pressed',flag)
  $('#still').setAttribute('aria-pressed',!flag)
  $('figure').classList.toggle('live',flag)
+ canvas.style.visibility='hidden'
  canvas.hidden=!flag;photo.hidden=flag;$('.tools').hidden=!flag
  $('#hint').hidden=!flag
  if(flag){
@@ -297,6 +298,7 @@ async function mode(flag){
   try{
    if(!engine)engine=makeRenderer()
    await engine.load(current())
+   if(ticket===pending&&live)canvas.style.visibility=''
   }catch(e){
    if(ticket!==pending)return
    mode(false);$('#hint').textContent='This browser could not open live 3D. You can still see its render.';$('#hint').hidden=false
@@ -306,6 +308,7 @@ async function mode(flag){
 function pick(index,move=false){
  selected=(index+view.length)%view.length
  const x=current()
+ photo.removeAttribute('src')
  photo.alt=x.title;photo.src=x.pic
  $('figure').style.setProperty('--bg','url('+x.pic+')')
  $('#position').textContent=(selected+1)+' / '+view.length
@@ -320,7 +323,7 @@ function pick(index,move=false){
  mode(live)
  if(move&&matchMedia('(max-width:770px)').matches)$('.viewer').scrollIntoView({block:'start'})
 }
-function changeGroup(g){
+function changeGroup(g,firstKey){
  group=g;view=catalog.filter(x=>group==='All'?x.cat!=='Rooms':x.cat===group)
  document.querySelectorAll('#filters button').forEach(el=>el.setAttribute('aria-pressed',el.textContent===g))
  $('.grid').replaceChildren(...view.map((item,i)=>{
@@ -328,7 +331,7 @@ function changeGroup(g){
   b.className='card';pic.src=item.pic;pic.alt='';pic.loading='lazy';b.append(pic,document.createTextNode(item.title))
   b.onclick=()=>pick(i,true);return b
  }))
- pick(0)
+ pick(Math.max(0,view.findIndex(x=>x.key===firstKey)))
 }
 groups.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>changeGroup(g);$('#filters').append(b)})
 $('#prev').onclick=()=>pick(selected-1)
@@ -350,7 +353,7 @@ async function inflateGLB(response) {
 }
 
 async function getFile(item){
- const parts={"gulab":["gulab-dba6350c6d2b29.bin","gulab-24f1fb6aae580a.bin","gulab-599fa6f7bf5943.bin","gulab-25fcc5cf4ac34c.bin","gulab-e9b302606c4495.bin"],"noor":["noor-188f35ca5c2831.bin","noor-08220ba0455446.bin","noor-eaf6fa527c157f.bin","noor-806d2316e1dbf0.bin","noor-030014b715ebba.bin","noor-764d87f7bb0646.bin","noor-0c9ad4c96eb473.bin","noor-11ff6038580264.bin","noor-1665dfcbe5d905.bin","noor-8ab16c674548b0.bin","noor-2555aa8ef67541.bin","noor-34af9ff99c8658.bin"]}
+ const parts={"gulab":["gulab-1acef5af6a1e5c.bin","gulab-881d8c2b2bee04.bin","gulab-f7ca4b188d7ad2.bin","gulab-d54d7762e44619.bin","gulab-9981ca9189daf8.bin"],"noor":["noor-6a9ff39f3c2b50.bin","noor-0d73a12cd6e03d.bin","noor-44f7f35c568c91.bin","noor-2554e525779411.bin","noor-3e6165774b6a04.bin","noor-1404b99b021c98.bin","noor-0dda0395cb56f2.bin","noor-d168543c36541c.bin","noor-cf319f67dde45b.bin","noor-5c54b2ad322b0d.bin","noor-0f572bba7b51ca.bin","noor-33ac76d44536d9.bin"]}
  if(item.cat==='Rooms'){
    const chunks=parts[item.key]
    const data=[]
@@ -374,11 +377,7 @@ if(initial.rooms){
 }else{
  document.querySelector('#filters button:last-child').remove()
 }
-changeGroup(initial.rooms?'Rooms':'All')
-if(initial.item){
- const i=view.findIndex(x=>x.key===initial.item)
- if(i>0)pick(i)
-}
+changeGroup(initial.rooms?'Rooms':'All',initial.item)
 parent.bbStudio?.ready(window)
 
 

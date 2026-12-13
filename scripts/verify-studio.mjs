@@ -63,3 +63,65 @@ for (const {key,cat} of studies) {
 assert(!site.includes('Sample prices')&&!site.includes('Design preview only.'));
 console.log('Verified six looks, all 58 rental variants, 93 studio models, 19 concepts and both assembled rooms.');
 
+
+// Keep the poster, the animation and the product views in agreement.
+const html = str('index.html');
+const hero = html.match(/<button id="projection"[^>]*>(.*?)<\/button>/s)?.[1];
+assert(hero?.includes('poster="'+media.rangStart+'"'),'Wrong first frame in the static hero');
+assert(hero?.includes('src="'+media.rang+'"'),'Wrong finished room in the static hero');
+const covered = new Set();
+const variants = fromLine(site,'groups');
+for(const [key,row] of Object.entries(stock)){
+  assert(variants[row.group].includes(key),'Missing color choice for '+key);
+  assert(media[row.img]?.startsWith('/studio/'),'Missing photo for '+key);
+  assert(!covered.has(media[row.img]),'Two products use the same photo at '+key);
+  covered.add(media[row.img]);
+  if(key.includes('bench-cloth')||row.group==='full-cushion-set')assert(fabrics[key],'Missing close-up for '+key);
+}
+for(const key of Object.keys(looks)){
+  assert(media[key] && media[key+'Start'] && media[key+'Film'],'Missing room media for '+key);
+  assert.equal(file(media[key+'Film'].slice(8)).toString('ascii',4,8),'ftyp','Invalid video for '+key);
+}
+if(process.argv.includes('--animation')){
+  // Optional pixel regression test. Decode to the same size for all six looks.
+  const {execFileSync}=await import('node:child_process');
+  const {fileURLToPath}=await import('node:url');
+  const width=440,height=352,frame=width*height*3;
+  const decode=key=>execFileSync('ffmpeg',[
+    '-v','error','-nostdin','-threads','2','-i',fileURLToPath(new URL(media[key].slice(8),base)),
+    '-filter_threads','1','-vf','scale=440:352:flags=area','-pix_fmt','rgb24','-f','rawvideo','-'
+  ],{maxBuffer:frame*110});
+  function change(one,two,regions=[[0,0,width,height]]){
+    let diff=0,count=0,large=0;
+    for(const [x1,y1,x2,y2] of regions){
+      for(let y=y1;y<y2;y++)for(let x=x1;x<x2;x++){
+        const offset=(y*width+x)*3;
+        let sum=0;
+        for(let c=offset;c<offset+3;c++)sum+=Math.abs(one[c]-two[c]);
+        count++;
+        diff+=sum;
+        if(sum>105)large++;
+      }
+    }
+    return {mean:diff/(3*count),large:large/count};
+  }
+  // The bench is stationary during these frames. Exclude objects falling in front of it.
+  const checks={
+    rang:[40,[[126,236,173,302],[265,236,311,302]]],
+    blush:[52,[[147,238,165,296],[289,245,302,289]]],
+    saffron:[44,[[128,223,165,267],[273,223,303,267]]]
+  };
+  for(const name of Object.keys(looks)){
+    const clip=decode(name+'Film'),count=clip.length/frame;
+    assert.equal(count,97,'Unexpected frame count in '+name);
+    const at=i=>clip.subarray(i*frame,(i+1)*frame);
+    assert(change(at(0),decode(name+'Start')).mean<8,'Opening poster mismatch in '+name);
+    assert(change(at(count-1),decode(name)).mean<8,'Finished room mismatch in '+name);
+    if(checks[name]){
+      const [i,regions]=checks[name];
+      const jump=change(at(i-1),at(i),regions);
+      assert(jump.large<.06,name+' bench changed between frames '+(i-1)+' and '+i);
+    }
+    console.log(name+' · '+count+' frames, both posters matched');
+  }
+}
