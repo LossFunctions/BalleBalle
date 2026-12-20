@@ -82,6 +82,48 @@ for(const key of Object.keys(looks)){
   assert(media[key] && media[key+'Start'] && media[key+'Film'],'Missing room media for '+key);
   assert.equal(file(media[key+'Film'].slice(8)).toString('ascii',4,8),'ftyp','Invalid video for '+key);
 }
+
+// A successful play must never swap the video for a differently rendered still.
+// Exercise the site's actual controller without downloading a browser in CI.
+const controller=new Script(site.slice(site.indexOf('let playback='),site.indexOf('function selectLook(')));
+for(const mode of ['autoplay','reduce','saveData','blocked']){
+  const classes=new Set(['preplay']);
+  const listeners={},button={hidden:true};
+  const video={
+    ended:false,currentTime:0,
+    addEventListener(type,callback){listeners[type]=callback},
+    getAttribute(key){return this[key]},
+    play(){this.ended=false;return mode==='blocked'?Promise.reject(new Error('Autoplay refused')):Promise.resolve()}
+  };
+  const frame={classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}};
+  const context={
+    $:selector=>({'#movie':video,'.frame':frame,'.replay':button})[selector],
+    activeLook:()=>({img:'rang'}),asset:media,reduced:{matches:mode==='reduce'},
+    navigator:{connection:{saveData:mode==='saveData'}}
+  };
+  controller.runInNewContext(context);
+  context.motionController();
+  await Promise.resolve();
+  assert(!classes.has('preplay'));
+  if(mode!=='autoplay'){
+    assert(!classes.has('show-film')&&!button.hidden,mode+' must display the fallback');
+    if(mode!=='blocked')assert(!video.src,mode+' must skip downloading the movie');
+    continue;
+  }
+  assert.equal(video.src,media.rangFilm);
+  assert(classes.has('show-film')&&button.hidden);
+  video.ended=true;
+  video.currentTime=97/30;
+  await listeners.ended();
+  assert(classes.has('show-film')&&!button.hidden,'Ending playback must only reveal Replay');
+  assert.equal(video.currentTime,97/30);
+  context.runMovie();
+  assert(classes.has('show-film')&&button.hidden&&video.currentTime===0);
+  listeners.error();
+  assert(!classes.has('show-film')&&!button.hidden,'Failed playback needs a usable still');
+}
+console.log('Verified the held frame, replay, reduced motion, data saving and playback fallbacks.');
+
 if(process.argv.includes('--animation')){
   // Optional pixel regression test. Decode to the same size for all six looks.
   const {execFileSync}=await import('node:child_process');
@@ -112,11 +154,19 @@ if(process.argv.includes('--animation')){
     saffron:[44,[[128,223,165,267],[273,223,303,267]]]
   };
   for(const name of Object.keys(looks)){
+    const movie=fileURLToPath(new URL(media[name+'Film'].slice(8),base));
+    const stream=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0',
+      '-show_entries','stream=color_primaries,color_transfer,color_space','-of','json',movie])).streams[0];
+    assert.deepEqual([stream.color_primaries,stream.color_transfer,stream.color_space],
+      ['bt709','iec61966-2-1','bt709'],name+' must preserve the sRGB render');
     const clip=decode(name+'Film'),count=clip.length/frame;
     assert.equal(count,97,'Unexpected frame count in '+name);
     const at=i=>clip.subarray(i*frame,(i+1)*frame);
     assert(change(at(0),decode(name+'Start')).mean<8,'Opening poster mismatch in '+name);
-    assert(change(at(count-1),decode(name)).mean<8,'Finished room mismatch in '+name);
+    assert(change(at(count-1),decode(name)).mean<2,'Finished room mismatch in '+name);
+    for(let i=count-2;i<count;i++){
+      assert(change(at(i-1),at(i)).mean<.25,'Unexpected shift at the end of '+name);
+    }
     if(checks[name]){
       const [i,regions]=checks[name];
       const jump=change(at(i-1),at(i),regions);

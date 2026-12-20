@@ -80,12 +80,12 @@ p{font-size:clamp(16px,1.28cqw,20px);line-height:1.62;color:var(--text);font-wei
 .stage:before{content:"";inset:max(-7px,-.44cqw);border:1px solid #cf9456}
 .frame{isolation:isolate;background:#eadbc3}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame video{opacity:0;pointer-events:none;transition:opacity .25s ease-in}
-.frame.rolling video{opacity:1;transition:none}
-.frame.rolling .finished{visibility:hidden}
+.frame video{visibility:hidden;pointer-events:none}
+.frame.show-film video{visibility:visible}
+.frame.show-film .finished{visibility:hidden}
 /* Before the controller attaches, only show the opening frame. */
 @media(prefers-reduced-motion:no-preference){
- .frame.preplay video{opacity:1;transition:none}
+ .frame.preplay video{visibility:visible}
  .frame.preplay .finished{visibility:hidden}
 }
 .replay{position:absolute;right:4.1%;top:5.35%;color:#51152b;width:44px;height:44px;display:grid;place-items:center;border-radius:100%;animation:arrive .35s ease-out}
@@ -309,7 +309,7 @@ dialog .btn,dialog .uline{font-size:14px}.actions .btn{padding-inline:14px}
 
 #projection{position:absolute;inset:0;display:block;height:100%;width:100%;cursor:zoom-in;outline-offset:-5px}
 #projection:active{transform:none}
-.frame.rolling #projection{cursor:default}
+.frame:has(.replay[hidden]) #projection{cursor:default}
 .replay{z-index:2}
 .looks{gap:clamp(20px,2.28cqw,41px)}
 .looks button{padding-inline:2px}
@@ -552,5 +552,5 @@ button[data-photo][aria-pressed="true"]{border-color:var(--main);color:var(--mai
 <dialog id="panel" aria-labelledby="paneltitle" data-theme="a"><div id="panelinner"></div></dialog>
 <div role="status" id="announce" class="visuallyhidden"></div>
 <noscript><style>#viewport{display:none}</style><article style="max-width:1100px;margin:auto;padding:20px"><h1>Balle Balle</h1><p>Mehndi, Dholki and Mayoun rentals in New York. Enable JavaScript to build your setup, or <a href="mailto:umihuss@gmail.com">contact us about a rental</a>.</p><h2>Rang</h2><img loading="lazy" width="100%" src="/studio/eba08034d8c5a6.webp" alt="rang rental look"><h2>Emerald</h2><img loading="lazy" width="100%" src="/studio/aa9d0eed5d8526.webp" alt="emerald rental look"><h2>Blush</h2><img loading="lazy" width="100%" src="/studio/6d51c6e0bac8f0.webp" alt="blush rental look"><h2>Saffron</h2><img loading="lazy" width="100%" src="/studio/a9bacf0231dfa2.webp" alt="saffron rental look"><h2>Gulab</h2><img loading="lazy" width="100%" src="/studio/30f86af4104c46.webp" alt="gulab rental look"><h2>Noor</h2><img loading="lazy" width="100%" src="/studio/741504eb8172f7.webp" alt="noor rental look"></article></noscript>
-<script src="/studio/storefront.js"></script>
+<script src="/studio/storefront.js?v=room-playback-2"></script>
 </body></html>

@@ -1,5 +1,5 @@
 
-const asset={"rangFilm":"/studio/1d0b26ca634b4f.mp4","rangStart":"/studio/4994b083580e9c.webp","rang":"/studio/eba08034d8c5a6.webp","emeraldFilm":"/studio/442974cf99c9de.mp4","emeraldStart":"/studio/ee9b4a43c8efa1.webp","emerald":"/studio/aa9d0eed5d8526.webp","blushFilm":"/studio/3bd09879d1acf4.mp4","blushStart":"/studio/049f9e422a6db5.webp","blush":"/studio/6d51c6e0bac8f0.webp","saffronFilm":"/studio/d82585f64cd504.mp4","saffronStart":"/studio/da98d138c07b4f.webp","saffron":"/studio/a9bacf0231dfa2.webp","gulabFilm":"/studio/a79ea6add4d33c.mp4","gulabStart":"/studio/d44b6b41f3c110.webp","gulab":"/studio/30f86af4104c46.webp","noorFilm":"/studio/9faba990d382d1.mp4","noorStart":"/studio/35d88e63b5c05b.webp","noor":"/studio/741504eb8172f7.webp","backdrop-style-2":"/studio/a87a5ac42e621f.webp","bench":"/studio/2b0a951b49091e.webp","blue":"/studio/f7050159c468ed.webp","boucle":"/studio/5a96b73e385801.webp","chair":"/studio/ff8916a789734a.webp","cloth":"/studio/4e9704e811cc41.webp","curtain-set--beige":"/studio/2879d820d0fdf4.webp","curtain-set--black":"/studio/36c489cdfa3ca3.webp","curtain-set--champagne":"/studio/3fbf048d520093.webp","curtain-set--dark-blue":"/studio/a30ad7b9485a2b.webp","curtain-set--dark-green":"/studio/517813d2391994.webp","curtain-set--dark-red":"/studio/e9797df18d6334.webp","curtain-set--green":"/studio/cc15729c7f9bee.webp","curtain-set--grey":"/studio/d6e460ef47177a.webp","curtain-set--ivory":"/studio/4347db5c37ea1a.webp","curtain-set--light-blue":"/studio/412cfdc9478bef.webp","curtain-set--light-pink":"/studio/9e2c4d99a0add6.webp","curtain-set--light-yellow":"/studio/be0ec44c7dd0f8.webp","curtain-set--pink":"/studio/26647a405e0696.webp","curtain-set--purple":"/studio/6fdbc510cef7db.webp","curtain-set--red":"/studio/c69cf53496c271.webp","curtain-set--white":"/studio/10e84a8cbe6003.webp","curtain-set--yellow":"/studio/e3cc34ff4f9917.webp","five":"/studio/5a967daf9fbd3e.webp","garland-1":"/studio/941d20ecf3c5ca.webp","garland-2--dark-pink":"/studio/01a70556265b66.webp","garland-2--green":"/studio/5b309dea7e24a0.webp","garland-2--light-pink":"/studio/443d90c00533e5.webp","garland-2--orange":"/studio/5b7e7dcfd4d41e.webp","garland-2--red":"/studio/62b427f44a1f34.webp","garland-2--yellow":"/studio/1a9e3feed54186.webp","garland-3--green":"/studio/a7290c04a79756.webp","garland-3--light-blue":"/studio/3fad281e3a8aa9.webp","garland-3--orange":"/studio/68531696818b6f.webp","garland-3--pink":"/studio/13582851dab81d.webp","garland-3--red":"/studio/716a16616b6363.webp","garland-3--teal":"/studio/860e9352c1048f.webp","garland-3--yellow":"/studio/ff345b59fda923.webp","garland-4--green":"/studio/0cde5c1d3903eb.webp","garland-4--orange":"/studio/5a046ea4fd1477.webp","garland-4--pink":"/studio/c5bcaafaeaf194.webp","garland-4--red":"/studio/86ecdcae2195ac.webp","garland-4--yellow":"/studio/d0a199288655db.webp","garland-5--mango":"/studio/160fd97668e88e.webp","garland-5--orange":"/studio/ecf9b407c621ad.webp","garland-5--yellow":"/studio/8c4db7c8aa3cd5.webp","ivory":"/studio/224063716b5dd7.webp","mini":"/studio/6cc3cadf29fc8c.webp","orange":"/studio/30fddbbbf3a511.webp","phulkari-bench-cloth--brick-mix":"/studio/54c605aec77c1d.webp","phulkari-bench-cloth--green-mix":"/studio/6fb7d264febfc6.webp","phulkari-bench-cloth--olive-mix":"/studio/af1107c1e70b4d.webp","phulkari-bench-cloth--rose-mix":"/studio/a20409ee476669.webp","pink":"/studio/5706b608f608e0.webp","stand":"/studio/abd4875cc1ad9d.webp","teal":"/studio/cde6836943a3a2.webp","white-folding-chair":"/studio/89c218eb01cc2f.webp","yellow":"/studio/ae8b8f6d96dbaa.webp","macroNoor":"/studio/a162908572b6c7.webp","macroGulab":"/studio/91be34679a43f7.webp","focusGold":"/studio/1cb4bb3ee4a044.webp","focusRose":"/studio/abbd0d33619591.webp","focusBowl":"/studio/3d8954e4ff3a33.webp","focusPotli":"/studio/2cd81d38c6c5bf.webp","focusSticks":"/studio/cb847912fe2cf1.webp","focusSeat":"/studio/42d89b7395245e.webp","detail":"/studio/5d498eff49cf59.webp","macroBloom":"/studio/c1de73fab077ff.webp","macroSaffron":"/studio/320664c8cc2034.webp","macroGreen":"/studio/8514613c54ab4c.webp","standard":"/studio/fa8a9012c21988.webp","drumScale":"/studio/645a1c26b0e5a5.webp","thaalScale":"/studio/4fca653c2b173e.webp","parasolScale":"/studio/385028d1c987f1.webp","single-ivoryStudio":"/studio/room-proof-single-ivory.jpg","double-mixedStudio":"/studio/room-proof-double-mixed.jpg","mirror-festivalStudio":"/studio/room-proof-mirror-festival.jpg","ivoryReverse":"/studio/room-proof-reverse.jpg"};
+const asset={"rangFilm":"/studio/c86f0135379680.mp4","rangStart":"/studio/4994b083580e9c.webp","rang":"/studio/eba08034d8c5a6.webp","emeraldFilm":"/studio/b6e6172d2add52.mp4","emeraldStart":"/studio/ee9b4a43c8efa1.webp","emerald":"/studio/aa9d0eed5d8526.webp","blushFilm":"/studio/7642ebdc28c3de.mp4","blushStart":"/studio/049f9e422a6db5.webp","blush":"/studio/6d51c6e0bac8f0.webp","saffronFilm":"/studio/0a3a176fdd18a6.mp4","saffronStart":"/studio/da98d138c07b4f.webp","saffron":"/studio/a9bacf0231dfa2.webp","gulabFilm":"/studio/67070229effc46.mp4","gulabStart":"/studio/d44b6b41f3c110.webp","gulab":"/studio/30f86af4104c46.webp","noorFilm":"/studio/25166508a1df28.mp4","noorStart":"/studio/35d88e63b5c05b.webp","noor":"/studio/741504eb8172f7.webp","backdrop-style-2":"/studio/a87a5ac42e621f.webp","bench":"/studio/2b0a951b49091e.webp","blue":"/studio/f7050159c468ed.webp","boucle":"/studio/5a96b73e385801.webp","chair":"/studio/ff8916a789734a.webp","cloth":"/studio/4e9704e811cc41.webp","curtain-set--beige":"/studio/2879d820d0fdf4.webp","curtain-set--black":"/studio/36c489cdfa3ca3.webp","curtain-set--champagne":"/studio/3fbf048d520093.webp","curtain-set--dark-blue":"/studio/a30ad7b9485a2b.webp","curtain-set--dark-green":"/studio/517813d2391994.webp","curtain-set--dark-red":"/studio/e9797df18d6334.webp","curtain-set--green":"/studio/cc15729c7f9bee.webp","curtain-set--grey":"/studio/d6e460ef47177a.webp","curtain-set--ivory":"/studio/4347db5c37ea1a.webp","curtain-set--light-blue":"/studio/412cfdc9478bef.webp","curtain-set--light-pink":"/studio/9e2c4d99a0add6.webp","curtain-set--light-yellow":"/studio/be0ec44c7dd0f8.webp","curtain-set--pink":"/studio/26647a405e0696.webp","curtain-set--purple":"/studio/6fdbc510cef7db.webp","curtain-set--red":"/studio/c69cf53496c271.webp","curtain-set--white":"/studio/10e84a8cbe6003.webp","curtain-set--yellow":"/studio/e3cc34ff4f9917.webp","five":"/studio/5a967daf9fbd3e.webp","garland-1":"/studio/941d20ecf3c5ca.webp","garland-2--dark-pink":"/studio/01a70556265b66.webp","garland-2--green":"/studio/5b309dea7e24a0.webp","garland-2--light-pink":"/studio/443d90c00533e5.webp","garland-2--orange":"/studio/5b7e7dcfd4d41e.webp","garland-2--red":"/studio/62b427f44a1f34.webp","garland-2--yellow":"/studio/1a9e3feed54186.webp","garland-3--green":"/studio/a7290c04a79756.webp","garland-3--light-blue":"/studio/3fad281e3a8aa9.webp","garland-3--orange":"/studio/68531696818b6f.webp","garland-3--pink":"/studio/13582851dab81d.webp","garland-3--red":"/studio/716a16616b6363.webp","garland-3--teal":"/studio/860e9352c1048f.webp","garland-3--yellow":"/studio/ff345b59fda923.webp","garland-4--green":"/studio/0cde5c1d3903eb.webp","garland-4--orange":"/studio/5a046ea4fd1477.webp","garland-4--pink":"/studio/c5bcaafaeaf194.webp","garland-4--red":"/studio/86ecdcae2195ac.webp","garland-4--yellow":"/studio/d0a199288655db.webp","garland-5--mango":"/studio/160fd97668e88e.webp","garland-5--orange":"/studio/ecf9b407c621ad.webp","garland-5--yellow":"/studio/8c4db7c8aa3cd5.webp","ivory":"/studio/224063716b5dd7.webp","mini":"/studio/6cc3cadf29fc8c.webp","orange":"/studio/30fddbbbf3a511.webp","phulkari-bench-cloth--brick-mix":"/studio/54c605aec77c1d.webp","phulkari-bench-cloth--green-mix":"/studio/6fb7d264febfc6.webp","phulkari-bench-cloth--olive-mix":"/studio/af1107c1e70b4d.webp","phulkari-bench-cloth--rose-mix":"/studio/a20409ee476669.webp","pink":"/studio/5706b608f608e0.webp","stand":"/studio/abd4875cc1ad9d.webp","teal":"/studio/cde6836943a3a2.webp","white-folding-chair":"/studio/89c218eb01cc2f.webp","yellow":"/studio/ae8b8f6d96dbaa.webp","macroNoor":"/studio/a162908572b6c7.webp","macroGulab":"/studio/91be34679a43f7.webp","focusGold":"/studio/1cb4bb3ee4a044.webp","focusRose":"/studio/abbd0d33619591.webp","focusBowl":"/studio/3d8954e4ff3a33.webp","focusPotli":"/studio/2cd81d38c6c5bf.webp","focusSticks":"/studio/cb847912fe2cf1.webp","focusSeat":"/studio/42d89b7395245e.webp","detail":"/studio/5d498eff49cf59.webp","macroBloom":"/studio/c1de73fab077ff.webp","macroSaffron":"/studio/320664c8cc2034.webp","macroGreen":"/studio/8514613c54ab4c.webp","standard":"/studio/fa8a9012c21988.webp","drumScale":"/studio/645a1c26b0e5a5.webp","thaalScale":"/studio/4fca653c2b173e.webp","parasolScale":"/studio/385028d1c987f1.webp","single-ivoryStudio":"/studio/room-proof-single-ivory.jpg","double-mixedStudio":"/studio/room-proof-double-mixed.jpg","mirror-festivalStudio":"/studio/room-proof-mirror-festival.jpg","ivoryReverse":"/studio/room-proof-reverse.jpg"};
 function flower(type='a',size=36){
 const a=type==='a',c=type==='c',b=type==='b',N=c?9:b?12:8;
 const shape=c?'M-4.4 1 C-18-17 -3-29 3-22 S10-9 3 1Z':b?'M0 -4C-8 -10 -4 -16 0 -23C4 -16 8 -10 0 -4Z':'M-1 -4Q-11 -11 -6.1 -17.5Q-2.4 -18 0 -23Q2.4 -18 6.1 -17.5Q11 -11 1 -4Z'
@@ -219,44 +219,45 @@ function resetRotation(){
   words[wordIndex].classList.add('here')
  },4400)
 }
-// Each selected look owns its own poster, movie and finished room.
+// Keep the same video surface through the last frame. The separate room
+// image is for visitors who skip motion or cannot play the movie.
 let playback=0
+function showStill(m){
+ if(m!==$('#movie'))return
+ ++playback
+ $('.frame').classList.remove('show-film')
+ $('.replay').hidden=false
+}
 function motionController(){
  const m=$('#movie')
  if(!m)return
  const frame=$('.frame'),button=$('.replay')
- const image=frame.querySelector('.finished')
- async function finish(){
-  const attempt=playback
-  // Keep the last video frame visible while a slower connection gets the still.
-  if(m.ended&&!image.complete&&image.decode){
-    try{await image.decode()}catch{}
-  }
-  if(m!==$('#movie')||attempt!==playback)return
-  if(!m.ended||image.naturalWidth)frame.classList.remove('rolling')
-  button.hidden=false
- }
  m.muted=true
- m.addEventListener('ended',finish)
- m.addEventListener('error',finish)
- if(reduced.matches||navigator.connection?.saveData)finish()
+ m.addEventListener('ended',()=>{
+  if(m===$('#movie')&&m.ended)button.hidden=false
+ })
+ m.addEventListener('error',()=>showStill(m))
+ if(reduced.matches||navigator.connection?.saveData)showStill(m)
  else runMovie()
  frame.classList.remove('preplay')
+}
+function playFilm(m){
+ const attempt=++playback
+ m.play()?.catch(error=>{
+  if(attempt!==playback)return
+  if(error?.name==='AbortError'&&(document.hidden||studioPanel.open))return
+  showStill(m)
+ })
 }
 function runMovie(){
  const m=$('#movie')
  if(!m)return
- const frame=$('.frame'),button=$('.replay'),attempt=++playback
- if(!m.getAttribute('src'))m.src=asset[activeLook().img+'Film']
+ if(m.error||!m.getAttribute('src'))m.src=asset[activeLook().img+'Film']
  if(m.ended||m.currentTime>0)m.currentTime=0
  m.muted=true
- button.hidden=true
- frame.classList.add('rolling')
- m.play()?.catch(()=>{
-  if(m!==$('#movie')||attempt!==playback)return
-  frame.classList.remove('rolling')
-  button.hidden=false
- })
+ $('.replay').hidden=true
+ $('.frame').classList.add('show-film')
+ playFilm(m)
 }
 function selectLook(i){
  if(!looks[i])return
@@ -265,7 +266,7 @@ function selectLook(i){
  $('.roomintro [data-act="look"]').textContent=activeLook().concept?'View rentals':'See this package'
  const prior=$('#movie')
  if(prior)prior.pause()
- $('.frame').classList.remove('rolling')
+ $('.frame').classList.remove('show-film')
  $('#projection').innerHTML=projection()
  $$('.looks button').forEach(b=>b.setAttribute('aria-pressed',sel(+b.dataset.lookpick,i)))
  $('#rentals').outerHTML=shop()
@@ -305,17 +306,16 @@ function visibilityChanged(){
   if(wasPlaying)m.pause()
  }else{
   resetRotation()
-  if(wasPlaying&&!reduced.matches)$('#movie').play()?.catch(()=>{$('.frame').classList.remove('rolling');$('.replay').hidden=false})
+  if(wasPlaying&&!reduced.matches)playFilm($('#movie'))
   wasPlaying=false
  }
 }
 function motionPreference(){
  resetRotation()
  if(reduced.matches){
-  ++playback
-  $('#movie').pause()
-  $('.frame').classList.remove('rolling')
-  $('.replay').hidden=false
+  const m=$('#movie')
+  m.pause()
+  showStill(m)
  }
 }
 function tabs(curr,attr='filter'){
@@ -635,7 +635,7 @@ studioPanel.addEventListener('close',()=>{
  ++loadId
  activeStudio='';roomOpened=false;roomDraft=null;previewFrame=null
  studioBody.replaceChildren()
- if(pausedFilm&&pausedFilm===$('#movie')&&!reduced.matches)pausedFilm.play()?.catch(()=>{})
+ if(pausedFilm&&pausedFilm===$('#movie')&&!reduced.matches)playFilm(pausedFilm)
  pausedFilm=null
 })
 applySetup.onclick=()=>{
