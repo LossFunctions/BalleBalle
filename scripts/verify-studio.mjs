@@ -51,6 +51,31 @@ function checkGlb(id,b) {
     assert(doc.materials.some(mat=>mat.name.includes('brass')),id);
   }
 }
+// Use the actual layout, including styling pieces that must stay out of checkout.
+const mounts = fromLine(room,'mounts');
+const setups = fromLine(site,'previews');
+const buildRoom = new Script(embedded(room).split('/* Small WebGL')[0]+'\nlayout').runInNewContext();
+for(const key of Object.keys(mounts)){
+  assert(!Object.hasOwn(stock,key));
+  checkGlb(key,gunzipSync(file('room-asset-'+key+'.glb.gz')));
+}
+for(const look of ['emerald','saffron']){
+  const cart = {...looks[look],...setups[look]};
+  const {objects,setupMeters}=buildRoom(rows,cart);
+  const installed=objects.filter(({key})=>Object.hasOwn(mounts,key));
+  assert.equal(installed.length,look==='emerald'?2:3);
+  assert(!objects.some(({key})=>key.startsWith('umbrella-')));
+  assert(installed.every(({p})=>p[1]>3));
+  assert(Math.abs(installed.at(-1).p[0]+installed[0].p[0])<1e-6);
+  assert(Number.isFinite(setupMeters.width));
+  if(look==='saffron')assert.equal(installed[1].key,'hanging--umbrella-1');
+  assert(!buildRoom(rows,setups[look]).objects.some(({key})=>Object.hasOwn(mounts,key)));
+}
+for(const [key,width] of [['mehndi',75.6],['dholki',45.8]]){
+  const {bounds}=studies.find(row=>row.key===key);
+  assert(Math.abs((bounds[1][0]-bounds[0][0])/.0254-width)<.05);
+  assert(!Object.hasOwn(stock,key));
+}
 for (const {key,role} of rows) {
   checkGlb(key,gunzipSync(file('room-asset-'+key+'.glb.gz')));
   if(role!=='part')assert(file('room-proof-'+key+'.jpg').length>100,key);
