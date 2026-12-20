@@ -442,7 +442,18 @@ dialog .btn,dialog .uline{font-size:14px}.actions .btn{padding-inline:14px}
 .bb-tools{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0}
 .bb-tools .sub{margin:0}.bb-tools .opensizes{margin:0}
 .bb-all,.viewidea .uline{margin:10px 0 12px}.bookactions{flex-wrap:wrap}
-.bb-pack3d{margin:0 0 15px}
+.bb-includes h3{font:var(--weight) 25px/1.22 var(--heading);margin:0 0 14px}
+.bb-includes dl{display:flex;margin:0 0 14px;padding:16px 7px;background:var(--warm);border-radius:12px}
+.bb-includes dl div{flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-end;text-align:center;min-width:0;gap:6px;padding:0 4px}
+.bb-includes dl div+div{border-left:1px solid var(--line)}
+.bb-includes dt{font:500 12px/1.35 var(--sans);color:var(--text);text-wrap:balance}
+.bb-includes dd{margin:0;font:var(--weight) 26px/1 var(--heading)}
+.bb-includes p{font-size:14px;line-height:1.55;color:var(--text);margin:0 0 10px}
+.bb-includes summary{font-size:14px;cursor:pointer;font-weight:600;min-height:32px}
+.bb-packviews{display:flex;flex-wrap:wrap;gap:6px 21px;border-bottom:1px solid var(--line);padding:4px 0 16px;margin-bottom:16px}
+.bb-packviews button{font-size:14px;min-height:36px}
+.line>div:first-of-type{min-width:0;overflow-wrap:anywhere}
+@media(max-width:380px){.bb-includes dl{display:grid;grid-template-columns:1fr 1fr;row-gap:13px}.bb-includes dl div:nth-child(odd){border:0}}
 #bb-studio{padding:0;margin:auto;width:min(97vw,1740px);height:min(95dvh,1340px);max-height:100dvh;max-width:100vw;overflow:hidden;border-radius:16px;box-shadow:0 24px 80px #21080f33}
 #bb-studio[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #bb-studio button{font:650 14px/1.2 var(--sans);cursor:pointer;white-space:nowrap;padding:12px 17px;border-radius:99px;color:var(--main)}
@@ -552,5 +563,5 @@ button[data-photo][aria-pressed="true"]{border-color:var(--main);color:var(--mai
 <dialog id="panel" aria-labelledby="paneltitle" data-theme="a"><div id="panelinner"></div></dialog>
 <div role="status" id="announce" class="visuallyhidden"></div>
 <noscript><style>#viewport{display:none}</style><article style="max-width:1100px;margin:auto;padding:20px"><h1>Balle Balle</h1><p>Mehndi, Dholki and Mayoun rentals in New York. Enable JavaScript to build your setup, or <a href="mailto:umihuss@gmail.com">contact us about a rental</a>.</p><h2>Rang</h2><img loading="lazy" width="100%" src="/studio/eba08034d8c5a6.webp" alt="rang rental look"><h2>Emerald</h2><img loading="lazy" width="100%" src="/studio/f93c7086392e53.webp" alt="emerald rental look"><h2>Blush</h2><img loading="lazy" width="100%" src="/studio/6d51c6e0bac8f0.webp" alt="blush rental look"><h2>Saffron</h2><img loading="lazy" width="100%" src="/studio/a9bacf0231dfa2.webp" alt="saffron rental look"><h2>Gulab</h2><img loading="lazy" width="100%" src="/studio/30f86af4104c46.webp" alt="gulab rental look"><h2>Noor</h2><img loading="lazy" width="100%" src="/studio/741504eb8172f7.webp" alt="noor rental look"></article></noscript>
-<script src="/studio/storefront.js?v=canopy-2"></script>
+<script src="/studio/storefront.js?v=fit-3"></script>
 </body></html>

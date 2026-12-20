@@ -488,6 +488,11 @@ function layout(rows,cart,fill='reference') {
   const panels=drapes.flatMap(k=>[k,k]);
   for(let i=0;i<rails;i++){
     const parts=panels.filter((_,j)=>Math.floor(j/2)%rails===i);
+    // Match the navy center field of the finished Noor room, regardless of cart order.
+    const navy='curtain-set--dark-blue',red='curtain-set--dark-red';
+    if(parts.length===4&&parts.filter(k=>k===navy).length===2&&parts.filter(k=>k===red).length===2){
+      parts.splice(0,4,red,navy,navy,red);
+    }
     const pairs=parts.length/2;
     const run=models.get('curtain-set--ivory').dimensions.inches.run*.0254;
     if(pairs>2)warnings.push('More than two curtain sets on one rail. Extra panels overlap in this preview.');
@@ -560,6 +565,7 @@ function layout(rows,cart,fill='reference') {
     const x=outer+(pair%2?1.382:.768);
     add(key,side(j)*x,0,front+1.31+(pair%2?0:.181)+row*.64,j*1.09,fillScale);
   });
+  const roundPositions=objects.filter(o=>o.key.startsWith('full-cushion-set--'));
   free.forEach((name,j)=>{
     const s=side(j),row=Math.floor(j/2);
     const n=Math.floor(row/2);
@@ -567,13 +573,16 @@ function layout(rows,cart,fill='reference') {
     const x=outer+(row%2?1.382:.786);
     const z=front+(row%2?1.235:1.395)+extra;
     const supported=j<rounds.length;
-    add('pillow-'+name,s*x,supported?top(rounds[j])*fillScale[1]-.016:0,z, -s*.48+(n%2)*.12);
+    // A free pillow follows the cushion underneath, including a second row of drums.
+    const base=roundPositions[j];
+    add('pillow-'+name,base?base.p[0]:s*x,supported?top(rounds[j])*fillScale[1]-.016:0,base?base.p[2]-.06:z, -s*.48+(n%2)*.12);
   });
   const studies=list('studies'),plates=studies.filter(s=>s.startsWith('thaal')),parasols=studies.filter(s=>s.startsWith('umbrella'));
   plates.forEach((key,j)=>add(key,center(j%2,j===plates.length-1&&j%2===0?1:2)*.398,0,1.51+Math.floor(j/2)*.425,j));
   // Two canopy ties sit just inboard of the posts. Saffron has a third,
   // lower center canopy. Keep individual studies and unmounted pieces intact.
   const hanging=stands.length?parasols.slice(0,3):[];
+  if(hanging.length)warnings.push('Styling only. Confirm separate support for overhead décor.');
   const loose=parasols.slice(hanging.length);
   if(hanging.length===3 && hanging[0]==='umbrella-1') [hanging[0],hanging[1]]=[hanging[1],hanging[0]];
   // center() yields ±0.5 for a pair, so pitch is the full center-to-center distance.
@@ -768,7 +777,7 @@ const index=studioModels(catalog);
 const presets={showcase,standard,festival,macro:showcase,detail:{...showcase,'thaal-1':1,'thaal-2':1},empty:{}};
 const labels={showcase:'Marigold & silk',macro:'Garland detail',standard:'Standard Package',festival:'Emerald study',detail:'Seating study',empty:'Empty room',custom:'Your room'};
 const categories={garlands:'Garlands',backdrop:'Backdrop stands',curtains:'Curtains',bench:'Benches','bench-cloth':'Bench cloths','floor-cushions':'Cushions',dhol:'Dhols','add-ons':'Guest chairs',studies:'Umbrellas & thaal concepts',cart:'Current selection'};
-const info={garlands:'One unit hangs one full strand. Use Inspect for a close look.',curtains:'Two panels per set. One set has light folds. Two sets gather more deeply on the same rail.','floor-cushions':'One square set adds five pillows. Each round floor cushion is a single unit.',studies:'Design studies only. These never enter the site package.',cart:'Quantities are per rental unit. The preview includes any studies selected separately.'};
+const info={garlands:'One unit hangs one full strand. Use Inspect for a close look.',curtains:'Two panels per set. One set has light folds. Two sets gather more deeply on the same rail.','floor-cushions':'Each square set includes five filled pillows. A round cushion includes one insert and one 22″ cover.',studies:'Design studies only. These never enter the site package.',cart:'Quantities are per rental unit. The preview includes any studies selected separately.'};
 const canvas=document.querySelector('canvas');
 const embedded=window.parent!==window&&new URLSearchParams(location.search).has('embed');
 const statusEl=el('status');
@@ -901,10 +910,15 @@ async function show(reset=true){
       if(proofs.has(isolate||current))still();
       else if(!isolate&&parent.bbStudio&&Object.hasOwn(parent.bbStudio.inputs().looks,current)){
         live=false;closeup=false;
-        el('proof').src=parent.bbStudio.photo(current);
-        el('proof').alt=labels[current]+' styling reference';
+        const rentalOnly=current.startsWith('included-');
+        // Never show excluded pieces as a fallback for a rental-only layout.
+        const reference=parent.bbStudio.photo(current);
+        const target=el('proof');
+        target.src=reference;
+        target.alt=labels[current].replace(' · Rentals only','')+' · Full styling reference';
         modeButtons();
-        el('label').textContent='Styling reference';
+        el('label').textContent=rentalOnly?'Full styling photo · See the list for included rentals':'Styling reference';
+        el('hint').textContent='Select Live 3D to try the interactive view again.';
       }
       statusEl.textContent=err.message;
     }
