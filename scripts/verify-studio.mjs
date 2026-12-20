@@ -67,6 +67,9 @@ for(const look of ['emerald','saffron']){
   assert(!objects.some(({key})=>key.startsWith('umbrella-')));
   assert(installed.every(({p})=>p[1]>3));
   assert(Math.abs(installed.at(-1).p[0]+installed[0].p[0])<1e-6);
+  const halfRail=rows.find(row=>row.key==='backdrop-style-1').dimensions.inches.span*.0254/2;
+  const edge=halfRail-Math.abs(installed[0].p[0]);
+  if(look==='emerald')assert(Math.abs(edge-.204)<.001,'Mount the mirrorwork pair 8 inches in from each post');
   assert(Number.isFinite(setupMeters.width));
   if(look==='saffron')assert.equal(installed[1].key,'hanging--umbrella-1');
   assert(!buildRoom(rows,setups[look]).objects.some(({key})=>Object.hasOwn(mounts,key)));

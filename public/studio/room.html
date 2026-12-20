@@ -575,8 +575,9 @@ function layout(rows,cart,fill='reference') {
   // lower center canopy. Keep individual studies and unmounted pieces intact.
   const hanging=stands.length?parasols.slice(0,3):[];
   const loose=parasols.slice(hanging.length);
-  if(hanging.length===3 && hanging[0]==='umbrella-1') hanging.unshift(hanging.splice(1,1)[0]);
-  const pitch=hanging.length===2?span/2-.204:span*.348;
+  if(hanging.length===3 && hanging[0]==='umbrella-1') [hanging[0],hanging[1]]=[hanging[1],hanging[0]];
+  // center() yields ±0.5 for a pair, so pitch is the full center-to-center distance.
+  const pitch=hanging.length===2?span-2*.204:span*.348;
   hanging.forEach((key,j)=>{
     const offset=center(j,hanging.length)*pitch;
     add('hanging--'+key,railX(0)+offset,railHeight,0,-Math.sign(offset)*.06);

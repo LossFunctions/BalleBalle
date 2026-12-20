@@ -280,7 +280,10 @@ function renderPage(){
    $$('.bagnum').forEach(n=>n.textContent=qty())
    $$('[data-step]').forEach(e=>e.innerHTML=stepper(e.dataset.step))
  }
- motionController()
+ const requested=new URLSearchParams(location.search).get('look')
+ const initial=looks.findIndex(entry=>entry.img===requested)
+ if(initial>0)selectLook(initial)
+ else motionController()
  resetRotation()
  if('IntersectionObserver' in window){
   new IntersectionObserver(([x])=>{heroInView=x.isIntersecting},{threshold:0}).observe($('.roomhero'))
@@ -613,7 +616,7 @@ function chooseStudio(name,inputs={}){
    if(stamp!==loadId||!studioPanel.open)return
    previewFrame=document.createElement('iframe')
    previewFrame.title=name==='room'?'Room builder':name==='rooms'?'Gulab and Noor':'Proposed designs'
-   previewFrame.src='/studio/'+which+'.html?v=canopy-1'
+   previewFrame.src='/studio/'+which+'.html?v=canopy-2'
    previewFrame.addEventListener('load',()=>{
      if(stamp!==loadId)return
      previewFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')studioPanel.close()})
