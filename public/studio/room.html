@@ -94,6 +94,9 @@ body.compact .viewer-tools{position:absolute;right:10px;bottom:10px;z-index:3}
 body.compact .controls{padding:3px;gap:1px;background:#fffcf3f5;box-shadow:0 2px 12px #543b2221;border-radius:30px}
 body.compact .controls button{padding:5px;font-size:14px;height:34px;min-width:35px;color:var(--ink);border:0;background:transparent}
 body.compact .controls button:hover{background:#e9dfd4}
+body.compact.cart .viewer-tools{bottom:50%;right:5px;transform:translateY(50%)}
+body.compact.cart .controls{flex-direction:column;padding:2px}
+body.compact.cart .controls button{min-width:33px;height:34px;padding:3px;font-size:13px}
 @media(max-height:360px) and (min-aspect-ratio:6/5){
  body.compact .viewer-tools{bottom:50%;right:5px;transform:translateY(50%)}
  body.compact .controls{flex-direction:column;gap:0;padding:2px}
@@ -767,18 +770,21 @@ function layout(rows,cart,fill='reference') {
 // Use the same projection as the vertex shader. For each side of the screen,
 // the most restrictive corner gives a linear bound on camera distance.
 // Solve for center and distance together, once per fit, never per draw.
-function fitComposition(objects,models,aspect,angle,elevation,guideMargin=0){
+function fitComposition(objects,models,aspect,angle,elevation,guideMargin=0,controls=0){
   const ca=Math.cos(angle),sa=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation);
-  const sx=3.52/.914,sy=3.52*aspect/(.90-guideMargin);
+  const sx=3.52/(.914-controls),sy=3.52*aspect/(.90-guideMargin);
   let left=-Infinity,right=-Infinity,up=-Infinity,down=-Infinity;
-  let far=Infinity,near=-Infinity;
+  let far=Infinity,near=-Infinity,centerLeft=-Infinity,centerRight=-Infinity;
   for(const {key,p,r,scale} of objects){
     const b=models.get(key).bounds,c=Math.cos(r),s=Math.sin(r);
     for(let i=0;i<8;i++){
       const x=b[i&1][0]*scale[0],y=p[1]+b[(i>>1)&1][1]*scale[1],z=b[(i>>2)&1][2]*scale[2];
       const X=p[0]+c*x+s*z,Z=p[2]-s*x+c*z;
       const v=X*sa+Z*ca,depth=ce*v+se*y;
-      const hori=sx*(ca*X-sa*Z),vert=sy*(ce*y-se*v)-guideMargin*sy/3.52/aspect*depth;
+      const xView=ca*X-sa*Z;
+      const hori=sx*(xView-controls*depth/3.52),vert=sy*(ce*y-se*v)-guideMargin*sy/3.52/aspect*depth;
+      centerLeft=Math.max(centerLeft,depth-xView*3.52/.914);
+      centerRight=Math.max(centerRight,depth+xView*3.52/.914);
       left=Math.max(left,depth-hori);right=Math.max(right,depth+hori);
       up=Math.max(up,depth+vert);down=Math.max(down,depth-vert);
       near=Math.max(near,depth);far=Math.min(far,depth);
@@ -786,7 +792,11 @@ function fitComposition(objects,models,aspect,angle,elevation,guideMargin=0){
   }
   const depth=(near+far)/2;
   const eyeDepth=Math.max((left+right)/2,(up+down)/2);
-  const dx=(right-left)/(2*sx),dy=(up-down)/(2*sy)+guideMargin*eyeDepth/(3.52*aspect);
+  // Keep tall compositions centered. Shift only enough to clear the zoom rail.
+  const centered=(centerRight-centerLeft)*.914/(2*3.52);
+  const offset=controls*eyeDepth/3.52;
+  const dx=Math.max((right-eyeDepth)/sx+offset,Math.min(centered,(eyeDepth-left)/sx+offset));
+  const dy=(up-down)/(2*sy)+guideMargin*eyeDepth/(3.52*aspect);
   const z=ce*depth-se*dy;
   return {angle,elevation,distance:eyeDepth-depth,origin:[ca*dx+sa*z,se*depth+ce*dy,ca*z-sa*dx],isolated:false,auto:true};
 }
@@ -1036,7 +1046,8 @@ function frame(reset=true,redraw=true){
     const keep=!reset&&!pose.auto;
     const w=canvas.clientWidth||900,h=canvas.clientHeight||650;
     const margin=compact&&scene.objects.some(o=>o.color?.[3]<1)?Math.min(.22,38/h):0;
-    pose=fitComposition(scene.objects,index,w/h,keep?pose.angle:base.angle,keep?pose.elevation:base.elevation,margin);
+    const controls=compact?Math.max(0,Math.min(.27,48/w-.043)):0;
+    pose=fitComposition(scene.objects,index,w/h,keep?pose.angle:base.angle,keep?pose.elevation:base.elevation,margin,controls);
     pose.auto=!keep;
     if(redraw)requestFrame();
     return;
@@ -1328,7 +1339,7 @@ el('live').onclick=()=>{
 el('still').onclick=()=>still();
 el('weave').onclick=()=>still(true);
 if(compact){
-  document.body.classList.add('embed','compact');
+  document.body.classList.add('embed','compact',displayMode);
   current='custom';cart={};
   let pendingCart=0;
   el('proof').hidden=true;

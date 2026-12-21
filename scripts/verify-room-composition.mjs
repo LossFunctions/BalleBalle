@@ -66,10 +66,11 @@ function inspect(cart){
   assert.equal(objects.filter(o=>o.key.startsWith('pillow-')).length,(cart['six-cushions']||0)*5)
   for(const aspect of [.82,1.3,1.54,1.96]){
     const margin=objects.some(o=>o.color?.[3]<1)?.15:0
-    const view=fitComposition(objects,index,aspect,angle,elevation,margin)
+    const controls=Math.max(0,48/(aspect===1.96?320:aspect===1.54?390:640)-.043)
+    const view=fitComposition(objects,index,aspect,angle,elevation,margin,controls)
     const frames=objects.map(o=>project(o,view,aspect))
     for(const [i,b] of frames.entries()){
-      assert(b.x0>=-.915&&b.x1<=.915&&b.y0>=-.901&&b.y1<=.901-2*margin,'clipped '+objects[i].key+' '+JSON.stringify(cart))
+      assert(b.x0>=-.915&&b.x1<=.915-2*controls&&b.y0>=-.901&&b.y1<=.901-2*margin,'clipped '+objects[i].key+' '+JSON.stringify(cart))
       if(!drum(objects[i]))continue
       for(const [j,other] of objects.entries()){
         if(i===j||!floor(other)||other.p[2]<objects[i].p[2]-.001)continue
