@@ -45,6 +45,7 @@ for(const source of [html,site]){
  assert(source.includes('tel:+13474292996')&&source.includes('sms:+13474292996'))
 }
 assert(!/^\.item\{/m.test(src('room.html')),'Product card padding clips compact item controls')
+assert(src('room.html').includes('\n.items{overflow:auto;'),'Keep the standalone product list scrollable')
 const details=piece('function showItem','function switchView')
 assert.equal((details.match(/data-photo=/g)||[]).length,2)
 assert(details.includes('View in 3D')&&details.includes('Add to cart'))
