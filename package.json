@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prepare:product-pictures": "node ./scripts/sync-product-pictures.mjs",
+    "prepare:product-pictures": "node ./scripts/sync-product-pictures.mjs && node ./scripts/build-backdrops.mjs",
     "dev": "npm run prepare:product-pictures && next dev",
     "build": "npm run prepare:product-pictures && next build --webpack",
     "start": "next start",

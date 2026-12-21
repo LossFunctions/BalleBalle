@@ -31,7 +31,7 @@ const ctx={kits,standard,stock:obj,previews,bag:{},method:'pickup',selectedKit:'
   show:(title,body)=>{panel=body},media:()=>'',photoClass:()=>'',act:(action,label)=>'<button data-act="'+action+'">'+label+'</button>',stepper:()=>''}
 const ui=render.runInNewContext(ctx)
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
-assert.equal(Object.keys(stock).length,58)
+assert.equal(Object.keys(stock).length,64)
 assert(html.includes('storefront.js?v=bb-build-1')&&site.includes('.html?v=bb-build-1'))
 for(const source of [html,site]){
  assert(source.includes('<div id="projection">')&&!source.includes('Open room gallery'))
@@ -47,7 +47,16 @@ for(const [id,x] of Object.entries(stock)){
  if(x.group.startsWith('garland-'))assert.equal(x.cat,'Garlands')
  if(/chair|bench$/.test(x.group))assert.equal(x.cat,'Benches & chairs')
 }
-const supports=new Script(room.slice(room.indexOf('function previewSupports'),room.indexOf('function showFallback'))+'\npreviewSupports').runInNewContext()
+const supports=new Script(room.split('/* Small WebGL')[0]+'\n'+room.slice(room.indexOf('function previewSupports'),room.indexOf('function showFallback'))+'\npreviewSupports').runInNewContext()
+for(const [id,x] of Object.entries(stock).filter(([,x])=>x.proposal)){
+ const set=layout(models,{[id]:1})
+ supports(set)
+ assert.deepEqual(Array.from(set.objects,o=>o.key),[id])
+ assert.equal(ui.cost({[id]:1}),x.rate)
+ const mixed=layout(models,{[id]:1,'garland-1':2})
+ supports(mixed)
+ assert(mixed.objects[0].p[0]<0&&mixed.objects.find(o=>o.key===id).p[0]>0)
+}
 for(const id of ['garland-1','curtain-set--champagne']){
  const items={[id]:1},cost=ui.cost(items)
  const scene=layout(models,items)
