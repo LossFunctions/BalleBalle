@@ -628,14 +628,25 @@ async function sendInquiry(e){
  controls.forEach(el=>el.disabled=true)
  let failure='We couldn’t verify delivery. Your details are still here. Try again or call 347-429-2996.'
  const controller=new AbortController()
- const timer=setTimeout(()=>controller.abort(),20000)
+ const timer=setTimeout(()=>controller.abort(),28000)
  try{
   const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id}),signal:controller.signal})
   if(response.status===429)failure='Too many attempts. Please wait 10 minutes or call 347-429-2996.'
   if(response.status===409)failure='The estimate has changed. Refresh the page and review your cart before sending.'
   if(response.status===400)failure='Please check your dates and contact details, then try again.'
   const result=await response.json()
-  if(!response.ok||!result.ok||result.reference!=='BB-'+id.slice(0,8).toUpperCase())throw Error()
+  if(result.reference!=='BB-'+id.slice(0,8).toUpperCase())throw Error()
+  if(response.status===503&&result.retry?.url==='https://formsubmit.co/ajax/umihuss@gmail.com'){
+   // Use the same provider from the browser if the hosting network fails to deliver.
+   const direct=await fetch(result.retry.url,{
+    method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify(result.retry.payload),signal:controller.signal,credentials:'omit',
+    referrerPolicy:'origin',redirect:'error'
+   })
+   if(!direct.ok)throw Error()
+   const ack=await direct.json()
+   if((ack.success!==true&&ack.success!=='true')||/activat|confirm your email/i.test(ack.message||''))throw Error()
+  }else if(!response.ok||!result.ok)throw Error()
   inquiryDraft={};inquiryAttempt=null
   show('Inquiry received',`<div class="pad confirmation">
     <div class="seal" aria-hidden="true">✓</div><h3>Thank you!</h3>
