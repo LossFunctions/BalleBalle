@@ -41,7 +41,10 @@ export async function POST(request){
   if (!/^application\/json(?:;|$)/i.test(headers.get('content-type')||'')) return fail(415)
   if (Number(headers.get('content-length'))>limit) return fail(413)
   const origin=headers.get('origin')
-  const sameOrigin=origin===new URL(request.url).origin || (headers.has('host') && origin==='https://'+headers.get('host'))
+  // Next can reconstruct a loopback URL even when the browser used the public host.
+  const host=headers.get('host')
+  const local=host && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)
+  const sameOrigin=host ? (origin==='https://'+host || (local && origin==='http://'+host)) : origin===new URL(request.url).origin
   if (!origin || !sameOrigin || (headers.has('sec-fetch-site') && headers.get('sec-fetch-site')!=='same-origin')) return fail(403)
   let body
   try {body=await parse(request)} catch {return fail(400)}
