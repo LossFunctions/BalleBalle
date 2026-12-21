@@ -94,7 +94,7 @@ console.log('Verified six looks, all 58 rental variants, 93 studio models, 19 co
 
 // Keep the poster, the animation and the product views in agreement.
 const html = str('index.html');
-const hero = html.match(/<button id="projection"[^>]*>(.*?)<\/button>/s)?.[1];
+const hero = html.match(/<div id="projection"[^>]*>(.*?)<\/div>/s)?.[1];
 assert(hero?.includes('poster="'+media.rangStart+'"'),'Wrong first frame in the static hero');
 assert(hero?.includes('src="'+media.rang+'"'),'Wrong finished room in the static hero');
 const covered = new Set();

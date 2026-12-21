@@ -20,7 +20,7 @@ const render=new Script([
   piece('const cost=','const ic='),
   piece('const looks=','let galleryPart='),
   piece('function variantLabel','function stepper'),
-  piece('function rentalUnit','function productPhoto'),
+  piece('function rentalUnit','// Product detail is'),
   piece('const roomNotes=','function openGallery'),
   piece('const placements=','window.bbStudio='),
   piece('function dayFour','function dateView'),
@@ -32,7 +32,34 @@ const ctx={kits,standard,stock:obj,previews,bag:{},method:'pickup',selectedKit:'
 const ui=render.runInNewContext(ctx)
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
 assert.equal(Object.keys(stock).length,58)
-assert(html.includes('storefront.js?v=fit-3')&&site.includes('.html?v=fit-3'))
+assert(html.includes('storefront.js?v=bb-build-1')&&site.includes('.html?v=bb-build-1'))
+for(const source of [html,site]){
+ assert(source.includes('<div id="projection">')&&!source.includes('Open room gallery'))
+ assert(source.includes('tel:+13474292996')&&source.includes('sms:+13474292996'))
+}
+const details=piece('function showItem','function switchView')
+assert.equal((details.match(/data-photo=/g)||[]).length,2)
+assert(details.includes('View in 3D')&&details.includes('Add to cart'))
+assert(!/Close-up|Other end|Keep browsing|Size guide|In my setup/i.test(details))
+for(const [id,x] of Object.entries(stock)){
+ assert(models.some(r=>r.key===id&&r.role==='catalog'),'No live model for '+id)
+ if(x.group.includes('cushion'))assert.equal(x.cat,'Pillows & cushions')
+ if(x.group.startsWith('garland-'))assert.equal(x.cat,'Garlands')
+ if(/chair|bench$/.test(x.group))assert.equal(x.cat,'Benches & chairs')
+}
+const supports=new Script(room.slice(room.indexOf('function previewSupports'),room.indexOf('function showFallback'))+'\npreviewSupports').runInNewContext()
+for(const id of ['garland-1','curtain-set--champagne']){
+ const items={[id]:1},cost=ui.cost(items)
+ const scene=layout(models,items)
+ supports(scene)
+ assert.equal(scene.objects[0].key,'backdrop-style-1')
+ assert(scene.objects[0].color[3]<1)
+ assert.equal(ui.cost(items),cost)
+ assert.equal(Object.keys(items).length,1)
+ const purchased=layout(models,{...items,'backdrop-style-2':1})
+ supports(purchased)
+ assert(!purchased.objects.some(o=>o.key==='backdrop-style-1'))
+}
 for(const [key,cart] of Object.entries({...kits,standard})){
  const view=key==='standard'?standard:ui.placements['included-'+key].items
  assert.deepEqual({...view},cart)

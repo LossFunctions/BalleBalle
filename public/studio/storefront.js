@@ -1,5 +1,5 @@
 
-const asset={"rangFilm":"/studio/c86f0135379680.mp4","rangStart":"/studio/4994b083580e9c.webp","rang":"/studio/eba08034d8c5a6.webp","emeraldFilm":"/studio/10ed1389eaea28.mp4","emeraldStart":"/studio/ee9b4a43c8efa1.webp","emerald":"/studio/f93c7086392e53.webp","blushFilm":"/studio/7642ebdc28c3de.mp4","blushStart":"/studio/049f9e422a6db5.webp","blush":"/studio/6d51c6e0bac8f0.webp","saffronFilm":"/studio/0a3a176fdd18a6.mp4","saffronStart":"/studio/da98d138c07b4f.webp","saffron":"/studio/a9bacf0231dfa2.webp","gulabFilm":"/studio/67070229effc46.mp4","gulabStart":"/studio/d44b6b41f3c110.webp","gulab":"/studio/30f86af4104c46.webp","noorFilm":"/studio/25166508a1df28.mp4","noorStart":"/studio/35d88e63b5c05b.webp","noor":"/studio/741504eb8172f7.webp","backdrop-style-2":"/studio/a87a5ac42e621f.webp","bench":"/studio/2b0a951b49091e.webp","blue":"/studio/f7050159c468ed.webp","boucle":"/studio/5a96b73e385801.webp","chair":"/studio/ff8916a789734a.webp","cloth":"/studio/4e9704e811cc41.webp","curtain-set--beige":"/studio/2879d820d0fdf4.webp","curtain-set--black":"/studio/36c489cdfa3ca3.webp","curtain-set--champagne":"/studio/3fbf048d520093.webp","curtain-set--dark-blue":"/studio/a30ad7b9485a2b.webp","curtain-set--dark-green":"/studio/517813d2391994.webp","curtain-set--dark-red":"/studio/e9797df18d6334.webp","curtain-set--green":"/studio/cc15729c7f9bee.webp","curtain-set--grey":"/studio/d6e460ef47177a.webp","curtain-set--ivory":"/studio/4347db5c37ea1a.webp","curtain-set--light-blue":"/studio/412cfdc9478bef.webp","curtain-set--light-pink":"/studio/9e2c4d99a0add6.webp","curtain-set--light-yellow":"/studio/be0ec44c7dd0f8.webp","curtain-set--pink":"/studio/26647a405e0696.webp","curtain-set--purple":"/studio/6fdbc510cef7db.webp","curtain-set--red":"/studio/c69cf53496c271.webp","curtain-set--white":"/studio/10e84a8cbe6003.webp","curtain-set--yellow":"/studio/e3cc34ff4f9917.webp","five":"/studio/5a967daf9fbd3e.webp","garland-1":"/studio/941d20ecf3c5ca.webp","garland-2--dark-pink":"/studio/01a70556265b66.webp","garland-2--green":"/studio/5b309dea7e24a0.webp","garland-2--light-pink":"/studio/443d90c00533e5.webp","garland-2--orange":"/studio/5b7e7dcfd4d41e.webp","garland-2--red":"/studio/62b427f44a1f34.webp","garland-2--yellow":"/studio/1a9e3feed54186.webp","garland-3--green":"/studio/a7290c04a79756.webp","garland-3--light-blue":"/studio/3fad281e3a8aa9.webp","garland-3--orange":"/studio/68531696818b6f.webp","garland-3--pink":"/studio/13582851dab81d.webp","garland-3--red":"/studio/716a16616b6363.webp","garland-3--teal":"/studio/860e9352c1048f.webp","garland-3--yellow":"/studio/ff345b59fda923.webp","garland-4--green":"/studio/0cde5c1d3903eb.webp","garland-4--orange":"/studio/5a046ea4fd1477.webp","garland-4--pink":"/studio/c5bcaafaeaf194.webp","garland-4--red":"/studio/86ecdcae2195ac.webp","garland-4--yellow":"/studio/d0a199288655db.webp","garland-5--mango":"/studio/160fd97668e88e.webp","garland-5--orange":"/studio/ecf9b407c621ad.webp","garland-5--yellow":"/studio/8c4db7c8aa3cd5.webp","ivory":"/studio/224063716b5dd7.webp","mini":"/studio/6cc3cadf29fc8c.webp","orange":"/studio/30fddbbbf3a511.webp","phulkari-bench-cloth--brick-mix":"/studio/54c605aec77c1d.webp","phulkari-bench-cloth--green-mix":"/studio/6fb7d264febfc6.webp","phulkari-bench-cloth--olive-mix":"/studio/af1107c1e70b4d.webp","phulkari-bench-cloth--rose-mix":"/studio/a20409ee476669.webp","pink":"/studio/5706b608f608e0.webp","stand":"/studio/abd4875cc1ad9d.webp","teal":"/studio/cde6836943a3a2.webp","white-folding-chair":"/studio/89c218eb01cc2f.webp","yellow":"/studio/ae8b8f6d96dbaa.webp","macroNoor":"/studio/a162908572b6c7.webp","macroGulab":"/studio/91be34679a43f7.webp","focusGold":"/studio/1cb4bb3ee4a044.webp","focusRose":"/studio/abbd0d33619591.webp","focusBowl":"/studio/3d8954e4ff3a33.webp","focusPotli":"/studio/2cd81d38c6c5bf.webp","focusSticks":"/studio/cb847912fe2cf1.webp","focusSeat":"/studio/42d89b7395245e.webp","detail":"/studio/5d498eff49cf59.webp","macroBloom":"/studio/c1de73fab077ff.webp","macroSaffron":"/studio/320664c8cc2034.webp","macroGreen":"/studio/3df3ca407626f1.webp","standard":"/studio/fa8a9012c21988.webp","drumScale":"/studio/645a1c26b0e5a5.webp","thaalScale":"/studio/4fca653c2b173e.webp","parasolScale":"/studio/385028d1c987f1.webp","single-ivoryStudio":"/studio/room-proof-single-ivory.jpg","double-mixedStudio":"/studio/room-proof-double-mixed.jpg","mirror-festivalStudio":"/studio/room-proof-mirror-festival.jpg","ivoryReverse":"/studio/room-proof-reverse.jpg"};
+const asset={"rangFilm":"/studio/c86f0135379680.mp4","rangStart":"/studio/4994b083580e9c.webp","rang":"/studio/eba08034d8c5a6.webp","emeraldFilm":"/studio/10ed1389eaea28.mp4","emeraldStart":"/studio/ee9b4a43c8efa1.webp","emerald":"/studio/f93c7086392e53.webp","blushFilm":"/studio/7642ebdc28c3de.mp4","blushStart":"/studio/049f9e422a6db5.webp","blush":"/studio/6d51c6e0bac8f0.webp","saffronFilm":"/studio/0a3a176fdd18a6.mp4","saffronStart":"/studio/da98d138c07b4f.webp","saffron":"/studio/a9bacf0231dfa2.webp","gulabFilm":"/studio/67070229effc46.mp4","gulabStart":"/studio/d44b6b41f3c110.webp","gulab":"/studio/30f86af4104c46.webp","noorFilm":"/studio/25166508a1df28.mp4","noorStart":"/studio/35d88e63b5c05b.webp","noor":"/studio/741504eb8172f7.webp","backdrop-style-2":"/studio/a87a5ac42e621f.webp","bench":"/studio/2b0a951b49091e.webp","blue":"/studio/f7050159c468ed.webp","boucle":"/studio/5a96b73e385801.webp","chair":"/studio/ff8916a789734a.webp","cloth":"/studio/4e9704e811cc41.webp","curtain-set--beige":"/studio/2879d820d0fdf4.webp","curtain-set--black":"/studio/36c489cdfa3ca3.webp","curtain-set--champagne":"/studio/3fbf048d520093.webp","curtain-set--dark-blue":"/studio/a30ad7b9485a2b.webp","curtain-set--dark-green":"/studio/517813d2391994.webp","curtain-set--dark-red":"/studio/e9797df18d6334.webp","curtain-set--green":"/studio/cc15729c7f9bee.webp","curtain-set--grey":"/studio/d6e460ef47177a.webp","curtain-set--ivory":"/studio/4347db5c37ea1a.webp","curtain-set--light-blue":"/studio/412cfdc9478bef.webp","curtain-set--light-pink":"/studio/9e2c4d99a0add6.webp","curtain-set--light-yellow":"/studio/be0ec44c7dd0f8.webp","curtain-set--pink":"/studio/26647a405e0696.webp","curtain-set--purple":"/studio/6fdbc510cef7db.webp","curtain-set--red":"/studio/c69cf53496c271.webp","curtain-set--white":"/studio/10e84a8cbe6003.webp","curtain-set--yellow":"/studio/e3cc34ff4f9917.webp","five":"/studio/5a967daf9fbd3e.webp","garland-1":"/studio/941d20ecf3c5ca.webp","garland-2--dark-pink":"/studio/01a70556265b66.webp","garland-2--green":"/studio/5b309dea7e24a0.webp","garland-2--light-pink":"/studio/443d90c00533e5.webp","garland-2--orange":"/studio/5b7e7dcfd4d41e.webp","garland-2--red":"/studio/62b427f44a1f34.webp","garland-2--yellow":"/studio/1a9e3feed54186.webp","garland-3--green":"/studio/a7290c04a79756.webp","garland-3--light-blue":"/studio/3fad281e3a8aa9.webp","garland-3--orange":"/studio/68531696818b6f.webp","garland-3--pink":"/studio/13582851dab81d.webp","garland-3--red":"/studio/716a16616b6363.webp","garland-3--teal":"/studio/860e9352c1048f.webp","garland-3--yellow":"/studio/ff345b59fda923.webp","garland-4--green":"/studio/0cde5c1d3903eb.webp","garland-4--orange":"/studio/5a046ea4fd1477.webp","garland-4--pink":"/studio/c5bcaafaeaf194.webp","garland-4--red":"/studio/86ecdcae2195ac.webp","garland-4--yellow":"/studio/d0a199288655db.webp","garland-5--mango":"/studio/160fd97668e88e.webp","garland-5--orange":"/studio/ecf9b407c621ad.webp","garland-5--yellow":"/studio/8c4db7c8aa3cd5.webp","ivory":"/studio/224063716b5dd7.webp","mini":"/studio/6cc3cadf29fc8c.webp","orange":"/studio/30fddbbbf3a511.webp","phulkari-bench-cloth--brick-mix":"/studio/54c605aec77c1d.webp","phulkari-bench-cloth--green-mix":"/studio/6fb7d264febfc6.webp","phulkari-bench-cloth--olive-mix":"/studio/af1107c1e70b4d.webp","phulkari-bench-cloth--rose-mix":"/studio/a20409ee476669.webp","pink":"/studio/5706b608f608e0.webp","stand":"/studio/abd4875cc1ad9d.webp","teal":"/studio/cde6836943a3a2.webp","white-folding-chair":"/studio/89c218eb01cc2f.webp","yellow":"/studio/ae8b8f6d96dbaa.webp","macroNoor":"/studio/a162908572b6c7.webp","macroGulab":"/studio/91be34679a43f7.webp","focusGold":"/studio/1cb4bb3ee4a044.webp","focusRose":"/studio/abbd0d33619591.webp","focusBowl":"/studio/3d8954e4ff3a33.webp","focusPotli":"/studio/2cd81d38c6c5bf.webp","focusSticks":"/studio/cb847912fe2cf1.webp","focusSeat":"/studio/42d89b7395245e.webp","detail":"/studio/5d498eff49cf59.webp","macroBloom":"/studio/c1de73fab077ff.webp","macroSaffron":"/studio/320664c8cc2034.webp","macroGreen":"/studio/3df3ca407626f1.webp","standard":"/studio/c67b99cc045525.webp","drumScale":"/studio/645a1c26b0e5a5.webp","thaalScale":"/studio/4fca653c2b173e.webp","parasolScale":"/studio/385028d1c987f1.webp","single-ivoryStudio":"/studio/room-proof-single-ivory.jpg","double-mixedStudio":"/studio/room-proof-double-mixed.jpg","mirror-festivalStudio":"/studio/room-proof-mirror-festival.jpg","ivoryReverse":"/studio/room-proof-reverse.jpg"};
 function flower(type='a',size=36){
 const a=type==='a',c=type==='c',b=type==='b',N=c?9:b?12:8;
 const shape=c?'M-4.4 1 C-18-17 -3-29 3-22 S10-9 3 1Z':b?'M0 -4C-8 -10 -4 -16 0 -23C4 -16 8 -10 0 -4Z':'M-1 -4Q-11 -11 -6.1 -17.5Q-2.4 -18 0 -23Q2.4 -18 6.1 -17.5Q11 -11 1 -4Z'
@@ -24,7 +24,7 @@ function swatch(id){
 }
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), site=$('#site'), panel=$('#panel'), pane=$('#panelinner'), viewport=$('#viewport'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const stock={"single-ivory":{"name":"Ivory dhol","cat":"Dhols","desc":"About 17″ long × 11″ across","img":"ivory","group":"single-ivory","color":"","rate":30,"cover":false,"paint":""},"double-mixed":{"name":"Royal blue dhol","cat":"Dhols","desc":"About 24″ long × 12½″ across · finish varies","img":"blue","group":"double-mixed","color":"","rate":20,"cover":false,"paint":""},"mirror-festival":{"name":"Mini wooden dhol","cat":"Dhols","desc":"7½″ long × 5″ in diameter","img":"mini","group":"mirror-festival","color":"","rate":8,"cover":false,"paint":""},"backdrop-style-1":{"name":"Black backdrop","cat":"Backdrops","desc":"10 ft rail · allow 11 ft 6 in across the feet","img":"stand","group":"backdrop-style-1","color":"","rate":30,"cover":false,"paint":""},"backdrop-style-2":{"name":"Silver backdrop","cat":"Backdrops","desc":"Adjustable frame · about 118″ across the rail","img":"backdrop-style-2","group":"backdrop-style-2","color":"","rate":30,"cover":false,"paint":""},"garland-1":{"name":"Jasmine garland","cat":"Backdrops","desc":"One 4 ft strand with a bell","img":"garland-1","group":"garland-1","color":"","rate":2,"cover":true,"paint":""},"garland-2--light-pink":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--light-pink","group":"garland-2","color":"Light pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d59ab8 0%, #f4d5e2 100%)"},"garland-2--red":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--red","group":"garland-2","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-2--green":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--green","group":"garland-2","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-2--dark-pink":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--dark-pink","group":"garland-2","color":"Dark pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #9f3f72 0%, #cf6d9b 50%, #f0b7d0 100%)"},"garland-2--yellow":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--yellow","group":"garland-2","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-2--orange":{"name":"Tassel garland","cat":"Backdrops","desc":"One 5 ft strand","img":"garland-2--orange","group":"garland-2","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-3--light-blue":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--light-blue","group":"garland-3","color":"Light blue","rate":2,"cover":true,"paint":"linear-gradient(135deg, #89b9e4 0%, #d8edf8 100%)"},"garland-3--green":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--green","group":"garland-3","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-3--red":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--red","group":"garland-3","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-3--yellow":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--yellow","group":"garland-3","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-3--pink":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--pink","group":"garland-3","color":"Pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"garland-3--orange":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--orange","group":"garland-3","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-3--teal":{"name":"Hanging flowers","cat":"Backdrops","desc":"One 8 ft organza strand","img":"garland-3--teal","group":"garland-3","color":"Teal","rate":2,"cover":true,"paint":"linear-gradient(135deg, #1f7b78 0%, #47a8a0 52%, #8dd7cf 100%)"},"garland-4--green":{"name":"Dhol garland","cat":"Backdrops","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--green","group":"garland-4","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-4--yellow":{"name":"Dhol garland","cat":"Backdrops","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--yellow","group":"garland-4","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-4--pink":{"name":"Dhol garland","cat":"Backdrops","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--pink","group":"garland-4","color":"Pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"garland-4--orange":{"name":"Dhol garland","cat":"Backdrops","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--orange","group":"garland-4","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-4--red":{"name":"Dhol garland","cat":"Backdrops","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--red","group":"garland-4","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-5--yellow":{"name":"Marigold garland","cat":"Backdrops","desc":"One 4½ ft strand","img":"garland-5--yellow","group":"garland-5","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-5--orange":{"name":"Marigold garland","cat":"Backdrops","desc":"One 4½ ft strand","img":"garland-5--orange","group":"garland-5","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-5--mango":{"name":"Marigold garland","cat":"Backdrops","desc":"One 4½ ft strand","img":"garland-5--mango","group":"garland-5","color":"Mango","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d9811f 0%, #f3b24e 48%, #ffd77a 100%)"},"curtain-set--beige":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--beige","group":"curtain-set","color":"Beige","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d7c3aa 0%, #e8dccf 100%)"},"curtain-set--black":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--black","group":"curtain-set","color":"Black","rate":10,"cover":true,"paint":"linear-gradient(135deg, #2e2b30 0%, #5d5960 100%)"},"curtain-set--champagne":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--champagne","group":"curtain-set","color":"Champagne","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d6b889 0%, #f0e1c0 100%)"},"curtain-set--dark-blue":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-blue","group":"curtain-set","color":"Dark blue","rate":10,"cover":true,"paint":"linear-gradient(135deg, #203b74 0%, #4d6aa7 100%)"},"curtain-set--dark-green":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-green","group":"curtain-set","color":"Dark green","rate":10,"cover":true,"paint":"linear-gradient(135deg, #2c5a43 0%, #5d8466 100%)"},"curtain-set--dark-red":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-red","group":"curtain-set","color":"Dark red","rate":10,"cover":true,"paint":"linear-gradient(135deg, #7d2930 0%, #b6505c 100%)"},"curtain-set--green":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--green","group":"curtain-set","color":"Green","rate":10,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"curtain-set--grey":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--grey","group":"curtain-set","color":"Grey","rate":10,"cover":true,"paint":"linear-gradient(135deg, #868388 0%, #c7c4c9 100%)"},"curtain-set--ivory":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--ivory","group":"curtain-set","color":"Ivory","rate":10,"cover":true,"paint":"linear-gradient(135deg, #f1ead8 0%, #fff9ea 100%)"},"curtain-set--light-blue":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-blue","group":"curtain-set","color":"Light blue","rate":10,"cover":true,"paint":"linear-gradient(135deg, #89b9e4 0%, #d8edf8 100%)"},"curtain-set--light-pink":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-pink","group":"curtain-set","color":"Light pink","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d59ab8 0%, #f4d5e2 100%)"},"curtain-set--light-yellow":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-yellow","group":"curtain-set","color":"Light yellow","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d9bf59 0%, #f6edba 100%)"},"curtain-set--pink":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--pink","group":"curtain-set","color":"Pink","rate":10,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"curtain-set--purple":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--purple","group":"curtain-set","color":"Purple","rate":10,"cover":true,"paint":"linear-gradient(135deg, #6f569c 0%, #b79dd5 100%)"},"curtain-set--red":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--red","group":"curtain-set","color":"Red","rate":10,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"curtain-set--white":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--white","group":"curtain-set","color":"White","rate":10,"cover":true,"paint":"linear-gradient(135deg, #f4f4f2 0%, #ffffff 100%)"},"curtain-set--yellow":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--yellow","group":"curtain-set","color":"Yellow","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"cane-bench":{"name":"Bouclé bench","cat":"Seating","desc":"45″ wide × 16″ deep × 17″ high","img":"boucle","group":"cane-bench","color":"","rate":20,"cover":false,"paint":""},"tufted-bench":{"name":"Cream bench","cat":"Seating","desc":"46.8″ wide × 19.3″ deep × 18″ high","img":"bench","group":"tufted-bench","color":"","rate":20,"cover":false,"paint":""},"embroidered-bench-cloth":{"name":"Mirrorwork cloth","cat":"Seating","desc":"About 93 × 38½″ flat","img":"cloth","group":"embroidered-bench-cloth","color":"","rate":15,"cover":true,"paint":""},"phulkari-bench-cloth--green-mix":{"name":"Phulkari cloth","cat":"Seating","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--green-mix","group":"phulkari-bench-cloth","color":"Green mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #639545 0%, #ac9445 52%, #9b573e 100%)"},"phulkari-bench-cloth--brick-mix":{"name":"Phulkari cloth","cat":"Seating","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--brick-mix","group":"phulkari-bench-cloth","color":"Brick mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #965038 0%, #b09a37 52%, #5f3c35 100%)"},"phulkari-bench-cloth--rose-mix":{"name":"Phulkari cloth","cat":"Seating","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--rose-mix","group":"phulkari-bench-cloth","color":"Rose mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #986c5a 0%, #a69371 52%, #b8ac9c 100%)"},"phulkari-bench-cloth--olive-mix":{"name":"Phulkari cloth","cat":"Seating","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--olive-mix","group":"phulkari-bench-cloth","color":"Olive mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #4f5444 0%, #937347 48%, #af9d48 100%)"},"six-cushions":{"name":"Brocade pillows","cat":"Seating","desc":"Five filled pillows · 16″ square covers","img":"five","group":"six-cushions","color":"","rate":10,"cover":false,"paint":""},"full-cushion-set--pink":{"name":"Floor cushion","cat":"Seating","desc":"One filled cushion · 22″ round cover","img":"pink","group":"full-cushion-set","color":"Pink","rate":5,"cover":false,"paint":"linear-gradient(135deg, #da6aa4 0%, #f0abc9 48%, #d8a045 100%)"},"full-cushion-set--yellow":{"name":"Floor cushion","cat":"Seating","desc":"One filled cushion · 22″ round cover","img":"yellow","group":"full-cushion-set","color":"Yellow","rate":5,"cover":false,"paint":"linear-gradient(135deg, #e0b428 0%, #f5d26a 44%, #c7833a 100%)"},"full-cushion-set--blue":{"name":"Floor cushion","cat":"Seating","desc":"One filled cushion · 22″ round cover","img":"teal","group":"full-cushion-set","color":"Blue","rate":5,"cover":false,"paint":"linear-gradient(135deg, #4662d9 0%, #7f95eb 44%, #d7b24d 100%)"},"full-cushion-set--orange":{"name":"Floor cushion","cat":"Seating","desc":"One filled cushion · 22″ round cover","img":"orange","group":"full-cushion-set","color":"Orange","rate":5,"cover":false,"paint":"linear-gradient(135deg, #e18b34 0%, #f0b35b 44%, #d8645b 100%)"},"upholstered-folding-chair":{"name":"Padded folding chair","cat":"Seating","desc":"18″ wide × 18″ deep × 31″ high","img":"chair","group":"upholstered-folding-chair","color":"","rate":6,"cover":false,"paint":""},"white-folding-chair":{"name":"White folding chair","cat":"Seating","desc":"About 17½″ wide × 18″ deep × 31½″ high","img":"white-folding-chair","group":"white-folding-chair","color":"","rate":4,"cover":false,"paint":""}}
+const stock={"single-ivory":{"name":"Ivory dhol","cat":"Dhols","desc":"About 17″ long × 11″ across","img":"ivory","group":"single-ivory","color":"","rate":30,"cover":false,"paint":""},"double-mixed":{"name":"Royal blue dhol","cat":"Dhols","desc":"About 24″ long × 12½″ across · finish varies","img":"blue","group":"double-mixed","color":"","rate":20,"cover":false,"paint":""},"mirror-festival":{"name":"Mini wooden dhol","cat":"Dhols","desc":"7½″ long × 5″ in diameter","img":"mini","group":"mirror-festival","color":"","rate":8,"cover":false,"paint":""},"backdrop-style-1":{"name":"Black backdrop","cat":"Backdrops","desc":"10 ft rail · allow 11 ft 6 in across the feet","img":"stand","group":"backdrop-style-1","color":"","rate":30,"cover":false,"paint":""},"backdrop-style-2":{"name":"Silver backdrop","cat":"Backdrops","desc":"Adjustable frame · about 118″ across the rail","img":"backdrop-style-2","group":"backdrop-style-2","color":"","rate":30,"cover":false,"paint":""},"garland-1":{"name":"Jasmine garland","cat":"Garlands","desc":"One 4 ft strand with a bell","img":"garland-1","group":"garland-1","color":"","rate":2,"cover":true,"paint":""},"garland-2--light-pink":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--light-pink","group":"garland-2","color":"Light pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d59ab8 0%, #f4d5e2 100%)"},"garland-2--red":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--red","group":"garland-2","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-2--green":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--green","group":"garland-2","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-2--dark-pink":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--dark-pink","group":"garland-2","color":"Dark pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #9f3f72 0%, #cf6d9b 50%, #f0b7d0 100%)"},"garland-2--yellow":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--yellow","group":"garland-2","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-2--orange":{"name":"Tassel garland","cat":"Garlands","desc":"One 5 ft strand","img":"garland-2--orange","group":"garland-2","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-3--light-blue":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--light-blue","group":"garland-3","color":"Light blue","rate":2,"cover":true,"paint":"linear-gradient(135deg, #89b9e4 0%, #d8edf8 100%)"},"garland-3--green":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--green","group":"garland-3","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-3--red":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--red","group":"garland-3","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-3--yellow":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--yellow","group":"garland-3","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-3--pink":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--pink","group":"garland-3","color":"Pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"garland-3--orange":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--orange","group":"garland-3","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-3--teal":{"name":"Hanging flowers","cat":"Garlands","desc":"One 8 ft organza strand","img":"garland-3--teal","group":"garland-3","color":"Teal","rate":2,"cover":true,"paint":"linear-gradient(135deg, #1f7b78 0%, #47a8a0 52%, #8dd7cf 100%)"},"garland-4--green":{"name":"Dhol garland","cat":"Garlands","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--green","group":"garland-4","color":"Green","rate":2,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"garland-4--yellow":{"name":"Dhol garland","cat":"Garlands","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--yellow","group":"garland-4","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-4--pink":{"name":"Dhol garland","cat":"Garlands","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--pink","group":"garland-4","color":"Pink","rate":2,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"garland-4--orange":{"name":"Dhol garland","cat":"Garlands","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--orange","group":"garland-4","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-4--red":{"name":"Dhol garland","cat":"Garlands","desc":"One 3 ft strand with a tiny dhol","img":"garland-4--red","group":"garland-4","color":"Red","rate":2,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"garland-5--yellow":{"name":"Marigold garland","cat":"Garlands","desc":"One 4½ ft strand","img":"garland-5--yellow","group":"garland-5","color":"Yellow","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"garland-5--orange":{"name":"Marigold garland","cat":"Garlands","desc":"One 4½ ft strand","img":"garland-5--orange","group":"garland-5","color":"Orange","rate":2,"cover":true,"paint":"linear-gradient(135deg, #db7a27 0%, #f1a94f 48%, #ffd08a 100%)"},"garland-5--mango":{"name":"Marigold garland","cat":"Garlands","desc":"One 4½ ft strand","img":"garland-5--mango","group":"garland-5","color":"Mango","rate":2,"cover":true,"paint":"linear-gradient(135deg, #d9811f 0%, #f3b24e 48%, #ffd77a 100%)"},"curtain-set--beige":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--beige","group":"curtain-set","color":"Beige","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d7c3aa 0%, #e8dccf 100%)"},"curtain-set--black":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--black","group":"curtain-set","color":"Black","rate":10,"cover":true,"paint":"linear-gradient(135deg, #2e2b30 0%, #5d5960 100%)"},"curtain-set--champagne":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--champagne","group":"curtain-set","color":"Champagne","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d6b889 0%, #f0e1c0 100%)"},"curtain-set--dark-blue":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-blue","group":"curtain-set","color":"Dark blue","rate":10,"cover":true,"paint":"linear-gradient(135deg, #203b74 0%, #4d6aa7 100%)"},"curtain-set--dark-green":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-green","group":"curtain-set","color":"Dark green","rate":10,"cover":true,"paint":"linear-gradient(135deg, #2c5a43 0%, #5d8466 100%)"},"curtain-set--dark-red":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--dark-red","group":"curtain-set","color":"Dark red","rate":10,"cover":true,"paint":"linear-gradient(135deg, #7d2930 0%, #b6505c 100%)"},"curtain-set--green":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--green","group":"curtain-set","color":"Green","rate":10,"cover":true,"paint":"linear-gradient(135deg, #4b8c57 0%, #84ba78 100%)"},"curtain-set--grey":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--grey","group":"curtain-set","color":"Grey","rate":10,"cover":true,"paint":"linear-gradient(135deg, #868388 0%, #c7c4c9 100%)"},"curtain-set--ivory":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--ivory","group":"curtain-set","color":"Ivory","rate":10,"cover":true,"paint":"linear-gradient(135deg, #f1ead8 0%, #fff9ea 100%)"},"curtain-set--light-blue":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-blue","group":"curtain-set","color":"Light blue","rate":10,"cover":true,"paint":"linear-gradient(135deg, #89b9e4 0%, #d8edf8 100%)"},"curtain-set--light-pink":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-pink","group":"curtain-set","color":"Light pink","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d59ab8 0%, #f4d5e2 100%)"},"curtain-set--light-yellow":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--light-yellow","group":"curtain-set","color":"Light yellow","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d9bf59 0%, #f6edba 100%)"},"curtain-set--pink":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--pink","group":"curtain-set","color":"Pink","rate":10,"cover":true,"paint":"linear-gradient(135deg, #c96593 0%, #efb4cf 100%)"},"curtain-set--purple":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--purple","group":"curtain-set","color":"Purple","rate":10,"cover":true,"paint":"linear-gradient(135deg, #6f569c 0%, #b79dd5 100%)"},"curtain-set--red":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--red","group":"curtain-set","color":"Red","rate":10,"cover":true,"paint":"linear-gradient(135deg, #b13b3b 0%, #ea8a79 100%)"},"curtain-set--white":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--white","group":"curtain-set","color":"White","rate":10,"cover":true,"paint":"linear-gradient(135deg, #f4f4f2 0%, #ffffff 100%)"},"curtain-set--yellow":{"name":"Curtains","cat":"Backdrops","desc":"Two panels per set · 5 × 10 ft each","img":"curtain-set--yellow","group":"curtain-set","color":"Yellow","rate":10,"cover":true,"paint":"linear-gradient(135deg, #d0a732 0%, #f6e27a 100%)"},"cane-bench":{"name":"Bouclé bench","cat":"Benches & chairs","desc":"45″ wide × 16″ deep × 17″ high","img":"boucle","group":"cane-bench","color":"","rate":20,"cover":false,"paint":""},"tufted-bench":{"name":"Cream bench","cat":"Benches & chairs","desc":"46.8″ wide × 19.3″ deep × 18″ high","img":"bench","group":"tufted-bench","color":"","rate":20,"cover":false,"paint":""},"embroidered-bench-cloth":{"name":"Mirrorwork cloth","cat":"Benches & chairs","desc":"About 93 × 38½″ flat","img":"cloth","group":"embroidered-bench-cloth","color":"","rate":15,"cover":true,"paint":""},"phulkari-bench-cloth--green-mix":{"name":"Phulkari cloth","cat":"Benches & chairs","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--green-mix","group":"phulkari-bench-cloth","color":"Green mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #639545 0%, #ac9445 52%, #9b573e 100%)"},"phulkari-bench-cloth--brick-mix":{"name":"Phulkari cloth","cat":"Benches & chairs","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--brick-mix","group":"phulkari-bench-cloth","color":"Brick mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #965038 0%, #b09a37 52%, #5f3c35 100%)"},"phulkari-bench-cloth--rose-mix":{"name":"Phulkari cloth","cat":"Benches & chairs","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--rose-mix","group":"phulkari-bench-cloth","color":"Rose mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #986c5a 0%, #a69371 52%, #b8ac9c 100%)"},"phulkari-bench-cloth--olive-mix":{"name":"Phulkari cloth","cat":"Benches & chairs","desc":"80 × 36″ flat","img":"phulkari-bench-cloth--olive-mix","group":"phulkari-bench-cloth","color":"Olive mix","rate":15,"cover":true,"paint":"linear-gradient(135deg, #4f5444 0%, #937347 48%, #af9d48 100%)"},"six-cushions":{"name":"Brocade pillows","cat":"Pillows & cushions","desc":"Five filled pillows · 16″ square covers","img":"five","group":"six-cushions","color":"","rate":10,"cover":false,"paint":""},"full-cushion-set--pink":{"name":"Floor cushion","cat":"Pillows & cushions","desc":"One filled cushion · 22″ round cover","img":"pink","group":"full-cushion-set","color":"Pink","rate":5,"cover":false,"paint":"linear-gradient(135deg, #da6aa4 0%, #f0abc9 48%, #d8a045 100%)"},"full-cushion-set--yellow":{"name":"Floor cushion","cat":"Pillows & cushions","desc":"One filled cushion · 22″ round cover","img":"yellow","group":"full-cushion-set","color":"Yellow","rate":5,"cover":false,"paint":"linear-gradient(135deg, #e0b428 0%, #f5d26a 44%, #c7833a 100%)"},"full-cushion-set--blue":{"name":"Floor cushion","cat":"Pillows & cushions","desc":"One filled cushion · 22″ round cover","img":"teal","group":"full-cushion-set","color":"Blue","rate":5,"cover":false,"paint":"linear-gradient(135deg, #4662d9 0%, #7f95eb 44%, #d7b24d 100%)"},"full-cushion-set--orange":{"name":"Floor cushion","cat":"Pillows & cushions","desc":"One filled cushion · 22″ round cover","img":"orange","group":"full-cushion-set","color":"Orange","rate":5,"cover":false,"paint":"linear-gradient(135deg, #e18b34 0%, #f0b35b 44%, #d8645b 100%)"},"upholstered-folding-chair":{"name":"Padded folding chair","cat":"Benches & chairs","desc":"18″ wide × 18″ deep × 31″ high","img":"chair","group":"upholstered-folding-chair","color":"","rate":6,"cover":false,"paint":""},"white-folding-chair":{"name":"White folding chair","cat":"Benches & chairs","desc":"About 17½″ wide × 18″ deep × 31½″ high","img":"white-folding-chair","group":"white-folding-chair","color":"","rate":4,"cover":false,"paint":""}}
 const groups={"single-ivory":["single-ivory"],"double-mixed":["double-mixed"],"mirror-festival":["mirror-festival"],"backdrop-style-1":["backdrop-style-1"],"backdrop-style-2":["backdrop-style-2"],"garland-1":["garland-1"],"garland-2":["garland-2--light-pink","garland-2--red","garland-2--green","garland-2--dark-pink","garland-2--yellow","garland-2--orange"],"garland-3":["garland-3--light-blue","garland-3--green","garland-3--red","garland-3--yellow","garland-3--pink","garland-3--orange","garland-3--teal"],"garland-4":["garland-4--green","garland-4--yellow","garland-4--pink","garland-4--orange","garland-4--red"],"garland-5":["garland-5--yellow","garland-5--orange","garland-5--mango"],"curtain-set":["curtain-set--beige","curtain-set--black","curtain-set--champagne","curtain-set--dark-blue","curtain-set--dark-green","curtain-set--dark-red","curtain-set--green","curtain-set--grey","curtain-set--ivory","curtain-set--light-blue","curtain-set--light-pink","curtain-set--light-yellow","curtain-set--pink","curtain-set--purple","curtain-set--red","curtain-set--white","curtain-set--yellow"],"cane-bench":["cane-bench"],"tufted-bench":["tufted-bench"],"embroidered-bench-cloth":["embroidered-bench-cloth"],"phulkari-bench-cloth":["phulkari-bench-cloth--green-mix","phulkari-bench-cloth--brick-mix","phulkari-bench-cloth--rose-mix","phulkari-bench-cloth--olive-mix"],"six-cushions":["six-cushions"],"full-cushion-set":["full-cushion-set--pink","full-cushion-set--yellow","full-cushion-set--blue","full-cushion-set--orange"],"upholstered-folding-chair":["upholstered-folding-chair"],"white-folding-chair":["white-folding-chair"]}
 const order=["single-ivory","full-cushion-set--pink","garland-5--orange","six-cushions","double-mixed","mirror-festival","tufted-bench","phulkari-bench-cloth--green-mix","upholstered-folding-chair","white-folding-chair","garland-3--pink","garland-1","cane-bench","embroidered-bench-cloth","curtain-set--ivory","garland-2--light-pink","garland-4--orange","backdrop-style-1","backdrop-style-2"]
 const kits={"rang":{"backdrop-style-1":1,"curtain-set--ivory":2,"garland-3--light-blue":2,"garland-3--green":2,"garland-1":4,"garland-5--yellow":2,"garland-3--red":2,"garland-3--yellow":2,"garland-3--pink":2,"garland-5--orange":2,"garland-3--orange":2,"garland-3--teal":2,"tufted-bench":1,"embroidered-bench-cloth":1,"six-cushions":1,"upholstered-folding-chair":2,"full-cushion-set--pink":1,"full-cushion-set--yellow":1,"full-cushion-set--blue":1,"full-cushion-set--orange":1,"single-ivory":1,"double-mixed":1},"emerald":{"backdrop-style-1":1,"curtain-set--dark-green":2,"garland-5--mango":3,"garland-1":10,"garland-4--orange":3,"garland-5--orange":3,"garland-4--yellow":3,"cane-bench":1,"phulkari-bench-cloth--green-mix":1,"six-cushions":1,"full-cushion-set--orange":2,"full-cushion-set--pink":2,"full-cushion-set--yellow":1,"full-cushion-set--blue":1,"double-mixed":1,"mirror-festival":2},"blush":{"backdrop-style-1":1,"curtain-set--light-pink":1,"curtain-set--ivory":1,"garland-3--pink":4,"garland-1":9,"garland-2--light-pink":6,"garland-5--yellow":3,"tufted-bench":1,"phulkari-bench-cloth--rose-mix":1,"six-cushions":1,"white-folding-chair":2,"full-cushion-set--pink":2,"full-cushion-set--yellow":1,"full-cushion-set--orange":1,"mirror-festival":2},"saffron":{"backdrop-style-1":1,"curtain-set--light-yellow":1,"curtain-set--ivory":1,"garland-5--orange":6,"garland-5--mango":9,"garland-1":6,"garland-5--yellow":3,"tufted-bench":1,"phulkari-bench-cloth--brick-mix":1,"six-cushions":1,"full-cushion-set--yellow":3,"full-cushion-set--pink":1,"full-cushion-set--orange":2,"single-ivory":2},"gulab":{"six-cushions":1,"full-cushion-set--pink":2,"full-cushion-set--orange":2},"noor":{"backdrop-style-1":1,"curtain-set--dark-red":1,"curtain-set--dark-blue":1,"garland-1":8,"garland-5--mango":4,"garland-4--yellow":2,"garland-5--orange":2,"tufted-bench":1,"six-cushions":1,"single-ivory":2,"full-cushion-set--orange":2,"full-cushion-set--pink":2,"full-cushion-set--yellow":2}}
@@ -49,7 +49,7 @@ const sel=(x,val)=>String(x===val)
 const media=(id,alt,cl='')=>'<img class="'+cl+'" src="'+asset[id]+'" alt="'+alt+'" draggable="false">'
 const act=(id,label,cl='btn')=>'<button type="button" class="'+cl+'" data-act="'+id+'">'+label+'</button>'
 const jump=(id,label,cl='plain')=>'<button type="button" data-jump="'+id+'" class="'+cl+'">'+label+'</button>'
-const bagButton=()=>act('bag',ic('bag')+'<span class="visuallyhidden">My setup, items</span><span class="bagword" aria-hidden="true">My setup</span><span class="bagnum">'+qty()+'</span>','bag')
+const bagButton=()=>act('bag',ic('bag')+'<span class="visuallyhidden">Cart, items</span><span class="bagword" aria-hidden="true">Cart</span><span class="bagnum">'+qty()+'</span>','bag')
 const brand=()=>jump('top',flower(mode,37)+'<span>Balle Balle</span>','brand')
 const occasions=['Mehndi','Dholki','Mayoun']
 const looks=[
@@ -73,14 +73,15 @@ function stepper(id){
 function tile(id){
  const x=stock[id],versions=groups[x.group],many=versions.length>1
  const extra=many?`<div class="colorhint"><span>${versions.slice(0,4).map(k=>`<i style="background:${stock[k].paint}"></i>`).join('')}</span>${versions.length} colors</div>`:''
- const control=many?`<button data-item="${id}" class="quick customize" aria-label="Choose ${x.name} color">${ic('plus')}</button>`:`<div data-step="${id}">${stepper(id)}</div>`
- return `<article class="product p-${x.img}"><button class="tilepic" data-item="${id}" aria-label="View ${variantLabel(id)}">${media(x.img,variantLabel(id),photoClass(id))}</button><div class="tilemeta"><button class="name" data-item="${id}">${x.name}<span>${money(x.rate)} <small>/ event</small></span>${extra}</button>${control}</div></article>`
+ const control=many&&!bag[id]?`<button data-item="${id}" class="quick customize" aria-label="Choose ${x.name} color">${ic('plus')}</button>`:`<div data-step="${id}">${stepper(id)}</div>`
+ return `<article class="product p-${x.img}" data-family="${x.group}" data-variant="${id}"><button class="tilepic" data-item="${id}" aria-label="View ${variantLabel(id)}">${media(x.img,variantLabel(id),photoClass(id))}</button><div class="tilemeta"><button class="name" data-item="${id}">${x.name}<span>${money(x.rate)} <small>/ event</small></span>${extra}</button>${control}</div></article>`
 }
 function photoClass(id){return stock[id].cover?'fill':'silhouette'}
 function products(category){
- return order.filter(k=>category==='All'||stock[k].cat===category).map(key=>{
+ const keys=category==='Backdrops'?['backdrop-style-1','backdrop-style-2','curtain-set--ivory']:order
+ return keys.filter(k=>category==='All'||stock[k].cat===category).map(key=>{
   const first=Object.keys(kits[activeLook().img]).find(id=>stock[id].group===stock[key].group)
-  return first||key
+  return pickedColor[stock[key].group]||first||key
  })
 }
 function rentalUnit(id,n){
@@ -111,38 +112,132 @@ function rows(items,edit=false){
   return `<div class="line">${media(p.img,'',photoClass(id))}<div><strong>${title}</strong>${colors}<span>${units?units+' · ':''}${edit?unit+(p.group==='curtain-set'||id==='six-cushions'?' per set':' each'):n+' × '+unit}</span></div>${edit?`<div data-step="${id}">${stepper(id)}</div>`:''}<b>${money(n*p.rate)}</b></div>`
  }).join('')
 }
-function productPhoto(id,view){
- const item=stock[id]
- if(view==='original')return media(item.img,variantLabel(id),photoClass(id))
- const url=view==='other'?asset.ivoryReverse:view==='detail'?'/studio/room-fabric-'+id+'.jpg':
-   asset[id+'Studio']||'/studio/room-proof-'+id+'.jpg'
- const title=view==='detail'?'Close-up':view==='other'?'Other end':'3D render'
- return '<img class="render" src="'+url+'" alt="'+variantLabel(id)+' · '+title+'" draggable="false">'
+// Product detail is its own dialog. The room remains mounted underneath it.
+const piece=$('#piece')
+let pickedColor={},itemView='photo',toastTimer
+function itemNote(id){
+ const group=stock[id].group
+ if(group==='curtain-set')return 'Choose two sets for fuller folds across a 10 ft rail.'
+ if(group==='full-cushion-set')return 'About 19¼″ across and 8.4″ high when filled.'
+ if(group.startsWith('garland-'))return 'Price per strand. Stand rented separately.'
+ if(id==='six-cushions')return 'Four solid colors and one stripe. Inserts included.'
+ if(id==='cane-bench')return '300 lb combined weight limit.'
+ if(id==='backdrop-style-1')return 'Allow 18″ of depth for the feet. Confirm ceiling height before booking.'
+ if(id==='backdrop-style-2')return 'Leave room for the feet. Confirm the exact rail width before booking.'
+ if(id==='double-mixed')return 'We’ll confirm the exact drum and finish for your dates.'
+ if(id==='upholstered-folding-chair')return 'We’ll confirm the chair finish and width for your dates.'
+ if(id.includes('bench-cloth'))return 'Measured flat. Tuck the ends under the seat.'
+ return ''
 }
-function showItem(id,view='original'){
- savedItem=id
+function showItem(id,view='photo'){
+ if(!Object.hasOwn(stock,id))return
  const x=stock[id],available=groups[x.group]
- const choices=available.length>1?`<div class="colorlist"><div>Color <strong>${x.color}</strong></div><div class="colorbuttons" role="group" aria-label="Choose a color">${available.map(k=>`<button type="button" data-shade="${k}" aria-pressed="${sel(k,id)}" title="${stock[k].color}" aria-label="${stock[k].color}"><span style="background:${stock[k].paint}"></span></button>`).join('')}</div></div>`:''
- const textile=x.group==='full-cushion-set'||id.includes('bench-cloth')
- const photos=(textile||dholIds.has(id))?'<div class="photomodes" role="group" aria-label="Product views">'+[['original','Photo'],['render','3D render'],['detail','Close-up'],...(id==='single-ivory'?[['other','Other end']]:[])].map(([k,name])=>'<button data-photo="'+k+'" aria-pressed="'+(k===view)+'">'+name+'</button>').join('')+'</div>':''
- let note='Price per four-day rental.'
- if(x.group==='curtain-set')note+=' One set covers a 10 ft rail. Two sets give the deeper folds in our room photos.'
- if(id==='backdrop-style-1')note+=' Each base is 18″ square. Confirm ceiling height and the full hanging weight with your installer.'
- if(id==='backdrop-style-2')note+=' Measure your space with the feet in place. Confirm the exact rail width and weight limit before setup.'
- if(id==='cane-bench')note+=' The 45″ ivory bench has a 300 lb combined weight limit.'
- if(id==='double-mixed')note+=' Ask us to confirm the exact drum and blue finish for your dates.'
- if(id==='upholstered-folding-chair')note+=' The pictured chair measures 18″ across. Ask us to confirm the style and width for your date.'
- if(id==='six-cushions')note+=' Each set has four solid colors and one striped pillow.'
- if(id.includes('bench-cloth'))note+=' The dimensions are for flat fabric. Tuck the ends under the seat to keep the floor clear.'
- if(x.group.startsWith('garland-'))note+=' Each rental is one strand. Three are shown for scale.'
- if(x.group==='full-cushion-set')note+=' The flat cover measures 22″. Expect about 19¼″ across and 8.4″ high once filled, depending on the insert.'
- show(x.name,`<div class="pad"><div class="detailpicture">${productPhoto(id,view)}</div>${photos}${choices}<div class="sum">${x.desc}<strong>${money(x.rate)}</strong></div><p class="sub">${note}</p><div class="bb-tools">${act('sizes','Size guide','uline opensizes')}<button class="uline" data-inspect="${id}">View in 3D</button></div><div class="qtyrow"><span>In my setup</span><div data-step="${id}">${stepper(id)}</div></div></div><div class="actions">${act('backItem','Keep browsing','uline')}${act('bag','My setup · '+money(cost(bag)))}</div>`,'item')
+ savedItem=id
+ const choices=available.length>1?`<div class="colorlist">Color <strong>${x.color}</strong><div class="colorbuttons" role="group" aria-label="Choose a color">${available.map(k=>`<button type="button" data-shade="${k}" aria-pressed="${sel(k,id)}" title="${stock[k].color}" aria-label="${stock[k].color}"><span style="background:${stock[k].paint}"></span></button>`).join('')}</div></div>`:''
+ const note=itemNote(id)
+ piece.innerHTML=`<div class="piece-top"><h2 id="piece-name">${x.name}</h2>${act('dismisspiece',ic('cross')+'<span class="visuallyhidden">Close item</span>','x')}</div>
+ <div class="piece-layout"><div class="piece-media">
+ <div class="detailpicture"></div>
+ <div class="photomodes" role="group" aria-label="Product views"><button data-photo="photo">Photo</button><button data-photo="model">View in 3D</button></div>
+ </div><div class="piece-summary">
+ <div class="piece-rate"><strong>${money(x.rate)}</strong> <span>for 4 days</span></div>
+ <p>${x.desc}</p>${note?'<p class="piece-note">'+note+'</p>':''}${choices}
+ <button class="btn buy-piece" data-act="addpiece">Add to cart ${ic('plus')}</button></div></div>`
+ if(!piece.open)piece.showModal()
+ switchView(view)
+}
+function switchView(view){
+ itemView=view
+ const box=piece.querySelector('.detailpicture'),x=stock[savedItem]
+ piece.querySelectorAll('[data-photo]').forEach(b=>b.setAttribute('aria-pressed',sel(b.dataset.photo,view)))
+ if(view==='photo'){
+   box.innerHTML=media(x.img,variantLabel(savedItem),photoClass(savedItem))
+ }else{
+   box.innerHTML=`<iframe title="Rotate ${variantLabel(savedItem)}" src="/studio/room.html?display=item&amp;piece=${encodeURIComponent(savedItem)}&amp;v=bb-build-1"></iframe>`
+ }
+}
+piece.addEventListener('close',()=>{piece.replaceChildren()})
+piece.addEventListener('click',e=>{
+ if(e.target===piece){
+  const r=piece.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)piece.close()
+ }
+})
+function addPiece(){
+ const id=savedItem,group=stock[id].group
+ pickedColor[group]=id
+ piece.close()
+ if(panel.open&&panel.classList.contains('browse')){
+    const control=pane.querySelector('[data-family="'+group+'"]')
+    if(control)control.dataset.variant=id
+ }
+ update(id,1)
+ if(!panel.open){
+   const toast=$('#cart-added')
+   toast.hidden=false
+   toast.querySelector('span').textContent=stock[id].name+' added'
+   clearTimeout(toastTimer)
+   toastTimer=setTimeout(()=>{toast.hidden=true},4000)
+ }
+}
+
+function packageCards(){
+ return [{name:'Standard',img:'standard'},...looks].map(({name,img,concept})=>{
+  const rows=img==='standard'?standard:kits[img]
+  const title=name+(concept?' rentals':' package')
+  return `<button class="package-choice" data-kit="${img}">${media(img,'')}<strong>${title}</strong><span>${money(cost(rows))} · 4 days</span>${concept?'<small>Selected pieces only</small>':''}</button>`
+ }).join('')
+}
+function fillCatalog(reset=true){
+ const grid=$('#rental-grid')
+ if(!grid)return
+ const packages=drawerCat==='Packages'
+ grid.classList.toggle('package-grid',packages)
+ grid.innerHTML=packages?packageCards():products(drawerCat).map(tile).join('')
+ if(reset)grid.scrollTop=0
+}
+function cartPreview(){
+ const holder=$('#room-holder')
+ if(!holder)return
+ const entries=Object.keys(bag)
+ const empty=!entries.length
+ const missing=entries.some(k=>stock[k].group==='curtain-set'||k.startsWith('garland-'))&&!entries.some(k=>k.startsWith('backdrop-style-'))
+ const ghost=$('#stand-callout')
+ ghost.hidden=!missing
+ $('#preview-empty').hidden=!empty
+ $('#view-cart').disabled=empty
+ $('#view-cart').textContent=empty?'View cart':'View cart · '+money(cost(bag))
+ $('#cart-count').textContent=empty?'Your room':qty()+' rental'+(qty()===1?'':'s')
+ let frame=holder.querySelector('iframe')
+ if(!frame&&!empty){
+   frame=document.createElement('iframe')
+   frame.title='Your setup in 3D'
+   frame.src='/studio/room.html?display=cart&v=bb-build-1'
+   frame.onload=()=>publishRoom(frame)
+   holder.append(frame)
+ }
+ if(frame){
+   frame.hidden=empty
+   publishRoom(frame)
+ }
+}
+function publishRoom(frame){
+ if(frame.isConnected)frame.contentWindow?.postMessage({type:'bb-cart-view',items:{...bag}},location.origin)
 }
 function showBrowse(){
- show('Browse rentals',`<div class="pad"><div class="browseintro"><p>Prices cover four days.</p>${act('sizes','Size guide','uline')}</div>${tabs(drawerCat,'category')}<div class="productgrid">${products(drawerCat).map(tile).join('')}</div></div><div class="actions">${act('package','Standard Package','uline')}${act('bag','My setup · '+money(cost(bag)))}</div>`,'browse',true)
+ show('Build my setup',`<div class="builder">
+ <section class="room-live" aria-label="Live preview"><div id="room-holder"></div>
+ <div id="preview-empty">${flower('a',50)}<p>Your room starts here</p><span>Add a piece or choose a package.</span></div>
+ <div id="stand-callout" hidden><span>Stand not added</span><button data-category="Backdrops">Choose a stand</button></div></section>
+ <section class="selection" aria-label="Choose your rentals">${tabs(drawerCat,'category')}<div class="productgrid" id="rental-grid"></div></section></div>
+ <div class="actions build-actions"><div><strong id="cart-count"></strong><span>4-day rental</span></div><button type="button" class="btn" data-act="bag" id="view-cart">View cart</button></div>`,'browse',true)
+ fillCatalog()
+ cartPreview()
 }
+
+let fromBuilder=false
 const roomNotes={
- standard:'One pair of champagne panels gives a soft fold across the rail. The two pillow sets include ten pillows.',
+ standard:'One pair of champagne panels gives a soft fold across the rail. The two pillow sets include ten pillows. The rug is for styling only.',
  rang:'Four ivory panels frame seven colors of flowers. Allow room for a folding chair on each side.',
  emerald:'Four hunter green panels hang behind the bench. The two 25″ parasols shown at the upper corners require separate support.',
  blush:'Two blush and two ivory panels frame the bench. The pictured 12″ tray and its table are separate.',
@@ -157,13 +252,14 @@ function packOverview(key,items){
  const copy=panels?'Leave about 11 ft 6 in across the frame feet, plus room for seating and walkways. Confirm ceiling clearance and support for any overhead décor.':'The 3D rental view shows just the cushions and pillows in your estimate.'
  return '<section class="bb-includes" aria-label="Package quantities"><h3>What you get</h3><dl>'+detail+'</dl><p>'+roomNotes[key]+'</p><details><summary>Planning your space</summary><p>'+copy+'</p></details></section>'
 }
-function showPack(kind='standard'){
+function showPack(kind='standard',builder=false){
+ fromBuilder=builder
  selectedKit=kind
  const isStandard=kind==='standard',items=isStandard?standard:kits[kind],g=looks.find(v=>v.img===kind)
  const title=isStandard?'Standard Package':g.name+(g.concept?' rentals':' package')
  const note=isStandard?'':`<div class="stylenote"><button data-detail="${kind}" aria-label="See ${g.name} details">${media(g.close,'')}</button><div><p>${g.extra}</p><button class="uline" data-detail="${kind}">See details</button></div></div>`
- const action=qty()?'Replace my setup':g?.concept?'Use these rentals':'Start with this package'
- show(title,`<div class="packlist">${media(kind,title,isStandard?'packshot':'packshot scene')}<div class="pad">${packOverview(kind,items)}<div class="bb-packviews">${act('rental3d','See rentals in 3D','uline')}${isStandard||kind==='rang'?'':act('package3d','Styled preview','uline')}</div>${note}<div class="browseintro"><p>Four-day rental</p>${act('sizes','Size guide','uline')}</div>${rows(items)}<div class="sum">Rental estimate <strong>${money(cost(items))}</strong></div></div></div><div class="actions">${qty()?'<span class="notice">This replaces the pieces in your setup.</span>':''}${act('usepack',action+' · '+money(cost(items)))}</div>`,'package')
+ const action=qty()?'Replace cart':g?.concept?'Use these rentals':'Start with this package'
+ show(title,`<div class="packlist">${fromBuilder?act('backpacks','‹ Back to packages','uline back-pack'):''}${media(kind,title,isStandard?'packshot':'packshot scene')}<div class="pad">${packOverview(kind,items)}<div class="bb-packviews">${act('rental3d','See rentals in 3D','uline')}${isStandard||kind==='rang'?'':act('package3d','Styled preview','uline')}</div>${note}<div class="browseintro"><p>Four-day rental</p>${act('sizes','Size guide','uline')}</div>${rows(items)}<div class="sum">Rental estimate <strong>${money(cost(items))}</strong></div></div></div><div class="actions">${qty()?'<span class="notice">This replaces the items in your cart.</span>':''}${act('usepack',action+' · '+money(cost(items)))}</div>`,'package')
 }
 function openGallery(index=look,part='room'){
  galleryIndex=index
@@ -227,7 +323,7 @@ function hero(){
  <p>Pick up in Queens or get it delivered.</p>
  <div class="ctas">${act('browse','Build my setup')}${act('look','See this package','uline')}</div></div>
  <div class="lookbook">
- <div class="stage"><div class="frame"><button id="projection" data-act="gallery" aria-label="Open room gallery">${projection()}</button>
+ <div class="stage"><div class="frame"><div id="projection">${projection()}</div>
  <button class="replay" data-act="movie" aria-label="Replay room animation" title="Replay animation" hidden>${ic('again')}</button></div></div>
  <div class="looks" role="group" aria-label="Choose a room look">${looks.map(({name,img},i)=>`<button data-lookpick="${i}" aria-pressed="${sel(look,i)}" aria-controls="projection rentals"><span class="sample">${swatch(img)}</span>${name}</button>`).join('')}</div></div>
  </section><div class="occasions" aria-label="Occasions"><div>${[...occasions,'Nikkah','Shaadi','Walima'].map(q=>`<span>${q}</span>`).join(flower('a',21))}</div></div>`
@@ -329,7 +425,8 @@ function usePackage(){
  bag={...(selectedKit==='standard'?standard:kits[selectedKit])}
  $$('.bagnum').forEach(n=>n.textContent=qty())
  $$('[data-step]').forEach(e=>e.innerHTML=stepper(e.dataset.step))
- showBag()
+ saveSetup()
+ if(fromBuilder){drawerCat='All';showBrowse()}else showBag()
 }
 function viewRoom(){
  closeDraw()
@@ -358,7 +455,7 @@ function motionPreference(){
  }
 }
 function tabs(curr,attr='filter'){
- return `<div class="filters" aria-label="Filter rentals">${['All','Dhols','Seating','Backdrops'].map(k=>`<button data-${attr}="${k}" aria-pressed="${sel(k,curr)}">${k==='Backdrops'?'Backdrops & garlands':k}</button>`).join('')}</div>`
+ return `<div class="filters" aria-label="Filter rentals">${['All','Packages','Dhols','Benches & chairs','Pillows & cushions','Backdrops','Garlands'].map(k=>`<button data-${attr}="${k}" aria-pressed="${sel(k,curr)}">${k}</button>`).join('')}</div>`
 }
 function packageSection(){
  return `<section id="standard" class="packpromo"><div class="wrap packwrap">
@@ -377,9 +474,10 @@ function faq(){
  return `<section id="faq" class="wrap questions"><div><h2>Rental FAQs</h2><p>Need a hand?</p>${act('contact','Get in touch','uline')}</div><div>${faqData.map(([q,a])=>`<details><summary>${q}<span>${ic('plus')}</span></summary><p>${a}</p></details>`).join('')}</div></section>`
 }
 function bottom(){
- return `<footer><div class="wrap foot">${brand()}<span>NYC &amp; Long Island</span><div>${act('gallery','Gallery','plain')}${act('sizes','Size guide','plain')}${act('contact','Contact','plain')}${jump('top','Back to top')}</div></div></footer>`
+ return `<footer><div class="wrap foot">${brand()}<span class="footer-contact">NYC &amp; Long Island<span><a href="sms:+13474292996">Text</a> or <a href="tel:+13474292996">call 347-429-2996</a></span></span><div>${act('gallery','Gallery','plain')}${act('sizes','Size guide','plain')}${act('contact','Contact','plain')}${jump('top','Back to top')}</div></div></footer>`
 }
 function show(title,content,kind='',wide=false){
+ $('#cart-added').hidden=true
  panel.dataset.theme=mode
  panel.className=(wide?'wide ':'')+kind
  pane.innerHTML=`<div class="dialogtop"><h2 id="paneltitle">${title}</h2><button aria-label="Close" data-act="close" class="x">${ic('cross')}</button></div>${content}`
@@ -390,9 +488,9 @@ function show(title,content,kind='',wide=false){
 function closeDraw(){if(panel.open) panel.close()}
 function showBag(){
  saveSetup()
- if(qty()===0){show('My setup',`<div class="pad empty">${flower(mode,70)}<h3>Your setup is empty.</h3><p>Choose a few pieces or try the Standard Package.</p>${act('browse','Browse rentals')}${act('package','See the package','uline')}</div>`,'cart');return}
+ if(qty()===0){show('Your cart',`<div class="pad empty">${flower(mode,70)}<h3>Your cart is empty.</h3><p>Choose a few pieces or try the Standard Package.</p>${act('browse','Browse rentals')}${act('package','See the package','uline')}</div>`,'cart');return}
  const delivery=method==='delivery'?200:0
- show('My setup',`<div class="pad"><div class="bb-tools"><p class="sub">Four-day rental</p><button class="uline" data-act="cart3d">View in 3D</button></div>${rows(bag,true)}<div class="methods">${['pickup','delivery'].map(m=>`<button aria-pressed="${sel(m,method)}" data-method="${m}">${m==='delivery'?'Delivery · $200':'Queens pickup · Free'}</button>`).join('')}</div><p class="sub">${method==='delivery'?'Delivery within NYC and Long Island.':'Collect in Maspeth, Queens.'} Return by day four.</p><div class="sum">Estimated total<strong>${money(cost(bag)+delivery)}</strong></div><div class="notice">${directCheckout()?'Choose dates to continue to checkout.':'We’ll confirm your dates and quantities by email before you pay.'}</div></div><div class="actions">${act('browse','Add pieces','uline')}${act('plan',directCheckout()?'Choose dates':'Check availability')}</div>`,'cart')
+ show('Your cart',`<div class="pad"><div class="bb-tools"><p class="sub">Four-day rental</p><button class="uline" data-act="cart3d">View in 3D</button></div>${rows(bag,true)}<div class="methods">${['pickup','delivery'].map(m=>`<button aria-pressed="${sel(m,method)}" data-method="${m}">${m==='delivery'?'Delivery · $200':'Queens pickup · Free'}</button>`).join('')}</div><p class="sub">${method==='delivery'?'Delivery within NYC and Long Island.':'Collect in Maspeth, Queens.'} Return by day four.</p><div class="sum">Estimated total<strong>${money(cost(bag)+delivery)}</strong></div><div class="notice">${directCheckout()?'Choose dates to continue to checkout.':'We’ll confirm your dates and quantities by email before you pay.'}</div></div><div class="actions">${act('browse','Add pieces','uline')}${act('plan',directCheckout()?'Choose dates':'Check availability')}</div>`,'cart')
 }
 // The checkout endpoint validates the live catalog, dates and amounts on the server.
 // Only a drum-only order can go through the existing payment page.
@@ -495,15 +593,15 @@ async function refreshRates(){
    }
   }
   if(update)$('#rentals').outerHTML=shop()
+  if(update&&piece.open)piece.querySelector('.piece-rate strong').textContent=money(stock[savedItem].rate)
   if(panel.open){
    if(panel.classList.contains('cart'))showBag()
    if(panel.classList.contains('dates')&&(update||directCheckout())){
      const date=$('#eventdate').value
      dateView();$('#eventdate').value=date;dateChanged()
    }
-   if(update&&savedItem&&panel.querySelector('.detailpicture'))pane.querySelector('.sum strong').textContent=money(stock[savedItem].rate)
-   if(update&&panel.classList.contains('browse'))showBrowse()
-   if(update&&panel.classList.contains('package'))showPack(selectedKit)
+   if(update&&panel.classList.contains('browse')){fillCatalog(false);cartPreview()}
+   if(update&&panel.classList.contains('package'))showPack(selectedKit,fromBuilder)
   }
  }catch{/* The server checks the authoritative price before accepting payment. */}
 }
@@ -541,7 +639,7 @@ function openRoute(){
 
 
 function showContact(){
- show('Get in touch',`<div class="pad contact"><p>Questions about a rental or delivery?</p><a href="mailto:umihuss@gmail.com">umihuss@gmail.com</a><a href="tel:+13474292996">347-429-2996</a><p class="sub">Pickup in Maspeth, Queens. Delivery in NYC and Long Island.</p></div>`)
+ show('Get in touch',`<div class="pad contact"><p>Questions about a rental or delivery?</p><a href="mailto:umihuss@gmail.com">umihuss@gmail.com</a><a href="sms:+13474292996">Text 347-429-2996</a><a href="tel:+13474292996">Call 347-429-2996</a><p class="sub">Pickup in Maspeth, Queens. Delivery in NYC and Long Island.</p></div>`)
 }
 function openMenu(){
  show('Balle Balle',`<div class="menulist">${jump('rentals','Rentals')}${act('package','Standard Package','plain')}${act('gallery','Gallery','plain')}${act('sizes','Size guide','plain')}${act('studio','3D studio','plain')}${jump('how','How it works')}${jump('faq','FAQ')}${act('contact','Contact','plain')}</div>`,'navdialog')
@@ -556,11 +654,16 @@ function update(id,inc){
  $('#announce').textContent=`${catalog[id][0]}, ${n} in your setup.`
  if(panel.open&&panel.classList.contains('cart')){
    const s=panel.scrollTop;showBag(); panel.scrollTop=s
- }else if(panel.open){
-  const c=pane.querySelector('.actions [data-act="bag"]')
-  if(c)c.textContent='My setup · '+money(cost(bag))
+ }else if(panel.open&&panel.classList.contains('browse')){
+   cartPreview()
  }
  $$(`[data-step="${id}"]`).forEach(e=>{e.innerHTML=stepper(id)})
+ const group=stock[id].group
+ if(groups[group].length>1){
+   $$('[data-family="'+group+'"]').forEach(c=>{
+     if(c.dataset.variant===id)c.outerHTML=tile(id)
+   })
+ }
 }
 function goTo(id){
  closeDraw()
@@ -573,21 +676,24 @@ function click(e){
  const el=e.target.closest('button')
  if(!el)return
  const d=el.dataset
- if(d.photo){
-   if(el.getAttribute('aria-pressed')==='true')return
-   pane.querySelector('.detailpicture').innerHTML=productPhoto(savedItem,d.photo)
-   pane.querySelectorAll('[data-photo]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)))
-   return
- }
+ if(d.photo){if(itemView!==d.photo)switchView(d.photo);return}
  if(d.inspect){visitStudio('room',{item:d.inspect});return}
  if(d.concept){visitStudio('collection',{item:ideaKeys[d.concept]});return}
  if(d.inset){galleryPart='room';showDetail(d.inset);return}
  if(d.jump){goTo(d.jump);return}
  if(d.add||d.dec){const id=d.add||d.dec;const fromKeyboard=e.detail===0;const oldGroup=el.closest('[data-step]');update(id,d.add?1:-1);if(fromKeyboard){let scope=oldGroup?.isConnected?oldGroup:(panel.open?panel:site);(scope.querySelector(`[data-${d.add?'add':'dec'}="${id}"]`)||scope.querySelector(`[data-add="${id}"]`))?.focus({preventScroll:true})}return}
- if(d.category){drawerCat=d.category;showBrowse();$('[data-category="'+drawerCat+'"]').focus({preventScroll:true});return}
- if(d.item){returnTo=panel.open?'browse':'home';filterPosition=panel.scrollTop;showItem(d.item);return}
- if(d.shade){let y=panel.scrollTop;showItem(d.shade,pane.querySelector('[data-photo][aria-pressed="true"]')?.dataset.photo);panel.scrollTop=y;panel.querySelector('[data-shade="'+d.shade+'"]').focus({preventScroll:true});return}
- if(d.kit){showPack(d.kit);return}
+ if(d.category){
+   drawerCat=d.category
+   $$('.selection [data-category]').forEach(b=>b.setAttribute('aria-pressed',sel(b.dataset.category,drawerCat)))
+   fillCatalog()
+   const button=$('.selection [data-category="'+drawerCat+'"]')
+   button.focus({preventScroll:true})
+   button.scrollIntoView({block:'nearest',inline:'nearest'})
+   return
+ }
+ if(d.item){showItem(d.item);return}
+ if(d.shade){showItem(d.shade,itemView);piece.querySelector('[data-shade="'+d.shade+'"]').focus({preventScroll:true});return}
+ if(d.kit){showPack(d.kit,panel.open&&panel.classList.contains('browse'));return}
  if(d.detail){openGallery(looks.findIndex(v=>v.img===d.detail),'detail');return}
  if(d.part){openGallery(galleryIndex,d.part);panel.querySelector('[data-part="'+d.part+'"]').focus({preventScroll:true});return}
  if(d.lookpick!==undefined){selectLook(Number(d.lookpick));return}
@@ -597,7 +703,7 @@ function click(e){
   ...studioActions,copyrequest:copyRequest,close:closeDraw,menu:openMenu,movie:runMovie,bag:showBag,plan:dateView,browse:()=>{drawerCat='All';showBrowse()},
   package:()=>showPack(),look:()=>showPack(activeLook().img),usepack:usePackage,
   contact:showContact,gallery:()=>openGallery(),viewroom:viewRoom,sizes:openSizeGuide,sizeReturn:sizeReturn,
-  backItem:()=>{if(returnTo==='browse'){showBrowse();panel.scrollTop=filterPosition}else closeDraw()}
+  dismisspiece:()=>piece.close(),addpiece:addPiece,backpacks:()=>{drawerCat='Packages';showBrowse()}
  }
  actions[d.act]?.()
 }
@@ -658,7 +764,7 @@ function chooseStudio(name,inputs={}){
    if(stamp!==loadId||!studioPanel.open)return
    previewFrame=document.createElement('iframe')
    previewFrame.title=name==='room'?'Room builder':name==='rooms'?'Gulab and Noor':'Proposed designs'
-   previewFrame.src='/studio/'+which+'.html?v=fit-3'
+   previewFrame.src='/studio/'+which+'.html?v=bb-build-1'
    previewFrame.addEventListener('load',()=>{
      if(stamp!==loadId)return
      previewFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')studioPanel.close()})
@@ -695,7 +801,7 @@ applySetup.onclick=()=>{
  $$('.bagnum').forEach(n=>n.textContent=qty())
  $$('[data-step]').forEach(e=>e.innerHTML=stepper(e.dataset.step))
  showBag()
- $('#announce').textContent='My setup updated. Only rental items count toward the price.'
+ $('#announce').textContent='Cart updated. Only rental items count toward the price.'
 }
 
 

@@ -87,6 +87,17 @@ aside{border:0;border-top:1px solid var(--line)}.shead{padding:14px 17px 11px;ga
 header .brand{font-size:23px}header{height:57px}
 @media(min-width:761px){body:not(.embed) main{height:calc(100dvh - 57px)}}
 @media(max-width:540px){header .brand{display:none}header .row:last-child{flex:1;justify-content:center}}
+body.compact{overflow:hidden}
+body.compact .viewer-info,body.compact #low,body.compact #high,body.compact #room,body.compact [hidden]{display:none!important}
+body.compact section{position:relative;gap:0;padding:0;height:100dvh}
+body.compact .viewer-tools{position:absolute;right:10px;bottom:10px;z-index:3}
+body.compact .controls{padding:3px;gap:1px;background:#fffcf3f5;box-shadow:0 2px 12px #543b2221;border-radius:30px}
+body.compact .controls button{padding:5px;font-size:14px;height:34px;min-width:35px;color:var(--ink);border:0;background:transparent}
+body.compact .controls button:hover{background:#e9dfd4}
+body.compact #notice{top:auto;bottom:45px;padding:6px;font-size:11px}
+#fallback{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));font-size:12px;overflow:auto;text-align:center;gap:12px;padding:44px 12px 58px}
+#fallback img{width:100%;height:clamp(72px,28vh,180px);object-fit:contain;display:block}
+body.compact .stage:has(#fallback:not([hidden])) #status{top:0;font-size:12px;width:max-content;padding:6px 12px}
 </style></head>
 <body>
 <header>
@@ -100,7 +111,7 @@ header .brand{font-size:23px}header{height:57px}
 <div class="stage">
 <canvas hidden tabindex="0" aria-label="Interactive room. Drag to orbit, shift-drag to pan, scroll to zoom or use arrow keys."></canvas>
 <img id="proof" alt="Ray-traced view of the selected room">
-<p id="notice"></p><p id="status" role="status"></p>
+<div id="fallback" hidden></div><p id="notice"></p><p id="status" role="status"></p>
 </div>
 <div class="row viewer-tools"><div class="viewer-info"><p id="label"></p><p class="hint" id="hint">Open Live 3D to rotate the room, or adjust any quantity.</p></div>
 <div class="controls">
@@ -467,6 +478,55 @@ function cushionScale(fill='reference'){
 function layout(rows,cart,fill='reference') {
   const objects=[],warnings=[];
   const models=studioModels(rows);
+  // The Standard photo and the unmodified kit use the same positions and rail height.
+  if(fill==='reference'&&Object.keys(cart).length===Object.keys(standard).length&&Object.keys(standard).every(k=>cart[k]===standard[k])){
+    const placed=[
+      {"key":"backdrop-style-1","p":[0,0,0],"r":0,"scale":[1,0.837,1]},
+      {"key":"curtain-set--champagne","p":[-0.7493,2.531088,0],"r":0,"scale":[1,0.837,1]},
+      {"key":"curtain-set--champagne","p":[0.7493,2.531088,0],"r":0,"scale":[1,0.837,1]},
+      {"key":"rail-hook","p":[-1.257971,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[-1.257971,2.508088,0.128],"r":0,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[-0.978422,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[-0.978422,2.508088,0.128],"r":0.263635,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[-0.698873,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[-0.698873,2.508088,0.128],"r":0.277385,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[-0.419324,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[-0.419324,2.508088,0.128],"r":0.028217,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[-0.139775,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[-0.139775,2.508088,0.128],"r":-0.247697,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[0.139775,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[0.139775,2.508088,0.128],"r":-0.288832,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[0.419324,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[0.419324,2.508088,0.128],"r":-0.0562,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[0.698873,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[0.698873,2.508088,0.128],"r":0.229702,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[0.978422,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[0.978422,2.508088,0.128],"r":0.297881,"scale":[1,1,1]},
+      {"key":"rail-hook","p":[1.257971,2.531088,0],"r":0,"scale":[1,1,1]},
+      {"key":"garland-2--light-pink","p":[1.257971,2.508088,0.128],"r":0.083716,"scale":[1,1,1]},
+      {"key":"tufted-bench","p":[0,0,0.73],"r":0,"scale":[1,1,1]},
+      {"key":"embroidered-bench-cloth","p":[0,0.4572,0.73],"r":0,"scale":[1,1,1]},
+      {"key":"pillow-green","p":[-0.401,0.4602,0.656],"r":0.19,"scale":[1,1,1]},
+      {"key":"pillow-red","p":[0,0.4602,0.755],"r":0.04,"scale":[1,1,1]},
+      {"key":"pillow-stripe","p":[0.402,0.4602,0.635],"r":-0.26,"scale":[1,1,1]},
+      {"key":"mirror-festival","p":[-0.205,0,1.56],"r":-0.46,"scale":[1,1,1]},
+      {"key":"mirror-festival","p":[0.205,0,1.56],"r":0.55,"scale":[1,1,1]},
+      {"key":"full-cushion-set--pink","p":[-0.79,0,1.05],"r":0.22,"scale":[1,1,1]},
+      {"key":"full-cushion-set--blue","p":[0.79,0,1.05],"r":-0.32,"scale":[1,1,1]},
+      {"key":"full-cushion-set--orange","p":[-1.32,0,1.49],"r":0.53,"scale":[1,1,1]},
+      {"key":"full-cushion-set--pink","p":[1.32,0,1.49],"r":-0.41,"scale":[1,1,1]},
+      {"key":"full-cushion-set--blue","p":[-0.57,0,1.81],"r":0.35,"scale":[1,1,1]},
+      {"key":"full-cushion-set--orange","p":[0.57,0,1.81],"r":-0.38,"scale":[1,1,1]},
+      {"key":"pillow-pink","p":[-0.79,0.197393,0.98],"r":0.33,"scale":[1,1,1]},
+      {"key":"pillow-yellow","p":[0.79,0.197393,0.98],"r":-0.33,"scale":[1,1,1]},
+      {"key":"pillow-green","p":[-1.32,0.19739,1.42],"r":0.33,"scale":[1,1,1]},
+      {"key":"pillow-red","p":[1.32,0.197393,1.42],"r":-0.33,"scale":[1,1,1]},
+      {"key":"pillow-stripe","p":[-0.985,0,1.757],"r":0.33,"scale":[1,1,1]},
+      {"key":"pillow-pink","p":[0.985,0,1.757],"r":-0.33,"scale":[1,1,1]},
+      {"key":"pillow-yellow","p":[-0.38,0,1.103],"r":0.16,"scale":[1,1,1]}
+    ];
+    return {objects:placed,warnings,setupMeters:measure(models,placed)};
+  }
   const top=key=>models.get(key).bounds[1][1];
   const railHeight=top('backdrop-style-1')-top('curtain-set--ivory');
   const span=models.get('backdrop-style-1').dimensions.inches.span*.0254;
@@ -638,7 +698,7 @@ function renderer(canvas,requestFrame,modelBytes) {
   g.uniform1i(U.cloth,0);g.uniform1i(U.sunDepth,1);g.uniform1i(U.needlework,2);
   const aniso=g.getExtension('EXT_texture_filter_anisotropic');
   const alongFiber=aniso?Math.min(12,g.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
-  const shadowSize=Math.min(2048,g.getParameter(g.MAX_TEXTURE_SIZE));
+  const shadowSize=Math.min(compact?1024:2048,g.getParameter(g.MAX_TEXTURE_SIZE));
   const fbo=g.createFramebuffer();
   function depthTexture(n){
     const tex=g.createTexture();
@@ -738,7 +798,7 @@ function renderer(canvas,requestFrame,modelBytes) {
   }
   function draw(pose){
     const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
-    const s=Math.min(2,window.devicePixelRatio||1,2400/W,2000/H);
+    const s=Math.min(compact?1.5:2,window.devicePixelRatio||1,2400/W,2000/H);
     const w=Math.round(W*s),h=Math.round(H*s);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     const {angle,elevation,origin,distance,isolated}=pose;
@@ -780,6 +840,8 @@ const categories={garlands:'Garlands',backdrop:'Backdrop stands',curtains:'Curta
 const info={garlands:'One unit hangs one full strand. Use Inspect for a close look.',curtains:'Two panels per set. One set has light folds. Two sets gather more deeply on the same rail.','floor-cushions':'Each square set includes five filled pillows. A round cushion includes one insert and one 22″ cover.',studies:'Design studies only. These never enter the site package.',cart:'Quantities are per rental unit. The preview includes any studies selected separately.'};
 const canvas=document.querySelector('canvas');
 const embedded=window.parent!==window&&new URLSearchParams(location.search).has('embed');
+const displayMode=new URLSearchParams(location.search).get('display');
+const compact=window.parent!==window&&['item','cart'].includes(displayMode);
 const statusEl=el('status');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let fill='reference',closeup=false;
@@ -882,18 +944,43 @@ function still(macro=false){
   const proof=document.createElement('img');
   proof.id='proof';
   proof.alt=(isolate?label(index.get(isolate)):labels[current])+' · ray-traced preview';
-  proof.src='/studio/room-'+(macro?'fabric-':'proof-')+encodeURIComponent(key)+'.jpg';
+  proof.src=key==='standard'?'/studio/c67b99cc045525.webp':'/studio/room-'+(macro?'fabric-':'proof-')+encodeURIComponent(key)+'.jpg';
   el('proof').replaceWith(proof);
   modeButtons();
+}
+// Guides are display-only. Never add a support to the rental list or bill.
+function previewSupports(scene){
+  if(scene.warnings.some(w=>w.startsWith('Hanging at'))){
+    scene.objects.unshift({key:'backdrop-style-1',p:[0,0,0],r:0,scale:[1,1,1],
+      color:[.12,.32,.57,.35],metal:0,rough:1,tex:null});
+    scene.warnings=scene.warnings.filter(w=>!w.startsWith('Hanging at'));
+  }
+}
+function showFallback(){
+  live=false;
+  canvas.hidden=el('proof').hidden=true;
+  const grid=el('fallback');
+  grid.replaceChildren();
+  for(const [k,q] of Object.entries(cart)){
+    const image=document.createElement('img');
+    image.src='/studio/room-proof-'+encodeURIComponent(k)+'.jpg';
+    image.alt=label(index.get(k));
+    const card=document.createElement('div');
+    card.append(image,document.createTextNode(q+' × '+label(index.get(k))));
+    grid.append(card);
+  }
+  grid.hidden=false;
 }
 async function show(reset=true){
   const myTicket=++ticket;
   const focus=closeup&&!inspectingFill()&&fabricViews[isolate];
   // Never show the old GPU frame under the newly selected piece's title.
-  canvas.style.visibility='hidden';
+  if(!live||!compact||isolate)canvas.style.visibility='hidden';
+  if(compact)el('fallback').hidden=true;
   live=true;closeup=false;
   scene=isolate?{objects:[{key:isolate,p:[0,0,0],r:0,scale:isRound(isolate)?cushionScale(fill):[1,1,1]}],warnings:[]}:layout(catalog,cart,fill);
-  box=bounds(scene.objects,!isolate);
+  if(compact&&!isolate)previewSupports(scene);
+  box=bounds(scene.objects,!isolate&&!compact);
   modeButtons();
   if(focus)pose={...focus,origin:[...focus.origin],auto:false,isolated:true};
   else if(reset||pose.auto)frame(reset);
@@ -908,6 +995,7 @@ async function show(reset=true){
   }catch(err){
     if(ticket===myTicket){
       if(proofs.has(isolate||current))still();
+      else if(compact){showFallback();}
       else if(!isolate&&parent.bbStudio&&Object.hasOwn(parent.bbStudio.inputs().looks,current)){
         live=false;closeup=false;
         const rentalOnly=current.startsWith('included-');
@@ -920,7 +1008,7 @@ async function show(reset=true){
         el('label').textContent=rentalOnly?'Full styling photo · See the list for included rentals':'Styling reference';
         el('hint').textContent='Select Live 3D to try the interactive view again.';
       }
-      statusEl.textContent=err.message;
+      statusEl.textContent=compact?'3D unavailable · Showing photos':err.message;
     }
     console.error(err);
   }
@@ -1087,7 +1175,27 @@ el('live').onclick=()=>{
 };
 el('still').onclick=()=>still();
 el('weave').onclick=()=>still(true);
-if(embedded){
+if(compact){
+  document.body.classList.add('embed','compact');
+  current='custom';cart={};
+  el('proof').hidden=true;
+  if(displayMode==='item'){
+    const id=new URLSearchParams(location.search).get('piece');
+    if(index.get(id)?.role==='catalog'){isolate=id;show();}
+  }else{
+    window.addEventListener('message',e=>{
+      if(e.origin!==location.origin||e.source!==window.parent||e.data?.type!=='bb-cart-view')return;
+      const clean={};
+      for(const [id,q] of Object.entries(e.data.items||{})){
+        if(index.get(id)?.role==='catalog'&&Number.isSafeInteger(q)&&q>0&&q<=256)clean[id]=q;
+      }
+      if(JSON.stringify(cart)===JSON.stringify(clean)&&live)return;
+      cart=clean;
+      if(!Object.keys(cart).length){++ticket;live=false;return;}
+      show();
+    });
+  }
+}else if(embedded){
   document.body.classList.add('embed');
   window.addEventListener('message',e=>{
     if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='bb-room-state')return;
