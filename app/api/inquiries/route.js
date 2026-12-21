@@ -45,7 +45,10 @@ export async function POST(request){
   const host=headers.get('host')
   const local=host && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)
   const sameOrigin=host ? (origin==='https://'+host || (local && origin==='http://'+host)) : origin===new URL(request.url).origin
-  if (!origin || !sameOrigin || (headers.has('sec-fetch-site') && headers.get('sec-fetch-site')!=='same-origin')) return fail(403)
+  // A same-origin fetch can omit Origin. Reject conflicting metadata or no browser signal.
+  const site=headers.get('sec-fetch-site')
+  if (site!==null && site!=='same-origin') return fail(403)
+  if (origin!==null ? !sameOrigin : site!=='same-origin') return fail(403)
   let body
   try {body=await parse(request)} catch {return fail(400)}
   const inquiry=makeInquiry(body,stock)
