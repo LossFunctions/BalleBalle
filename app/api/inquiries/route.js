@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { loadCatalog, makeInquiry } from '../../../lib/rental-inquiry.mjs'
-import { notifyOwner } from '../../../lib/inquiry-notification.mjs'
+import { notifyOwner, notification } from '../../../lib/inquiry-notification.mjs'
 
 export const runtime='nodejs'
 const stock=loadCatalog(readFileSync(join(process.cwd(),'public','studio','storefront.js'),'utf8'))
@@ -66,12 +66,16 @@ export async function POST(request){
     const bucket=limits.get(ip)||{count:0,expires:now+10*60*1000}
     if (++bucket.count>6) return fail(429)
     limits.set(ip,bucket)
-    run=notifyOwner(inquiry).catch(()=>false)
+    run=notifyOwner(inquiry).catch(err=>{
+      console.warn('Inquiry transport unavailable',err?.name || 'Failure')
+      return false
+    })
     recent.set(body.id,{digest,run,expires:now+30*60*1000})
   }
   if (!await run) {
     recent.delete(body.id)
-    return fail(503)
+    // Return only this sender's validated fields, never a credential or another inquiry.
+    return reply({ok:false,reference:inquiry.ref,retry:notification(inquiry)},503)
   }
   return reply({ok:true,reference:inquiry.ref})
 }
