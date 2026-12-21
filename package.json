@@ -5,7 +5,7 @@
   "scripts": {
     "prepare:product-pictures": "node ./scripts/sync-product-pictures.mjs && node ./scripts/build-backdrops.mjs",
     "dev": "npm run prepare:product-pictures && next dev",
-    "build": "npm run prepare:product-pictures && next build --webpack",
+    "build": "npm run prepare:product-pictures && next build --webpack && node scripts/preview-inquiry.mjs",
     "start": "next start",
     "preview": "./scripts/preview.sh",
     "lint": "eslint"
