@@ -22,8 +22,8 @@ const rows = fromLine(room,'catalog');
 const media = JSON.parse(site.split('const asset=')[1].split(';\nfunction flower')[0]);
 const fabrics = JSON.parse(room.split('const fabricViews=')[1].split(';')[0]);
 assert.equal(Object.keys(looks).length, 6);
-assert.equal(Object.keys(stock).length,58);
-assert.equal(rows.length,93);
+assert.equal(Object.keys(stock).length,64);
+assert.equal(rows.length,99);
 assert.equal(studies.length,21);
 assert.deepEqual(rows.filter(row=>row.role==='catalog').map(r=>r.key).sort(),Object.keys(stock).sort());
 for (const [look,pieces] of Object.entries({...looks,standard:fromLine(site,'standard')})) {
@@ -89,7 +89,7 @@ for (const {key,cat} of studies) {
   checkGlb(key,bytes);
 }
 assert(!site.includes('Sample prices')&&!site.includes('Design preview only.'));
-console.log('Verified six looks, all 58 rental variants, 93 studio models, 19 concepts and both assembled rooms.');
+console.log('Verified six looks, all 64 rental variants, 99 studio models, 19 concepts and both assembled rooms.');
 
 
 // Keep the poster, the animation and the product views in agreement.
