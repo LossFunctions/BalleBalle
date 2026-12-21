@@ -37,13 +37,14 @@ ui.requestText=date=>{
 }
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
 assert.equal(Object.keys(stock).length,64)
-assert(html.includes('storefront.js?v=bb-room-2')&&site.includes('.html?v=bb-room-2'))
+assert(html.includes('storefront.js?v=bb-room-3')&&site.includes('.html?v=bb-room-3'))
 const styles=html.split('<style>')[1].split('</style>')[0]
 assert(styles.includes('.builder{display:grid')&&styles.includes('.piece-layout{display:grid'))
 for(const source of [html,site]){
  assert(source.includes('<div id="projection">')&&!source.includes('Open room gallery'))
  assert(source.includes('tel:+13474292996')&&source.includes('sms:+13474292996'))
 }
+assert(!/^\.item\{/m.test(src('room.html')),'Product card padding clips compact item controls')
 const details=piece('function showItem','function switchView')
 assert.equal((details.match(/data-photo=/g)||[]).length,2)
 assert(details.includes('View in 3D')&&details.includes('Add to cart'))

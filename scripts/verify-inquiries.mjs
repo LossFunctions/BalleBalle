@@ -27,6 +27,8 @@ for(const patch of [{name:'  '},{email:'x'},{phone:'123'},{website:'ad'},{date:'
 for(const [id,item] of Object.entries(catalog)){
   const single=check({items:{[id]:1},estimate:item.rate})
   assert(single.fields['Requested setup'].includes(item.name))
+  assert.equal(single.fields['Next step'].includes('Check backdrop'),id.startsWith('set-'))
+  assert.equal(single.fields['Requested setup'].includes('confirm sourcing'),id.startsWith('set-'))
   assert(single.fields['Open setup in 3D'].endsWith(id+':1'))
 }
 const outgoing=notification(sample)

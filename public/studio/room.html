@@ -44,10 +44,10 @@ body.embed .viewer-info:has(#label:empty){display:none}
 aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fffdf8}
 .shead{padding:24px 24px 13px;display:grid;gap:13px;border-bottom:1px solid var(--line)}
 .shead select{width:100%;background-color:var(--paper)}
-.items{overflow:auto;padding:0 24px;flex:1;min-height:0;scrollbar-width:thin}
-.item{padding:16px 0;border-bottom:1px solid var(--line)}
-.item .row{gap:10px}
-.item .title{font:19px/1.15 Georgia,serif;letter-spacing:-.4px}
+.items .items{overflow:auto;padding:0 24px;flex:1;min-height:0;scrollbar-width:thin}
+.items .item{padding:16px 0;border-bottom:1px solid var(--line)}
+.items .item .row{gap:10px}
+.items .item .title{font:19px/1.15 Georgia,serif;letter-spacing:-.4px}
 .fill{display:block;margin:14px 0 0;font-size:12px;color:var(--muted)}
 .fill select{display:block;width:100%;margin-top:6px;font-size:14px;color:var(--ink);background:#faf3e7}
 .sub{display:block;margin:5px 0 12px;font-size:12px;color:var(--muted)}
@@ -1156,7 +1156,8 @@ function previewSupports(scene){
   const missing=new Set();
   const ghosts=scene.guides.map(o=>{
     missing.add(o.key==='tufted-bench'?'Bench':'Stand');
-    return {...o,color:[.12,.32,.57,.35],metal:0,rough:1,tex:null,relief:null};
+    const color=o.key==='tufted-bench'?[.055,.285,.68,.64]:[.12,.32,.57,.35];
+    return {...o,color,metal:0,rough:1,tex:null,relief:null};
   });
   scene.objects.unshift(...ghosts);
   scene.supportNote=Array.from(missing).join(' & ')+' not added';
