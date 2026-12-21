@@ -2,7 +2,7 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync} from 'node:fs'
 import {loadCatalog,makeInquiry} from '../lib/rental-inquiry.mjs'
-import {notifyOwner} from '../lib/inquiry-notification.mjs'
+import {notification} from '../lib/inquiry-notification.mjs'
 
 const catalog=loadCatalog(readFileSync(new URL('../public/studio/storefront.js',import.meta.url),'utf8'))
 const base={
@@ -29,15 +29,10 @@ for(const [id,item] of Object.entries(catalog)){
   assert(single.fields['Requested setup'].includes(item.name))
   assert(single.fields['Open setup in 3D'].endsWith(id+':1'))
 }
-for(const [status,success,message,expected] of [[200,true,'Sent',true],[200,'true','Sent',true],
-  [200,false,'No',false],[200,true,'Please activate',false],[502,true,'',false]]){
-  const sent=await notifyOwner(sample,async (url,options)=>{
-    const fields=JSON.parse(options.body)
-    assert.equal(fields.email,base.email)
-    assert.equal(fields._subject,sample.subject)
-    assert(!url.includes(base.email))
-    return Response.json({success,message},{status})
-  })
-  assert.equal(sent,expected)
-}
+const outgoing=notification(sample)
+assert.equal(outgoing.payload.email,base.email)
+assert.equal(outgoing.payload._subject,sample.subject)
+assert.equal(outgoing.payload['Requested setup'],sample.fields['Requested setup'])
+assert(!outgoing.url.includes(base.email))
+assert(!Object.hasOwn(outgoing.payload,'_cc'))
 console.log('Inquiry checks passed for',Object.keys(catalog).length,'catalog variants')

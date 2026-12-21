@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { loadCatalog, makeInquiry } from '../../../lib/rental-inquiry.mjs'
-import { notifyOwner, notification } from '../../../lib/inquiry-notification.mjs'
+import { notification } from '../../../lib/inquiry-notification.mjs'
 
 export const runtime='nodejs'
 const stock=loadCatalog(readFileSync(join(process.cwd(),'public','studio','storefront.js'),'utf8'))
@@ -12,7 +12,7 @@ const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Contro
 const fail=status=>reply({ok:false},status)
 const limit=16384
 
-// Bounded per-instance duplicate suppression and throttling, with no contact records in either map.
+// Bounded per-instance request ID validation and throttling, with no contact records in either map.
 function trim(map,now) {
   for (const [k,row] of map) if (row.expires<=now) map.delete(k)
   if (map.size>=2048) map.delete(map.keys().next().value)
@@ -60,22 +60,16 @@ export async function POST(request){
   const digest=hash(JSON.stringify(inquiry))
   const last=recent.get(body.id)
   if (last && last.digest!==digest) return fail(409)
-  let run=last?.run
-  if (!run) {
+  if (!last) {
     const ip=hash((headers.get('x-vercel-forwarded-for')||headers.get('x-forwarded-for')||'unknown').split(',')[0].trim())
     const bucket=limits.get(ip)||{count:0,expires:now+10*60*1000}
     if (++bucket.count>6) return fail(429)
     limits.set(ip,bucket)
-    run=notifyOwner(inquiry).catch(err=>{
-      console.warn('Inquiry transport unavailable',err?.name || 'Failure')
-      return false
-    })
-    recent.set(body.id,{digest,run,expires:now+30*60*1000})
+    recent.set(body.id,{digest,expires:now+30*60*1000})
   }
-  if (!await run) {
-    recent.delete(body.id)
-    // Return only this sender's validated fields, never a credential or another inquiry.
-    return reply({ok:false,reference:inquiry.ref,retry:notification(inquiry)},503)
-  }
-  return reply({ok:true,reference:inquiry.ref})
+  // This prepares the message. The customer sees success only after the relay accepts it.
+  const message=notification(inquiry)
+  if (body.transport==='browser') return reply({reference:inquiry.ref,message})
+  // Existing open v2 tabs expect this response to use the browser transport.
+  return reply({ok:false,reference:inquiry.ref,retry:message},503)
 }
