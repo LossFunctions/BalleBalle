@@ -94,6 +94,11 @@ body.compact .viewer-tools{position:absolute;right:10px;bottom:10px;z-index:3}
 body.compact .controls{padding:3px;gap:1px;background:#fffcf3f5;box-shadow:0 2px 12px #543b2221;border-radius:30px}
 body.compact .controls button{padding:5px;font-size:14px;height:34px;min-width:35px;color:var(--ink);border:0;background:transparent}
 body.compact .controls button:hover{background:#e9dfd4}
+@media(max-height:360px) and (min-aspect-ratio:6/5){
+ body.compact .viewer-tools{bottom:50%;right:5px;transform:translateY(50%)}
+ body.compact .controls{flex-direction:column;gap:0;padding:2px}
+ body.compact .controls button{min-width:31px;height:32px;padding:3px;font-size:13px}
+}
 body.compact #notice{top:auto;bottom:45px;padding:6px;font-size:11px}
 #fallback{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));font-size:12px;overflow:auto;text-align:center;gap:12px;padding:44px 12px 58px}
 #fallback img{width:100%;height:clamp(72px,28vh,180px);object-fit:contain;display:block}
@@ -988,12 +993,13 @@ async function show(reset=true){
   box=bounds(scene.objects,!isolate&&!compact);
   modeButtons();
   if(focus)pose={...focus,origin:[...focus.origin],auto:false,isolated:true};
-  else if(reset||pose.auto)frame(reset);
+  else if(!compact&&(reset||pose.auto))frame(reset);
   statusEl.textContent='Preparing 3D…';
   try{
     engine??=renderer(canvas,requestFrame,modelBytes);
     await engine.setScene(scene.objects,box);
     if(ticket!==myTicket)return;
+    if(compact)frame(reset);
     engine.draw(pose);
     statusEl.textContent='';
     canvas.style.visibility='';
@@ -1197,7 +1203,7 @@ if(compact){
       if(JSON.stringify(cart)===JSON.stringify(clean)&&live)return;
       cart=clean;
       if(!Object.keys(cart).length){++ticket;live=false;return;}
-      show();
+      show(!live);
     });
   }
 }else if(embedded){

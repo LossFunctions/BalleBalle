@@ -78,15 +78,15 @@ function tile(id){
 }
 function photoClass(id){return stock[id].cover?'fill':'silhouette'}
 function products(category){
- const keys=category==='Backdrops'?['backdrop-style-1','backdrop-style-2','curtain-set--ivory']:order
+ const keys=category==='Backdrops'?order.filter(k=>!stock[k].proposal).sort((a,b)=>Number(b.startsWith('backdrop-'))-Number(a.startsWith('backdrop-'))):order
  return keys.filter(k=>category==='All'||stock[k].cat===category||(category==='Decorated'&&stock[k].proposal)).map(key=>{
   const first=Object.keys(kits[activeLook().img]).find(id=>stock[id].group===stock[key].group)
-  return pickedColor[stock[key].group]||first||key
+  const selected=groups[stock[key].group].find(k=>bag[k])
+  return pickedColor[stock[key].group]||selected||first||key
  })
 }
 function rentalUnit(id,n){
  const group=stock[id].group
- if(stock[id].proposal)return 'Design preview. Frame included. We’ll confirm materials, dimensions and price for your date.'
  if(group==='curtain-set')return n*2+' panels'
  if(id==='six-cushions')return n*5+' filled pillows'
  if(group==='full-cushion-set')return n+' filled cushion'+(n===1?'':'s')
@@ -117,6 +117,7 @@ function rows(items,edit=false){
 const piece=$('#piece')
 let pickedColor={},itemView='photo',toastTimer
 function itemNote(id){
+ if(stock[id].proposal)return 'Frame included. We’ll confirm materials, fit and price for your date.'
  const group=stock[id].group
  if(group==='curtain-set')return 'Choose two sets for fuller folds across a 10 ft rail.'
  if(group==='full-cushion-set')return 'About 19¼″ across and 8.4″ high when filled.'
@@ -154,10 +155,14 @@ function switchView(view){
  if(view==='photo'){
    box.innerHTML=media(x.img,variantLabel(savedItem),photoClass(savedItem))
  }else{
-   box.innerHTML=`<iframe title="Rotate ${variantLabel(savedItem)}" src="/studio/room.html?display=item&amp;piece=${encodeURIComponent(savedItem)}&amp;v=bb-build-1"></iframe>`
+   const viewer=document.createElement('iframe')
+   viewer.title='Rotate '+variantLabel(savedItem)
+   viewer.src='/studio/room.html?display=item&piece='+encodeURIComponent(savedItem)+'&v=bb-build-2'
+   viewer.onload=()=>viewer.contentWindow?.addEventListener('keydown',e=>{if(e.key==='Escape')piece.close()})
+   box.replaceChildren(viewer)
  }
 }
-piece.addEventListener('close',()=>{piece.replaceChildren()})
+piece.addEventListener('close',()=>{if(!piece.open)piece.replaceChildren()})
 piece.addEventListener('click',e=>{
  if(e.target===piece){
   const r=piece.getBoundingClientRect()
@@ -213,8 +218,11 @@ function cartPreview(){
  if(!frame&&!empty){
    frame=document.createElement('iframe')
    frame.title='Your setup in 3D'
-   frame.src='/studio/room.html?display=cart&v=bb-build-1'
-   frame.onload=()=>publishRoom(frame)
+   frame.src='/studio/room.html?display=cart&v=bb-build-2'
+   frame.onload=()=>{
+     frame.contentWindow?.addEventListener('keydown',e=>{if(e.key==='Escape')closeDraw()})
+     publishRoom(frame)
+   }
    holder.append(frame)
  }
  if(frame){
@@ -233,6 +241,7 @@ function showBrowse(){
  <section class="selection" aria-label="Choose your rentals">${tabs(drawerCat,'category')}<div class="productgrid" id="rental-grid"></div></section></div>
  <div class="actions build-actions"><div><strong id="cart-count"></strong><span>4-day rental</span></div><button type="button" class="btn" data-act="bag" id="view-cart">View cart</button></div>`,'browse',true)
  fillCatalog()
+ $('.selection [aria-pressed="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'})
  cartPreview()
 }
 
@@ -423,6 +432,7 @@ function renderPage(){
  }
 }
 function usePackage(){
+ pickedColor={}
  bag={...(selectedKit==='standard'?standard:kits[selectedKit])}
  $$('.bagnum').forEach(n=>n.textContent=qty())
  $$('[data-step]').forEach(e=>e.innerHTML=stepper(e.dataset.step))
@@ -768,7 +778,7 @@ function chooseStudio(name,inputs={}){
    if(stamp!==loadId||!studioPanel.open)return
    previewFrame=document.createElement('iframe')
    previewFrame.title=name==='room'?'Room builder':name==='rooms'?'Gulab and Noor':'Proposed designs'
-   previewFrame.src='/studio/'+which+'.html?v=bb-build-1'
+   previewFrame.src='/studio/'+which+'.html?v=bb-build-2'
    previewFrame.addEventListener('load',()=>{
      if(stamp!==loadId)return
      previewFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')studioPanel.close()})

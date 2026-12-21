@@ -32,7 +32,7 @@ const ctx={kits,standard,stock:obj,previews,bag:{},method:'pickup',selectedKit:'
 const ui=render.runInNewContext(ctx)
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
 assert.equal(Object.keys(stock).length,64)
-assert(html.includes('storefront.js?v=bb-build-1')&&site.includes('.html?v=bb-build-1'))
+assert(html.includes('storefront.js?v=bb-build-2')&&site.includes('.html?v=bb-build-2'))
 const styles=html.split('<style>')[1].split('</style>')[0]
 assert(styles.includes('.builder{display:grid')&&styles.includes('.piece-layout{display:grid'))
 for(const source of [html,site]){
@@ -55,6 +55,10 @@ for(const [id,x] of Object.entries(stock).filter(([,x])=>x.proposal)){
  supports(set)
  assert.deepEqual(Array.from(set.objects,o=>o.key),[id])
  assert.equal(ui.cost({[id]:1}),x.rate)
+ ctx.bag={[id]:1}
+ assert(!ui.requestText('2027-01-01').includes('We’ll confirm materials'))
+ ctx.bag={}
+ assert(!ui.rows({[id]:1}).includes('Frame included'))
  const mixed=layout(models,{[id]:1,'garland-1':2})
  supports(mixed)
  assert(mixed.objects[0].p[0]<0&&mixed.objects.find(o=>o.key===id).p[0]>0)
