@@ -157,7 +157,7 @@ function switchView(view){
  }else{
    const viewer=document.createElement('iframe')
    viewer.title='Rotate '+variantLabel(savedItem)
-   viewer.src='/studio/room.html?display=item&piece='+encodeURIComponent(savedItem)+'&v=bb-build-2'
+   viewer.src='/studio/room.html?display=item&piece='+encodeURIComponent(savedItem)+'&v=bb-compose-1'
    viewer.onload=()=>viewer.contentWindow?.addEventListener('keydown',e=>{if(e.key==='Escape')piece.close()})
    box.replaceChildren(viewer)
  }
@@ -218,7 +218,7 @@ function cartPreview(){
  if(!frame&&!empty){
    frame=document.createElement('iframe')
    frame.title='Your setup in 3D'
-   frame.src='/studio/room.html?display=cart&v=bb-build-2'
+   frame.src='/studio/room.html?display=cart&v=bb-compose-1'
    frame.onload=()=>{
      frame.contentWindow?.addEventListener('keydown',e=>{if(e.key==='Escape')closeDraw()})
      publishRoom(frame)
@@ -828,7 +828,7 @@ function chooseStudio(name,inputs={}){
    if(stamp!==loadId||!studioPanel.open)return
    previewFrame=document.createElement('iframe')
    previewFrame.title=name==='room'?'Room builder':name==='rooms'?'Gulab and Noor':'Proposed designs'
-   previewFrame.src='/studio/'+which+'.html?v=bb-build-2'
+   previewFrame.src='/studio/'+which+'.html?v=bb-compose-1'
    previewFrame.addEventListener('load',()=>{
      if(stamp!==loadId)return
      previewFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')studioPanel.close()})

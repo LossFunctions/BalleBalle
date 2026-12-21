@@ -44,3 +44,6 @@ next-env.d.ts
 # local design assets
 /Product Pictures/
 /data/*.json
+
+# Offline room previews, generated from the original models
+/public/studio/room-light-*.glb.gz

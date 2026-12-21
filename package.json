@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prepare:product-pictures": "node ./scripts/sync-product-pictures.mjs && node ./scripts/build-backdrops.mjs",
+    "prepare:product-pictures": "node ./scripts/sync-product-pictures.mjs && node ./scripts/build-backdrops.mjs && node ./scripts/build-room-models.mjs",
     "dev": "npm run prepare:product-pictures && next dev",
     "build": "npm run prepare:product-pictures && next build --webpack",
     "start": "next start",
     "preview": "./scripts/preview.sh",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:composition": "node ./scripts/verify-room-composition.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",
@@ -24,6 +25,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
+    "meshoptimizer": "1.1.1",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

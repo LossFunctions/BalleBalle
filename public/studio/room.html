@@ -483,7 +483,7 @@ function cushionScale(fill='reference'){
 function layout(rows,cart,fill='reference') {
   const objects=[],warnings=[];
   const models=studioModels(rows);
-  // The Standard photo and the unmodified kit use the same positions and rail height.
+  // Match the Standard photo, bringing both mini dhols forward of the last cushions.
   if(fill==='reference'&&Object.keys(cart).length===Object.keys(standard).length&&Object.keys(standard).every(k=>cart[k]===standard[k])){
     const placed=[
       {"key":"backdrop-style-1","p":[0,0,0],"r":0,"scale":[1,0.837,1]},
@@ -514,8 +514,8 @@ function layout(rows,cart,fill='reference') {
       {"key":"pillow-green","p":[-0.401,0.4602,0.656],"r":0.19,"scale":[1,1,1]},
       {"key":"pillow-red","p":[0,0.4602,0.755],"r":0.04,"scale":[1,1,1]},
       {"key":"pillow-stripe","p":[0.402,0.4602,0.635],"r":-0.26,"scale":[1,1,1]},
-      {"key":"mirror-festival","p":[-0.205,0,1.56],"r":-0.46,"scale":[1,1,1]},
-      {"key":"mirror-festival","p":[0.205,0,1.56],"r":0.55,"scale":[1,1,1]},
+      {"key":"mirror-festival","p":[-0.205,0,1.89],"r":-0.46,"scale":[1,1,1]},
+      {"key":"mirror-festival","p":[0.205,0,1.89],"r":0.55,"scale":[1,1,1]},
       {"key":"full-cushion-set--pink","p":[-0.79,0,1.05],"r":0.22,"scale":[1,1,1]},
       {"key":"full-cushion-set--blue","p":[0.79,0,1.05],"r":-0.32,"scale":[1,1,1]},
       {"key":"full-cushion-set--orange","p":[-1.32,0,1.49],"r":0.53,"scale":[1,1,1]},
@@ -589,65 +589,160 @@ function layout(rows,cart,fill='reference') {
     let x=-usable/2+slack;
     sorted.forEach(({k},j)=>{
       const span=w(k)*factor;
-      const at=railX(i)+x+span/2;
+      const at=railX(i)+(sorted.length===1?0:x+span/2);
       const depth=models.get('rail-hook').dimensions.inches.projection*.0254;
       if(stands.length)add('rail-hook',at,railHeight,0);
       add(k,at,railHeight-.023,depth,Math.sin(7.3*j)*.31);
       x+=span+slack;
     });
   }
-  const benches=list('bench'),covers=list('bench-cloth');
-  const slots=Math.max(1,benches.length,covers.length);
+  // Work from the wall towards the camera. All spacings are in metres.
+  // Keep the layout a pure function of the cart, independent of click order.
+  const benches=list('bench'),covers=list('bench-cloth'),chairs=list('add-ons');
+  const drums=list('dhol'),rounds=list('full-cushion-set','id');
+  const pillows=list('six-cushions','id').flatMap(()=>['green','red','stripe','pink','yellow']);
+  const fillScale=cushionScale(fill);
+  const studies=list('studies'),plates=studies.filter(s=>s.startsWith('thaal')),parasols=studies.filter(s=>s.startsWith('umbrella'));
+  function half(key,angle=0,axis=0){
+    const [lo,hi]=models.get(key).bounds;
+    const w=Math.max(-lo[0],hi[0]),d=Math.max(-lo[2],hi[2]);
+    return Math.abs(Math.cos(angle))*(axis?d:w)+Math.abs(Math.sin(angle))*(axis?w:d);
+  }
+  const radius=rounds.length?Math.max(...rounds.map(k=>Math.max(half(k),half(k,0,2))))*fillScale[0]:0;
+  const throwWidth=half('pillow-green')*2;
+  const railClearance=Math.max(.36,...decorated.map(k=>half(k,0,2)+.055));
+  const seatZ=railClearance+.465;
+  const seats=Math.max(benches.length,covers.length);
   const fitKey=i=>benches[i]==='cane-bench'?'boucle--'+covers[i]:covers[i];
-  const width=i=>{
-    const [lo,hi]=models.get(covers[i]?fitKey(i):benches[i]||'tufted-bench').bounds;
-    return hi[0]-lo[0];
-  };
-  const spacing=Math.max(1.49,...Array.from({length:slots},(_,i)=>width(i)+.045));
-  const bx=i=>center(i,slots)*spacing;
   const seatY=i=>top(benches[i]||'tufted-bench');
-  for(let i=0;i<slots;i++){
-    if(benches[i])add(benches[i],bx(i),0,.73);
-    if(covers[i])add(fitKey(i),bx(i),seatY(i),.73);
+  const seatRadius=i=>Math.max(benches[i]?half(benches[i]):0,covers[i]?half(fitKey(i)):0);
+  const radii=Array.from({length:seats},(_,i)=>seatRadius(i));
+  const outer=radii.reduce((a,b)=>a+b,0)+Math.max(0,seats-1)*.055;
+  let cursor=-outer,used=0;
+  const perBench=Math.min(3,Math.floor(pillows.length/Math.max(1,benches.length)));
+  const extra=Math.min(3*benches.length,pillows.length)-perBench*benches.length;
+  // Give the middle seats the odd pillows, so two benches get 3+2 rather than 3+0.
+  const seatOrder=benches.map((_,i)=>i).sort((a,b)=>Math.abs(center(a,benches.length))-Math.abs(center(b,benches.length)));
+  const extras=new Set(seatOrder.slice(0,extra));
+  for(let i=0;i<seats;i++){
+    const x=cursor+radii[i];cursor+=2*radii[i]+.11;
+    if(benches[i])add(benches[i],x,0,seatZ);
+    if(covers[i])add(fitKey(i),x,seatY(i),seatZ);
+    if(!benches[i])continue;
+    const n=perBench+Number(extras.has(i));
+    for(let j=0;j<n;j++){
+      const offset=center(j,n);
+      add('pillow-'+pillows[used++],x+offset*(n===2?.46:throwWidth+.019),
+        seatY(i)+(covers[i]?.005:0),seatZ-(offset===0?-.022:.051),-offset*.19);
+    }
   }
   if(covers.length>benches.length)warnings.push('Extra cloth shown at seat height. Add a matching bench.');
-  const square=list('six-cushions','id');
-  // Each rental set contains five independent throw cushions.
-  const throws=square.flatMap(()=>['green','red','stripe','pink','yellow']);
-  const free=throws.slice(3*benches.length);
-  const rounds=list('full-cushion-set','id');
-  throws.slice(0,3*benches.length).forEach((name,j)=>{
-    const i=Math.floor(j/3),slot=j%3;
-    const y=seatY(i);
-    add('pillow-'+name,bx(i)+(slot-1)*.399,y+(covers[i]?.003:0),slot===1?.77:.645,(1-slot)*.20);
+  const free=pillows.slice(used);
+  // A low fan surrounds the focal point. Seat some throws on matching round
+  // cushions when there are more than four or a bench already occupies the center.
+  const supported=Math.min(free.length,seats?rounds.length:Math.max(0,rounds.length-4));
+  const wingGap=Math.max(throwWidth+.063,supported?2*radius+.045:0);
+  const fanZ=seats?seatZ+.30:railClearance+.29;
+  const wing=outer+wingGap*.5+.048;
+  let floorFront=seats?seatZ+Math.max(.25,...covers.map((_,i)=>half(fitKey(i),0,2))):railClearance;
+  let spread=outer,fanRows=0;
+  const perRow=seats?4:Math.min(8,Math.max(5,Math.ceil(Math.sqrt(free.length*3))));
+  for(let start=0;start<free.length;){
+    const rowsLeft=Math.ceil((free.length-start)/perRow);
+    const n=Math.ceil((free.length-start)/rowsLeft);
+    const rowZ=fanRows?floorFront+Math.max(.22,radius)+.085:fanZ;
+    for(let j=0;j<n;j++){
+      const at=start+j,padded=at<supported;
+      const rank=Math.floor(j/2),direction=side(j);
+      const col=center(j,n),ratio=seats?direction*(rank+1)/2:col/Math.max(1,(n-1)/2);
+      const x=seats?direction*(wing+rank*wingGap):col*wingGap;
+      const angle=-ratio*.48;
+      const z=rowZ+(seats?.14:.215)*ratio*ratio;
+      const key='pillow-'+free[at];
+      if(padded)add(rounds[at],x,0,z,at*1.09,fillScale);
+      add(key,x,padded?top(rounds[at])*fillScale[1]-.012:0,z-(padded?.061:0),angle);
+      floorFront=Math.max(floorFront,z+(padded?radius:half(key,angle,2)));
+      spread=Math.max(spread,Math.abs(x)+Math.max(half(key,angle),padded?radius:0));
+    }
+    start+=n;fanRows++;
+  }
+
+  // Keep chairs at the sides, clear of the bench fabric and the outer throws.
+  const chairGap=Math.max(.60,...chairs.map(k=>2*half(k,.29)+.06));
+  const ledge=Math.max(outer,spread);
+  const onlyChairs=!seats&&!free.length&&!drums.length&&!rounds.length;
+  const chairEdge=onlyChairs?0:ledge+chairGap*.5+.03;
+  const sharedCenter=!seats&&!free.length&&(drums.length||rounds.length);
+  const chairStart=chairEdge+(sharedCenter?.34:0);
+  let chairExtent=0;
+  chairs.forEach((key,j)=>{
+    const x=onlyChairs?center(j,chairs.length)*chairGap:side(j)*(chairStart+Math.floor(j/2)*chairGap);
+    const yaw=-Math.sign(x)*.29;
+    add(key,x,0,seatZ,yaw);
+    chairExtent=Math.max(chairExtent,Math.abs(x)+half(key,yaw));
+    if(!seats&&!free.length)floorFront=Math.max(floorFront,seatZ+half(key,yaw,2));
   });
-  const outer=(slots-1)*spacing/2;
-  const drums=list('dhol');
-  const front=Math.max(0,Math.ceil(drums.length/2)-1)*.82;
-  drums.forEach((key,j)=>{
-    const small=key==='mirror-festival';
-    add(key,side(j)*(outer+(small?.388:1.30)),0,(small?1.265:.746)+Math.floor(j/2)*.82,side(j)*.48);
-  });
-  const fillScale=cushionScale(fill);
-  rounds.forEach((key,j)=>{
-    const pair=Math.floor(j/2),row=Math.floor(pair/2);
-    const x=outer+(pair%2?1.382:.768);
-    add(key,side(j)*x,0,front+1.31+(pair%2?0:.181)+row*.64,j*1.09,fillScale);
-  });
-  const roundPositions=objects.filter(o=>o.key.startsWith('full-cushion-set--'));
-  free.forEach((name,j)=>{
-    const s=side(j),row=Math.floor(j/2);
-    const n=Math.floor(row/2);
-    const extra=.64*n;
-    const x=outer+(row%2?1.382:.786);
-    const z=front+(row%2?1.235:1.395)+extra;
-    const supported=j<rounds.length;
-    // A free pillow follows the cushion underneath, including a second row of drums.
-    const base=roundPositions[j];
-    add('pillow-'+name,base?base.p[0]:s*x,supported?top(rounds[j])*fillScale[1]-.016:0,base?base.p[2]-.06:z, -s*.48+(n%2)*.12);
-  });
-  const studies=list('studies'),plates=studies.filter(s=>s.startsWith('thaal')),parasols=studies.filter(s=>s.startsWith('umbrella'));
-  plates.forEach((key,j)=>add(key,center(j%2,j===plates.length-1&&j%2===0?1:2)*.398,0,1.51+Math.floor(j/2)*.425,j));
+
+  // Keep a clear foreground. One drum is the centerpiece, two frame a gap,
+  // and smaller drums travel in pairs on either side of the larger ones.
+  const vacant=rounds.slice(supported);
+  const drumTwist=.36;
+  const drumRadius=k=>half(k,drumTwist);
+  const drumDepth=k=>half(k,drumTwist,2);
+  const capacity=drums.length===1?4:drums.length?4:5;
+  const surplus=Math.max(0,vacant.length-capacity);
+  let lowRows=0;
+  for(let start=0;start<surplus;){
+    const n=Math.min(6,surplus-start);
+    const z=floorFront+radius+.055;
+    for(let j=0;j<n;j++)add(vacant[start+j],center(j,n)*(2*radius+.04),0,z,(start+j)*1.09,fillScale);
+    floorFront=z+radius;start+=n;lowRows++;
+  }
+  const last=vacant.slice(surplus);
+  const sortedDrums=drums.slice().sort((a,b)=>drumRadius(b)-drumRadius(a));
+  const gap=.052;
+  const lowZ=floorFront+radius+gap;
+  const pitchRound=2*radius+gap;
+  let end=floorFront;
+  if(!drums.length){
+    last.forEach((key,i)=>{
+      const t=center(i,last.length);
+      const z=lowZ+.045*t*t;
+      add(key,t*pitchRound,0,z,(i+supported)*1.09,fillScale);
+      end=Math.max(end,z+radius);
+    });
+  }
+  const bandSize=drums.length<=6?drums.length:Math.ceil(drums.length/Math.ceil(drums.length/6));
+  let drumRows=0;
+  for(let base=0;base<sortedDrums.length;base+=bandSize){
+    const band=sortedDrums.slice(base,base+bandSize);
+    const main=band.length%2===1;
+    const companions=base?[]:last;
+    const centerPiece=main?band[0]:null;
+    const depth=Math.max(...band.map(drumDepth));
+    const z=Math.max(floorFront+depth+gap,companions.length?lowZ+.125:0);
+    const centerGap=main?drumRadius(centerPiece)+gap:
+      Math.max(.065,Math.min(.40,spread*.36),Math.min(2,companions.length)*pitchRound*.5+gap*.5);
+    const edges=[centerGap,centerGap];
+    if(main)add(centerPiece,0,0,z+.08,.34);
+    // At most two round cushions sit between a pair. Keep the rest outside.
+    const inside=main?0:Math.min(2,companions.length);
+    for(let j=0;j<inside;j++)add(companions[j],center(j,inside)*pitchRound,0,lowZ,j*1.09,fillScale);
+    for(let j=Number(main);j<band.length;j++){
+      const k=band[j],i=(j-Number(main))%2;
+      const x=edges[i]+drumRadius(k);
+      add(k,side(i)*x,0,z,-side(i)*drumTwist);
+      edges[i]=x+drumRadius(k)+gap;
+    }
+    for(let j=inside;j<companions.length;j++){
+      const i=(j-inside)%2,at=edges[i]+radius;
+      add(companions[j],side(i)*at,0,lowZ,j*1.09,fillScale);
+      edges[i]=at+radius+gap;
+    }
+    end=Math.max(end,z+depth+(main?.08:0),companions.length?lowZ+radius:0);
+    floorFront=end;drumRows++;
+  }
+  plates.forEach((key,j)=>add(key,center(j%2,j===plates.length-1&&j%2===0?1:2)*.398,0,end+.24+Math.floor(j/2)*.425,j));
   // Two canopy ties sit just inboard of the posts. Saffron has a third,
   // lower center canopy. Keep individual studies and unmounted pieces intact.
   const hanging=stands.length?parasols.slice(0,3):[];
@@ -660,12 +755,40 @@ function layout(rows,cart,fill='reference') {
     const offset=center(j,hanging.length)*pitch;
     add('hanging--'+key,railX(0)+offset,railHeight,0,-Math.sign(offset)*.06);
   });
-  loose.forEach((key,j)=>add(key,side(j)*(outer+1.965),0,.52+Math.floor(j/2)*1.02));
-  list('add-ons').forEach((key,j)=>{
-    const i=Math.floor(j/2);
-    add(key,side(j)*(outer+(loose.length?2.635:1.991)+.60*(i%4)),0,(loose.length?1.045+Math.max(0,Math.ceil(loose.length/2)-1)*1.02:.75)+Math.floor(i/4)*.82,-side(j)*.42);
-  });
-  return {objects,warnings:[...new Set(warnings)],setupMeters:measure(models,objects)};
+  loose.forEach((key,j)=>add(key,side(j)*(Math.max(ledge,chairExtent)+.43),0,.55+Math.floor(j/2)*1.02));
+  // The camera looks down farther for floor-only groupings and extra rows.
+  const tall=!!(occupied||decorated.length);
+  const layers=Math.max(0,fanRows-1)+lowRows+Math.max(0,drumRows-1);
+  const elevation=Math.min(.91,(tall?.195:seats||chairs.length?.302:free.length||rounds.length?.44:.255)+layers*.195);
+  const viewing={angle:drums.length===1&&!seats&&!free.length&&!rounds.length&&!tall?-.075:0,elevation};
+  return {objects,viewing,warnings:[...new Set(warnings)],setupMeters:measure(models,objects)};
+}
+
+// Use the same projection as the vertex shader. For each side of the screen,
+// the most restrictive corner gives a linear bound on camera distance.
+// Solve for center and distance together, once per fit, never per draw.
+function fitComposition(objects,models,aspect,angle,elevation,guideMargin=0){
+  const ca=Math.cos(angle),sa=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation);
+  const sx=3.52/.914,sy=3.52*aspect/(.90-guideMargin);
+  let left=-Infinity,right=-Infinity,up=-Infinity,down=-Infinity;
+  let far=Infinity,near=-Infinity;
+  for(const {key,p,r,scale} of objects){
+    const b=models.get(key).bounds,c=Math.cos(r),s=Math.sin(r);
+    for(let i=0;i<8;i++){
+      const x=b[i&1][0]*scale[0],y=p[1]+b[(i>>1)&1][1]*scale[1],z=b[(i>>2)&1][2]*scale[2];
+      const X=p[0]+c*x+s*z,Z=p[2]-s*x+c*z;
+      const v=X*sa+Z*ca,depth=ce*v+se*y;
+      const hori=sx*(ca*X-sa*Z),vert=sy*(ce*y-se*v)-guideMargin*sy/3.52/aspect*depth;
+      left=Math.max(left,depth-hori);right=Math.max(right,depth+hori);
+      up=Math.max(up,depth+vert);down=Math.max(down,depth-vert);
+      near=Math.max(near,depth);far=Math.min(far,depth);
+    }
+  }
+  const depth=(near+far)/2;
+  const eyeDepth=Math.max((left+right)/2,(up+down)/2);
+  const dx=(right-left)/(2*sx),dy=(up-down)/(2*sy)+guideMargin*eyeDepth/(3.52*aspect);
+  const z=ce*depth-se*dy;
+  return {angle,elevation,distance:eyeDepth-depth,origin:[ca*dx+sa*z,se*depth+ce*dy,ca*z-sa*dx],isolated:false,auto:true};
 }
 
 // Measure the rotated footprint of each rental piece, excluding circulation space.
@@ -803,7 +926,7 @@ function renderer(canvas,requestFrame,modelBytes) {
     const all=items.flat();
     batch=all.filter(p=>p.color[3]===1);transparent=all.filter(p=>p.color[3]<1);
     lightCenter=bounds.center;lightWidth=Math.max(.6,bounds.radius*2.3);
-    dirty=true;requestFrame();
+    dirty=true;
   }
   function draw(pose){
     const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
@@ -870,9 +993,17 @@ let engine,scene,box,ticket=0,queued=false;
 let pose={angle:0,elevation:0,distance:8,origin:[0,1.5,0],isolated:false,auto:true};
 const label=row=>row.title+(row.color?' · '+row.color:'');
 const proofs=new Set(["set-marigold", "set-mirror", "set-nikkah", "set-blush", "set-lights", "set-jhoola","backdrop-style-1","backdrop-style-2","cane-bench","curtain-set--beige","curtain-set--black","curtain-set--champagne","curtain-set--dark-blue","curtain-set--dark-green","curtain-set--dark-red","curtain-set--green","curtain-set--grey","curtain-set--ivory","curtain-set--light-blue","curtain-set--light-pink","curtain-set--light-yellow","curtain-set--pink","curtain-set--purple","curtain-set--red","curtain-set--white","curtain-set--yellow","detail","double-mixed","embroidered-bench-cloth","festival","full-cushion-set--blue","full-cushion-set--orange","full-cushion-set--pink","full-cushion-set--yellow","garland-1","garland-2--dark-pink","garland-2--green","garland-2--light-pink","garland-2--orange","garland-2--red","garland-2--yellow","garland-3--green","garland-3--light-blue","garland-3--orange","garland-3--pink","garland-3--red","garland-3--teal","garland-3--yellow","garland-4--green","garland-4--orange","garland-4--pink","garland-4--red","garland-4--yellow","garland-5--mango","garland-5--orange","garland-5--yellow","macro","mirror-festival","phulkari-bench-cloth--brick-mix","phulkari-bench-cloth--green-mix","phulkari-bench-cloth--olive-mix","phulkari-bench-cloth--rose-mix","reverse","showcase","single-ivory","six-cushions","standard","thaal-1","thaal-2","thaal-3","thaal-4","tufted-bench","umbrella-1","umbrella-2","umbrella-3","upholstered-folding-chair","white-folding-chair"]);
+const roomModel=key=>/^(single-ivory|double-mixed|mirror-festival|full-cushion-set--|pillow-|garland-|.*bench-cloth|set-|tufted-bench|cane-bench|(?:gathered--)?curtain-set--)/.test(key);
 async function modelBytes(key){
   if(!index.has(key))throw new Error('Unknown product');
-  const response=await fetch('/studio/room-asset-'+encodeURIComponent(key)+'.glb.gz');
+  const file=encodeURIComponent(key)+'.glb.gz';
+  if(compact&&displayMode==='cart'&&roomModel(key)){
+    try{
+      const preview=await fetch('/studio/room-light-'+file);
+      if(preview.ok)return await inflateGLB(preview);
+    }catch{/* A missing preview must not stop the original model loading. */}
+  }
+  const response=await fetch('/studio/room-asset-'+file);
   if(!response.ok)throw new Error('Could not load this piece. Try again.');
   return inflateGLB(response);
 }
@@ -899,7 +1030,17 @@ function bounds(objects,fixed){
   const size=hi.map((v,i)=>v-lo[i]);
   return {lo,hi,size,center:hi.map((v,i)=>(lo[i]+v)*.5),radius:Math.hypot(...size)*.5};
 }
-function frame(reset=true){
+function frame(reset=true,redraw=true){
+  if(!isolate&&scene?.objects.length){
+    const base=scene.viewing||{angle:0,elevation:.18};
+    const keep=!reset&&!pose.auto;
+    const w=canvas.clientWidth||900,h=canvas.clientHeight||650;
+    const margin=compact&&scene.objects.some(o=>o.color?.[3]<1)?Math.min(.22,38/h):0;
+    pose=fitComposition(scene.objects,index,w/h,keep?pose.angle:base.angle,keep?pose.elevation:base.elevation,margin);
+    pose.auto=!keep;
+    if(redraw)requestFrame();
+    return;
+  }
   const angle=reset?(isolate==='single-ivory'?.43:isolate?.265:-.107):pose.angle;
   const elevation=reset?(isolate?.21:.16):pose.elevation;
   const [w,h,z]=box.size;
@@ -909,7 +1050,7 @@ function frame(reset=true){
   const height=h*Math.cos(elevation)+zw*Math.abs(Math.sin(elevation));
   const distance=Math.max(xw,height*aspect)*1.88+zw*.45;
   pose={angle,elevation,distance,origin:[...box.center],isolated:!!isolate,auto:true};
-  requestFrame();
+  if(redraw)requestFrame();
 }
 function requestFrame(){
   if(!live||!engine||queued)return;
@@ -993,13 +1134,13 @@ async function show(reset=true){
   box=bounds(scene.objects,!isolate&&!compact);
   modeButtons();
   if(focus)pose={...focus,origin:[...focus.origin],auto:false,isolated:true};
-  else if(!compact&&(reset||pose.auto))frame(reset);
+  else if(!compact&&(reset||pose.auto))frame(reset,false);
   statusEl.textContent='Preparing 3D…';
   try{
     engine??=renderer(canvas,requestFrame,modelBytes);
     await engine.setScene(scene.objects,box);
     if(ticket!==myTicket)return;
-    if(compact)frame(reset);
+    if(compact)frame(reset,false);
     engine.draw(pose);
     statusEl.textContent='';
     canvas.style.visibility='';
@@ -1189,6 +1330,7 @@ el('weave').onclick=()=>still(true);
 if(compact){
   document.body.classList.add('embed','compact');
   current='custom';cart={};
+  let pendingCart=0;
   el('proof').hidden=true;
   if(displayMode==='item'){
     const id=new URLSearchParams(location.search).get('piece');
@@ -1202,8 +1344,10 @@ if(compact){
       }
       if(JSON.stringify(cart)===JSON.stringify(clean)&&live)return;
       cart=clean;
-      if(!Object.keys(cart).length){++ticket;live=false;return;}
-      show(!live);
+      cancelAnimationFrame(pendingCart);
+      ++ticket;
+      if(!Object.keys(cart).length){live=false;return;}
+      pendingCart=requestAnimationFrame(()=>show(!live));
     });
   }
 }else if(embedded){
