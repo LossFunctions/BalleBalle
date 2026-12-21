@@ -37,7 +37,7 @@ ui.requestText=date=>{
 }
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
 assert.equal(Object.keys(stock).length,64)
-assert(html.includes('storefront.js?v=bb-compose-1')&&site.includes('.html?v=bb-compose-1'))
+assert(html.includes('storefront.js?v=bb-room-2')&&site.includes('.html?v=bb-room-2'))
 const styles=html.split('<style>')[1].split('</style>')[0]
 assert(styles.includes('.builder{display:grid')&&styles.includes('.piece-layout{display:grid'))
 for(const source of [html,site]){
@@ -55,7 +55,38 @@ for(const [id,x] of Object.entries(stock)){
  if(/chair|bench$/.test(x.group))assert.equal(x.cat,'Benches & chairs')
 }
 const supports=new Script(room.split('/* Small WebGL')[0]+'\n'+room.slice(room.indexOf('function previewSupports'),room.indexOf('function showFallback'))+'\npreviewSupports').runInNewContext()
-for(const [id,x] of Object.entries(stock).filter(([,x])=>x.proposal)){
+const notice=new Script(piece('function supportNotice','function cartPreview')+'\nsupportNotice').runInNewContext({stock})
+const cloth='phulkari-bench-cloth--olive-mix'
+assert.equal(notice({}),'')
+assert.equal(notice({'six-cushions':1}),'')
+assert.equal(notice({[cloth]:1,'cane-bench':1}),'')
+assert.match(notice({[cloth]:1}),/Bench not added/)
+assert.match(notice({[cloth]:3,'tufted-bench':1}),/2 benches not added/)
+assert.equal(notice({[cloth]:1,'garland-1':1}).match(/data-category=/g).length,2)
+for(const [id,x] of Object.entries(stock))if(x.color){
+ assert.match(x.paint,/^#[a-f0-9]{6}$/i)
+ const row=models.find(r=>r.key===id)
+ assert.equal(row.color,x.color)
+ assert.equal(row.swatch,x.paint)
+}
+assert.deepEqual(Object.values(stock).filter(x=>x.photoSide).map(x=>x.color),['Green','Red','White','Yellow'])
+for(const bench of ['tufted-bench','cane-bench'])for(const n of [0,1,2,3]){
+ const bag={[cloth]:2,'embroidered-bench-cloth':1,[bench]:n,'garland-1':1}
+ const scene=layout(models,bag)
+ const cost=ui.cost(bag)
+ supports(scene)
+ const ghosts=scene.objects.filter(o=>o.color)
+ assert.equal(ghosts.length,4-n)
+ assert(ghosts.every(o=>o.color[3]<1&&o.tex===null))
+ assert(!scene.warnings.some(w=>w.includes('seat height')))
+ for(const o of ghosts.filter(o=>o.key==='tufted-bench')){
+   assert(scene.objects.some(c=>c.key.includes('bench-cloth')&&c.p[0]===o.p[0]&&c.p[2]===o.p[2]))
+ }
+ assert.equal(ui.cost(bag),cost)
+}
+assert.equal(Object.values(stock).filter(x=>x.decorated).length,6)
+assert(!/by request/i.test(site))
+for(const [id,x] of Object.entries(stock).filter(([,x])=>x.decorated)){
  const set=layout(models,{[id]:1})
  supports(set)
  assert.deepEqual(Array.from(set.objects,o=>o.key),[id])
