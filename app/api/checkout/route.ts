@@ -127,6 +127,13 @@ const createLineItems = (
 };
 
 export async function POST(request: Request) {
+  // Do not create payment sessions from old tabs while rentals are by request.
+  if (process.env.BB_LIVE_CHECKOUT !== "enabled") {
+    return NextResponse.json(
+      { error: "Please send a rental inquiry to confirm availability.", inquiryUrl: "/?view=inquiry" },
+      { status: 409 },
+    );
+  }
   let payload: Record<string, unknown>;
 
   try {

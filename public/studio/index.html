@@ -593,6 +593,39 @@ button[data-photo][aria-pressed="true"]{border-color:var(--main);color:var(--mai
  .piece-summary .colorbuttons span{width:24px;height:24px}
  .buy-piece{margin-top:14px;position:sticky;bottom:0}
 }
+/* Inquiries share the cart palette and remain usable on small screens. */
+dialog.inquiry{width:min(94vw,585px);scroll-padding-block:94px 112px}
+.inquiry .dialogtop h2{font-size:clamp(26px,5vw,35px)}
+.inquiry-main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.inquiry .intro,.inquiry .window,.inquiry .fine,.inquiry .confirmation p{margin:0;line-height:1.5;color:var(--text);font-size:15px}
+.inquiry .review,.inquiry .summary-card{border-radius:14px;background:var(--warm);padding:0 16px}
+.inquiry .review summary{font-size:16px;gap:7px;letter-spacing:0;padding:13px 0}
+.inquiry .review summary span:last-child{text-align:right}
+.inquiry .review summary b{font-size:20px}
+.inquiry .review small{display:block;font-size:13px;font-weight:500;margin-top:2px}
+.inquiry .review summary span:first-child small{text-decoration:underline;text-underline-offset:3px}
+.inquiry .review ul{list-style:none;margin:0;padding:4px 0 11px;border-top:1px solid var(--line)}
+.inquiry .review li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;line-height:1.35}
+.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inquiry label{display:block;font-weight:650;font-size:15px;min-width:0}
+.inquiry label span{font-weight:400}
+.inquiry :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;min-width:0;min-height:46px;margin:6px 0 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);line-height:1.4;font-family:inherit;font-size:16px;font-weight:400}
+.inquiry textarea{resize:vertical}
+.inquiry :is(input,textarea,select):focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.inquiry select:disabled{opacity:.65}
+.inquiry .window{font-size:14px;margin-top:-8px}
+.inquiry .fine,.inquiry .confirmation .fine{font-size:13px}
+.inquiry .website{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.inquiry-actions{flex-wrap:wrap}
+.inquiry #request-error{flex-basis:100%;font-size:14px;line-height:1.4;color:#94231d;margin:0}
+.inquiry .btn:disabled{cursor:wait;opacity:.7}
+.inquiry .confirmation{text-align:center;display:grid;gap:16px}
+.inquiry .confirmation h3{margin:0;font-size:30px}
+.inquiry .summary-card{padding:18px 12px;display:grid;gap:8px;font-size:15px}
+.inquiry .seal{display:grid;place-items:center;margin:auto;font-size:24px;width:50px;height:50px;background:var(--main);color:var(--light);border-radius:50%}
+.inquiry .confirmation+.actions{justify-content:center}
+.inquiry .confirmation+.actions button{width:100%}
+@media(max-width:540px){.inquiry-grid{grid-template-columns:minmax(0,1fr)}.inquiry .review summary{font-size:14px}.inquiry .review small{font-size:12px}.inquiry .btn{padding-inline:16px}.inquiry .review{padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -672,5 +705,5 @@ button[data-photo][aria-pressed="true"]{border-color:var(--main);color:var(--mai
 <dialog id="panel" aria-labelledby="paneltitle" data-theme="a"><div id="panelinner"></div></dialog>
 <div role="status" id="announce" class="visuallyhidden"></div>
 <noscript><style>#viewport{display:none}</style><article style="max-width:1100px;margin:auto;padding:20px"><h1>Balle Balle</h1><p>Mehndi, Dholki and Mayoun rentals in New York. Enable JavaScript to build your setup, or <a href="mailto:umihuss@gmail.com">contact us about a rental</a>.</p><h2>Rang</h2><img loading="lazy" width="100%" src="/studio/eba08034d8c5a6.webp" alt="rang rental look"><h2>Emerald</h2><img loading="lazy" width="100%" src="/studio/f93c7086392e53.webp" alt="emerald rental look"><h2>Blush</h2><img loading="lazy" width="100%" src="/studio/6d51c6e0bac8f0.webp" alt="blush rental look"><h2>Saffron</h2><img loading="lazy" width="100%" src="/studio/a9bacf0231dfa2.webp" alt="saffron rental look"><h2>Gulab</h2><img loading="lazy" width="100%" src="/studio/30f86af4104c46.webp" alt="gulab rental look"><h2>Noor</h2><img loading="lazy" width="100%" src="/studio/741504eb8172f7.webp" alt="noor rental look"></article></noscript>
-<script src="/studio/storefront.js?v=bb-build-2"></script>
+<script src="/studio/storefront.js?v=inquiry-1"></script>
 </body></html>

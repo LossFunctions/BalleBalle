@@ -1,3 +1,4 @@
+import {makeInquiry} from '../lib/rental-inquiry.mjs'
 // No network, renderer, browser or checkout credentials needed.
 import {strict as assert} from 'node:assert'
 import {readFileSync as read,existsSync} from 'node:fs'
@@ -24,15 +25,19 @@ const render=new Script([
   piece('const roomNotes=','function openGallery'),
   piece('const placements=','window.bbStudio='),
   piece('function dayFour','function dateView'),
-  '({showPack,physicalCounts,placements,cost,requestText,rows})'
+  '({showPack,physicalCounts,placements,cost,rows})'
 ].join('\n'))
 let panel
 const ctx={kits,standard,stock:obj,previews,bag:{},method:'pickup',selectedKit:'standard',
   show:(title,body)=>{panel=body},media:()=>'',photoClass:()=>'',act:(action,label)=>'<button data-act="'+action+'">'+label+'</button>',stepper:()=>''}
 const ui=render.runInNewContext(ctx)
+ui.requestText=date=>{
+ const fields=makeInquiry({id:'87809980-1000-4000-8000-fa163eaae643',name:'Sample Customer',phone:'2125550123',email:'test@example.com',event:date,date,method:'pickup',items:ctx.bag,estimate:ui.cost(ctx.bag)},stock,new Date('2026-10-01')).fields
+ return Object.values(fields).join('\n')
+}
 const expected={rang:[4,5,4,22],emerald:[4,5,6,22],blush:[4,5,4,22],saffron:[4,5,6,24],gulab:[0,5,4,0],noor:[4,5,6,16],standard:[2,10,6,10]}
 assert.equal(Object.keys(stock).length,64)
-assert(html.includes('storefront.js?v=bb-build-2')&&site.includes('.html?v=bb-build-2'))
+assert(html.includes('storefront.js?v=inquiry-1')&&site.includes('.html?v=bb-build-2'))
 const styles=html.split('<style>')[1].split('</style>')[0]
 assert(styles.includes('.builder{display:grid')&&styles.includes('.piece-layout{display:grid'))
 for(const source of [html,site]){

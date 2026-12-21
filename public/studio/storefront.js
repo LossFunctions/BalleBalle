@@ -478,7 +478,7 @@ function packageSection(){
  </div></section>`
 }
 function how(){
- const steps=[['tune','Pick your pieces','Choose a room you like or put together your own set.'],['van','Pickup or delivery','Pick up in Maspeth, Queens, or have us deliver for $200.'],['date','Return by day four','Pick up Friday, celebrate over the weekend and return by Monday.']]
+ const steps=[['tune','Pick your pieces','Choose a room you like or put together your own set.'],['van','Pickup or delivery','Pick up in Maspeth, Queens, or have us deliver for $200.'],['date','Request your dates','Send your four-day rental request. We’ll contact you within one business day to confirm availability and pricing.']]
  return `<section id="how" class="wrap process"><h2>How it works</h2><div class="steps">${steps.map(([n,t,p])=>`<div><span class="stepicon">${ic(n)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>`
 }
 function faq(){
@@ -496,17 +496,15 @@ function show(title,content,kind='',wide=false){
  panel.scrollTop=0
  pane.querySelector('[data-act="close"]').focus({preventScroll:true})
 }
-function closeDraw(){if(panel.open) panel.close()}
+function closeDraw(){if(!inquirySending&&panel.open) panel.close()}
 function showBag(){
  saveSetup()
  if(qty()===0){show('Your cart',`<div class="pad empty">${flower(mode,70)}<h3>Your cart is empty.</h3><p>Choose a few pieces or try the Standard Package.</p>${act('browse','Browse rentals')}${act('package','See the package','uline')}</div>`,'cart');return}
  const delivery=method==='delivery'?200:0
- show('Your cart',`<div class="pad"><div class="bb-tools"><p class="sub">Four-day rental</p><button class="uline" data-act="cart3d">View in 3D</button></div>${rows(bag,true)}<div class="methods">${['pickup','delivery'].map(m=>`<button aria-pressed="${sel(m,method)}" data-method="${m}">${m==='delivery'?'Delivery · $200':'Queens pickup · Free'}</button>`).join('')}</div><p class="sub">${method==='delivery'?'Delivery within NYC and Long Island.':'Collect in Maspeth, Queens.'} Return by day four.</p><div class="sum">Estimated total<strong>${money(cost(bag)+delivery)}</strong></div><div class="notice">${directCheckout()?'Choose dates to continue to checkout.':'We’ll confirm your dates and quantities by email before you pay.'}</div></div><div class="actions">${act('browse','Add pieces','uline')}${act('plan',directCheckout()?'Choose dates':'Check availability')}</div>`,'cart')
+ show('Your cart',`<div class="pad"><div class="bb-tools"><p class="sub">Four-day rental</p><button class="uline" data-act="cart3d">View in 3D</button></div>${rows(bag,true)}<div class="methods">${['pickup','delivery'].map(m=>`<button aria-pressed="${sel(m,method)}" data-method="${m}">${m==='delivery'?'Delivery · $200':'Queens pickup · Free'}</button>`).join('')}</div><p class="sub">${method==='delivery'?'Delivery within NYC and Long Island.':'Collect in Maspeth, Queens.'} Return by day four.</p><div class="sum">Estimated total<strong>${money(cost(bag)+delivery)}</strong></div><div class="notice">Send your setup and dates. We’ll get back to you within one business day. No payment today.</div></div><div class="actions">${act('browse','Add pieces','uline')}${act('plan','Check availability')}</div>`,'cart')
 }
-// The checkout endpoint validates the live catalog, dates and amounts on the server.
-// Only a drum-only order can go through the existing payment page.
+// Only the rental selection is saved in this browser tab.
 const storeKey='balle-balle-setup-1'
-let rateStatus=null
 function saveSetup(){
  try{sessionStorage.setItem(storeKey,JSON.stringify({bag,method}))}catch{}
 }
@@ -521,18 +519,6 @@ function restoreSetup(){
  }catch{}
 }
 const dholIds=new Set(['single-ivory','double-mixed','mirror-festival'])
-function directCheckout(){
- return !!qty()&&Object.entries(bag).every(([k,q])=>dholIds.has(k)&&q<=10&&rateStatus?.[k]?.available===true)
-}
-function checkoutUrl(date){
- const items=Object.entries(bag).map(([k,n])=>k+':'+n).join(',')
- const params=new URLSearchParams({items,fulfillmentMethod:method})
- if(date){
-  params.set('pickupDate',date)
-  params.set('returnDate',dayFour(date))
- }
- return '/checkout?'+params
-}
 function dayFour(day){
  const d=new Date(day+'T12:00:00Z')
  d.setUTCDate(d.getUTCDate()+3)
@@ -543,99 +529,163 @@ function todayInQueens(){
  const f=key=>p.find(t=>t.type===key).value
  return [f('year'),f('month'),f('day')].join('-')
 }
-function requestText(date){
- const title=method==='pickup'?'Queens pickup':'Delivery'
- const rows=Object.entries(bag).map(([k,v])=>{
-  const unit=rentalUnit(k,v)
-  return v+' × '+variantLabel(k)+(unit?' ('+unit+')':'')
- }).join('\n')
- return ['Hi Balle Balle,','','Is this setup available from '+date+' through '+dayFour(date)+' for '+title.toLowerCase()+'?',method==='delivery'?'Delivery neighborhood or ZIP code: ':'','',rows,'','Estimated total including '+title.toLowerCase()+' — '+money(cost(bag)+(method==='delivery'?200:0)), '', 'Please confirm availability, price and next steps. Thank you!'].join('\n')
-}
-function dateView(){
- const pay=directCheckout(),methodName=method==='pickup'?'pickup':'delivery'
- const proposal=Object.keys(bag).some(k=>stock[k]?.proposal)
- const note=proposal?'Send the details by email so we can check materials, frame fit and pricing. Your date is held only after we confirm.':pay?'Choose dates and confirm availability at checkout.':'Email us your setup and dates. We’ll confirm availability and the final price before you pay.'
- show(pay?'Rental dates':'Check availability',`<div class="pad planner"><p class="sub">${note}</p>
- <label for="eventdate">Your ${methodName} date</label>
- <input type="date" min="${todayInQueens()}" required id="eventdate" aria-describedby="window">
- <div id="window" aria-live="polite">Choose a date to see when your rental ends.</div>
- <div class="sum">Estimated total<strong>${money(cost(bag)+(method==='delivery'?200:0))}</strong></div>
- <div id="request-summary" hidden><p class="sub">Your email app will open with these details. Send the message there, or copy it and email umihuss@gmail.com.</p>
- <textarea id="request-body" aria-label="Your rental inquiry" rows="6" readonly></textarea>
- <button class="uline" data-act="copyrequest">Copy inquiry</button></div>
- </div><div class="actions">${act('bag','Edit setup','uline')}<a class="btn" aria-disabled="true" id="proceed">${pay?'Checkout':'Open email'}</a></div>`,'dates')
+// Keep form fields in memory while the customer goes back to edit their cart.
+let inquiryDraft={}, inquiryAttempt=null, inquirySending=false
+function dateLabel(day){
+ return new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})
 }
 function dateChanged(){
- const input=$('#eventdate')
- if(!input)return
- const date=input.value,next=$('#proceed'),summary=$('#request-summary')
- summary.hidden=true
- next.removeAttribute('href')
- next.setAttribute('aria-disabled','true')
- if(!date||!input.validity.valid){
-  $('#window').textContent='Choose today or a future date.'
-  return
+ const event=$('#eventdate'), start=$('#rentalstart'), hint=$('#window')
+ if(!event||!start)return
+ const previous=start.value||inquiryDraft.date
+ start.replaceChildren()
+ if(!event.value||!event.validity.valid){
+   start.disabled=true
+   start.add(new Option('Choose your event date first',''))
+   hint.textContent='Your rental covers four days, including pickup or delivery.'
+   return
  }
- $('#window').textContent='Return by '+new Date(dayFour(date)+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'})+'.'
- if(directCheckout())next.href=checkoutUrl(date)
- else{
-  const body=requestText(date)
-  $('#request-body').value=body
-  summary.hidden=false
-  next.href='mailto:umihuss@gmail.com?subject='+encodeURIComponent('Balle Balle rental inquiry · '+date)+'&body='+encodeURIComponent(body)
+ start.disabled=false
+ const today=todayInQueens()
+ for(let i=0;i<4;i++){
+   const d=new Date(event.value+'T12:00:00Z')
+   d.setUTCDate(d.getUTCDate()-i)
+   const day=d.toISOString().slice(0,10)
+   if(day>=today)start.add(new Option(dateLabel(day),day))
  }
- next.removeAttribute('aria-disabled')
+ if([...start.options].some(o=>o.value===previous))start.value=previous
+ hint.textContent='Return by '+dateLabel(dayFour(start.value))+'.'
 }
-async function copyRequest(){
- const field=$('#request-body')
- try{await navigator.clipboard.writeText(field.value);$('#announce').textContent='Inquiry copied';$('[data-act="copyrequest"]').textContent='Copied'}
- catch{field.focus();field.select();$('#announce').textContent='Select Copy to copy the inquiry.'}
+function rememberInquiry(form){
+ inquiryDraft=Object.fromEntries(new FormData(form))
 }
-async function refreshRates(){
+function dateView(){
+ if(!qty()){showBrowse();return}
+ const delivery=method==='delivery'
+ const price=cost(bag)+(delivery?200:0)
+ const lineItems=Object.entries(bag).map(([id,n])=>`<li><span>${n} × ${variantLabel(id)}</span><b>${money(n*stock[id].rate)}</b></li>`).join('')
+ show('Request availability',`<form id="rental-request" method="post" action="/api/inquiries">
+ <div class="pad inquiry-main">
+ <p class="intro">We’ll contact you within one business day to confirm availability and pricing. No payment is due today.</p>
+ <details class="review"><summary><span>${delivery?'Delivery':'Queens pickup'} · ${qty()} ${qty()===1?'item':'items'}<small>Review your setup</small></span><span><b>${money(price)}</b><small>Estimated total</small></span></summary>
+ <ul>${lineItems}<li><span>${delivery?'Delivery in NYC or Long Island':'Pickup in Maspeth, Queens'}</span><b>${delivery?'$200':'Free'}</b></li></ul></details>
+ <div class="inquiry-grid">
+  <label>Event date<input type="date" min="${todayInQueens()}" max="9998-12-31" name="event" required id="eventdate" aria-describedby="window"></label>
+  <label>${delivery?'Delivery':'Pickup'} date<select name="date" id="rentalstart" required aria-describedby="window"></select></label>
+ </div>
+ <p class="window" id="window" aria-live="polite"></p>
+ ${delivery?'<label>Delivery neighborhood or ZIP code<input name="area" autocomplete="postal-code" required maxlength="100" placeholder="e.g. Astoria, Queens"></label>':''}
+ <label>Full name<input name="name" type="text" required maxlength="90" autocomplete="name" pattern=".*\\S.*"></label>
+ <div class="inquiry-grid contact-pair">
+  <label>Email address<input type="email" required name="email" maxlength="254" autocomplete="email"></label>
+  <label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="30" required inputmode="tel"></label>
+ </div>
+ <label>Event notes <span>(optional)</span><textarea name="notes" maxlength="700" rows="2" placeholder="Venue details, preferred times or questions"></textarea></label>
+ <div class="website" aria-hidden="true"><input tabindex="-1" type="text" name="website" aria-label="Leave empty" autocomplete="off"></div>
+ <p class="fine">Sending a request doesn’t reserve your date. We use your details to respond to this inquiry. FormSubmit delivers the request and retains it for 30 days.</p>
+ </div>
+ <div class="actions inquiry-actions"><p id="request-error" role="alert" hidden></p>
+ ${act('bag','Edit setup','uline')}<button class="btn" type="submit" id="send-request">Send inquiry</button></div>
+ </form>`,'inquiry')
+ const form=$('#rental-request')
+ for(const [name,value] of Object.entries(inquiryDraft)){
+   const input=form.elements.namedItem(name)
+   if(input&&name!=='website'&&name!=='date')input.value=value
+ }
+ dateChanged()
+ form.addEventListener('input',e=>{
+   e.target.setCustomValidity('')
+   if(e.target.name==='event'||e.target.name==='date')dateChanged()
+   rememberInquiry(form)
+   $('#request-error').hidden=true
+ })
+ form.addEventListener('change',e=>{
+   if(e.target.name==='event'||e.target.name==='date')dateChanged()
+   rememberInquiry(form)
+ })
+ form.addEventListener('submit',sendInquiry)
+}
+async function sendInquiry(e){
+ e.preventDefault()
+ if(inquirySending)return
+ const form=e.currentTarget,button=$('#send-request'),error=$('#request-error')
+ rememberInquiry(form)
+ const data={...inquiryDraft,method,items:{...bag},estimate:cost(bag)+(method==='delivery'?200:0)}
+ for(const [name,message] of [
+   ['phone',/^[+]?[-() .0-9]+$/.test(data.phone.trim())&&/^\d{10,15}$/.test(data.phone.replace(/\D/g,''))?'':'Enter a phone number with 10 to 15 digits.'],
+   ['email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())?'':'Enter a complete email address.'],
+   ['area',method==='delivery'&&!data.area?.trim()?'Enter a delivery neighborhood or ZIP code.':'']
+ ])if(message){const field=form.elements.namedItem(name);field.setCustomValidity(message);field.reportValidity();return}
+ if(!form.reportValidity())return
+ const key=JSON.stringify(data)
+ if(inquiryAttempt?.key!==key)inquiryAttempt={key,id:crypto.randomUUID()}
+ const id=inquiryAttempt.id
+ inquirySending=true
+ error.hidden=true
+ form.setAttribute('aria-busy','true')
+ button.textContent='Sending…'
+ const controls=[...panel.querySelectorAll('button,input,textarea,select')].filter(el=>!el.disabled)
+ controls.forEach(el=>el.disabled=true)
+ let failure='We couldn’t verify delivery. Your details are still here. Try again or call 347-429-2996.'
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),20000)
  try{
-  const res=await fetch('/api/rental-rates',{cache:'no-store',signal:AbortSignal.timeout(5500)})
-  if(!res.ok)return
-  const data=await res.json()
-  rateStatus=data
-  let update=false
-  for(const k of dholIds){
-   const amount=data[k]?.price
-   if(Number.isFinite(amount)&&amount>0&&amount!==stock[k].rate){
-    stock[k].rate=amount;catalog[k][1]=amount;update=true
-   }
-  }
-  if(update)$('#rentals').outerHTML=shop()
-  if(update&&piece.open)piece.querySelector('.piece-rate strong').textContent=money(stock[savedItem].rate)
-  if(panel.open){
-   if(panel.classList.contains('cart'))showBag()
-   if(panel.classList.contains('dates')&&(update||directCheckout())){
-     const date=$('#eventdate').value
-     dateView();$('#eventdate').value=date;dateChanged()
-   }
-   if(update&&panel.classList.contains('browse')){fillCatalog(false);cartPreview()}
-   if(update&&panel.classList.contains('package'))showPack(selectedKit,fromBuilder)
-  }
- }catch{/* The server checks the authoritative price before accepting payment. */}
+  const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id}),signal:controller.signal})
+  if(response.status===429)failure='Too many attempts. Please wait 10 minutes or call 347-429-2996.'
+  if(response.status===409)failure='The estimate has changed. Refresh the page and review your cart before sending.'
+  if(response.status===400)failure='Please check your dates and contact details, then try again.'
+  const result=await response.json()
+  if(!response.ok||!result.ok||result.reference!=='BB-'+id.slice(0,8).toUpperCase())throw Error()
+  inquiryDraft={};inquiryAttempt=null
+  show('Inquiry received',`<div class="pad confirmation">
+    <div class="seal" aria-hidden="true">✓</div><h3>Thank you!</h3>
+    <p>We’ll contact you within one business day to confirm availability and the final price.</p>
+    <div class="summary-card"><b>${method==='delivery'?'Delivery':'Queens pickup'} · ${money(data.estimate)} estimate</b>
+    <span>${dateLabel(data.date)} – ${dateLabel(dayFour(data.date))}</span><span>Reference ${result.reference}</span></div>
+    <p class="fine">Your date is still pending. No payment has been taken.</p>
+   </div><div class="actions">${act('close','Done')}</div>`,'inquiry')
+ }catch{
+  error.textContent=failure
+  error.hidden=false
+ }finally{
+  clearTimeout(timer)
+  inquirySending=false
+  form.removeAttribute('aria-busy')
+  controls.forEach(el=>el.disabled=false)
+  button.textContent='Send inquiry'
+ }
 }
+panel.addEventListener('cancel',e=>{if(inquirySending)e.preventDefault()})
 function openRoute(){
  const p=new URLSearchParams(location.search),id=p.get('studio'),item=p.get('item')
  const view=p.get('view')||location.hash.slice(1)
+ if(view==='review'){
+  const requested={}
+  for(const part of (p.get('pieces')||'').split(',')){
+   const [k,n]=part.split(':')
+   if(Object.hasOwn(stock,k)&&Number.isInteger(+n)&&+n>0&&+n<=256)requested[k]=+n
+  }
+  if(Object.keys(requested).length)visitStudio('room',{resume:requested})
+  else showBrowse()
+  return
+ }
  if(view==='inquiry'){
   const requested={}
-  for(const pair of (p.get('drums')||'').split(',')){
+  for(const pair of (p.get('drums')||p.get('items')||'').split(',')){
    const [k,q]=pair.split(':')
-   if(dholIds.has(k)&&Number.isSafeInteger(+q)&&+q>0&&+q<=10)requested[k]=+q
+   if(Object.hasOwn(stock,k)&&Number.isSafeInteger(+q)&&+q>0&&+q<=256)requested[k]=+q
   }
   if(Object.keys(requested).length){
    bag=requested
-   method=p.get('method')==='delivery'?'delivery':'pickup'
+   method=(p.get('method')||p.get('fulfillmentMethod'))==='delivery'?'delivery':'pickup'
    saveSetup()
    $$('.bagnum').forEach(n=>n.textContent=qty())
    $$('[data-step]').forEach(el=>el.innerHTML=stepper(el.dataset.step))
   }
   if(!qty()){showBrowse();return}
   dateView()
-  if(p.get('date')){$('#eventdate').value=p.get('date');dateChanged()}
+  const date=p.get('date')||p.get('pickupDate')
+  if(date){$('#eventdate').value=date;dateChanged()}
   return
  }
  if(p.has('studio')){
@@ -713,7 +763,7 @@ function click(e){
  if(d.gallerypick!==undefined){galleryIndex=+d.gallerypick;showGallery();$('[data-gallerypick="'+galleryIndex+'"]').focus({preventScroll:true});return}
  if(d.method){method=d.method;const s=panel.scrollTop;showBag();panel.scrollTop=s;return}
  const actions={
-  ...studioActions,copyrequest:copyRequest,close:closeDraw,menu:openMenu,movie:runMovie,bag:showBag,plan:dateView,browse:()=>{drawerCat='All';showBrowse()},
+  ...studioActions,close:closeDraw,menu:openMenu,movie:runMovie,bag:showBag,plan:dateView,browse:()=>{drawerCat='All';showBrowse()},
   package:()=>showPack(),look:()=>showPack(activeLook().img),usepack:usePackage,
   contact:showContact,gallery:()=>openGallery(),viewroom:viewRoom,sizes:openSizeGuide,sizeReturn:sizeReturn,
   dismisspiece:()=>piece.close(),addpiece:addPiece,backpacks:()=>{drawerCat='Packages';showBrowse()}
@@ -723,8 +773,8 @@ function click(e){
 document.addEventListener('click',click)
 panel.addEventListener('close',()=>{if(!panel.open)pane.replaceChildren()})
 panel.addEventListener('click',e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDraw()}})
-document.addEventListener('change',e=>{if(e.target.id==='eventdate')dateChanged()})
-document.addEventListener('input',e=>{if(e.target.id==='eventdate')dateChanged()})
+
+
 document.addEventListener('visibilitychange',visibilityChanged)
 reduced.addEventListener?.('change',motionPreference)
 // Same-origin viewers load only when opened.
@@ -822,5 +872,5 @@ applySetup.onclick=()=>{
 restoreSetup()
 renderPage()
 openRoute()
-if(new URLSearchParams(location.search).get('view')!=='inquiry')refreshRates()
+
 window.addEventListener('hashchange',openRoute)

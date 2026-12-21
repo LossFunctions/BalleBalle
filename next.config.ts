@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Serve the showroom as one document. Stripe callbacks, API, admin and
-  // checkout stay on the App Router with their existing server-side checks.
+  // Serve the showroom as one document. Stripe callbacks, API and
+  // admin stay on the App Router with their existing server-side checks.
+  outputFileTracingIncludes: { "/api/inquiries": ["./public/studio/storefront.js"] },
   async rewrites() {
     return {
       beforeFiles: [{ source: "/", destination: "/studio/index.html" }],
@@ -12,6 +13,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/checkout", destination: "/?view=inquiry", permanent: false },
       { source: "/gallery", destination: "/?view=gallery", permanent: false },
       { source: "/get-started", destination: "/?view=browse", permanent: false },
       { source: "/availability", destination: "/?view=setup", permanent: false },
